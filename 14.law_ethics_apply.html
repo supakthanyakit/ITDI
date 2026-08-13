@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITD461: การประยุกต์ใช้กฎหมายและจริยธรรมในองค์กร</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Thai, Sarabun, Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepDark: '#070a13',
+                        cardDark: '#0f172a',
+                        cardLight: '#1e293b',
+                        borderSlate: '#334155',
+                        emeraldNeon: '#10b981',
+                        tealNeon: '#06b6d4',
+                        amberNeon: '#f59e0b',
+                        roseNeon: '#f43f5e',
+                        purpleNeon: '#a855f7',
+                        blueNeon: '#3b82f6'
+                    },
+                    fontFamily: {
+                        thai: ['"IBM Plex Sans Thai"', 'Sarabun', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+            background-color: #070a13;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+        }
+        .text-glow-emerald {
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.7);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none">
+
+    <!-- Header Navigation -->
+    <header class="bg-cardDark/90 backdrop-blur-md border-b border-borderSlate px-4 sm:px-8 py-3 flex justify-between items-center z-50 sticky top-0 shadow-lg">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-tealNeon to-blueNeon flex items-center justify-center text-slate-950 font-bold font-tech text-lg shadow-md">
+                IT
+            </div>
+            <div>
+                <span class="font-tech text-tealNeon font-bold tracking-wider text-xs sm:text-sm block">ITD461 LAWS & ETHICS</span>
+                <span class="text-[11px] text-slate-400 hidden sm:block">การประยุกต์ใช้กฎหมายและจริยธรรมในองค์กร</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+            <div class="bg-slate-900 border border-borderSlate px-3 py-1 rounded-full text-xs text-slate-300 hidden md:flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-tealNeon"></i>
+                <span id="header-chapter">บทเรียนหลัก</span>
+            </div>
+            
+            <button onclick="toggleSidebar()" class="text-slate-200 hover:text-tealNeon transition-all text-xs sm:text-sm px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg border border-borderSlate flex items-center gap-2">
+                <i class="fa-solid fa-layer-group"></i> 
+                <span class="font-semibold hidden sm:inline">สารบัญสไลด์ (Index)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow flex relative justify-center items-center py-4 sm:py-6 px-2 sm:px-4 md:px-8">
+        
+        <!-- Sidebar Drawer Index -->
+        <aside id="sidebar" class="fixed right-0 top-[60px] bottom-0 w-full sm:w-96 bg-cardDark border-l border-borderSlate shadow-2xl transition-transform duration-300 transform translate-x-full z-40 flex flex-col p-4">
+            <div class="flex justify-between items-center border-b border-borderSlate pb-3 mb-3">
+                <h3 class="font-tech text-tealNeon text-sm tracking-widest flex items-center gap-2 font-bold">
+                    <i class="fa-solid fa-list-check"></i> SLIDE INDEX (40 SLIDES)
+                </h3>
+                <button onclick="toggleSidebar()" class="text-slate-400 hover:text-roseNeon text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- Search Filter in Sidebar -->
+            <div class="mb-3">
+                <input type="text" id="slide-search" oninput="filterSlides()" placeholder="🔍 ค้นหาหัวข้อสไลด์..." class="w-full bg-slate-950 border border-borderSlate rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-tealNeon" />
+            </div>
+
+            <div id="sidebar-list" class="flex-grow overflow-y-auto space-y-1.5 pr-1">
+                <!-- Sidebar items dynamically rendered by JS -->
+            </div>
+        </aside>
+
+        <!-- Slide Presentation Box -->
+        <div class="w-full max-w-7xl h-auto min-h-[78vh] lg:min-h-0 lg:aspect-[16/9] bg-cardDark rounded-2xl border-2 border-borderSlate shadow-2xl relative p-5 sm:p-8 md:p-10 flex flex-col justify-between overflow-y-auto">
+            
+            <!-- Glow Background Highlights -->
+            <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-tealNeon/10 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-purpleNeon/10 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+
+            <!-- Slide Content Container -->
+            <div id="slide-content" class="relative z-10 w-full h-full flex flex-col justify-between">
+                <!-- Slide content rendered by JS -->
+            </div>
+
+            <!-- Slide Footer -->
+            <div class="border-t border-borderSlate/60 pt-3 mt-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400 relative z-10">
+                <div class="flex items-center gap-3">
+                    <span class="font-tech text-tealNeon font-bold">ITD461</span>
+                    <span class="text-slate-600">|</span>
+                    <span class="hidden sm:inline">Applying Laws & Ethics in Organizations</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="font-tech text-emeraldNeon font-bold" id="slide-number-display">
+                        SLIDE 01 / 40
+                    </span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Navigation Control Dock -->
+    <div class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-cardDark/95 backdrop-blur-md border border-borderSlate px-4 py-2 sm:px-6 sm:py-3 rounded-xl sm:rounded-full flex gap-4 items-center shadow-2xl z-30 justify-between">
+        <button onclick="prevSlide()" class="hover:text-tealNeon text-slate-300 transition-colors px-3 py-1 text-base sm:text-xl flex items-center gap-2" title="ก่อนหน้า">
+            <i class="fa-solid fa-chevron-left"></i>
+            <span class="text-xs font-semibold hidden sm:inline">ย้อนกลับ</span>
+        </button>
+
+        <div class="text-xs text-slate-400 border-x border-slate-700 px-4 py-1 hidden sm:flex items-center gap-2">
+            <span>กดปุ่ม</span>
+            <kbd class="bg-slate-800 text-tealNeon px-2 py-0.5 rounded text-[10px] font-mono border border-slate-700">←</kbd>
+            <kbd class="bg-slate-800 text-tealNeon px-2 py-0.5 rounded text-[10px] font-mono border border-slate-700">→</kbd>
+            <span>เพื่อเปลี่ยนสไลด์</span>
+        </div>
+
+        <button onclick="nextSlide()" class="hover:text-tealNeon text-slate-300 transition-colors px-3 py-1 text-base sm:text-xl flex items-center gap-2" title="ถัดไป">
+            <span class="text-xs font-semibold hidden sm:inline">ถัดไป</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Application Script Logic -->
+    <script>
+        // State variables
+        let currentSlideIndex = 0;
+        let timerInterval = null;
+        let timerSeconds = 300;
+        let selectedCIOOptions = [];
+        let dilemmaVotes = { A: 12, B: 28, C: 15, D: 5 };
+        let userVotedDilemma = null;
+
+        // Slide Deck Data Array (40 Primary Slides + Exercises & Bonus Modules)
+        const slides = [
+            // Slide 1
+            {
+                title: "1. Title — ITD461",
+                chapter: "INTRO",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full my-auto">
+                        <div class="lg:col-span-7 flex flex-col justify-center gap-4">
+                            <span class="font-tech text-tealNeon text-xs tracking-widest font-bold bg-tealNeon/10 border border-tealNeon/30 px-3 py-1 rounded-full self-start">
+                                ITD461 : Laws and Ethics for IT & Digital Innovation
+                            </span>
+                            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
+                                การประยุกต์ใช้กฎหมายและจริยธรรมในองค์กร
+                            </h1>
+                            <h2 class="text-lg sm:text-2xl text-emeraldNeon font-semibold">
+                                Applying Laws and Ethics in Organizations
+                            </h2>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border-l-4 border-amberNeon border-y border-r border-borderSlate mt-2">
+                                <span class="text-xs font-bold text-amberNeon font-tech uppercase block mb-1"><i class="fa-solid fa-key"></i> Key Question</span>
+                                <p class="text-sm sm:text-base text-slate-200 italic font-medium leading-relaxed">
+                                    “องค์กรจะใช้เทคโนโลยีให้เกิดประโยชน์สูงสุด โดยไม่ละเมิดกฎหมายและไม่ทำลายความไว้วางใจของผู้ใช้ได้อย่างไร?”
+                                </p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div class="relative w-full max-w-[420px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-2 border-borderSlate">
+                                <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=700&q=80" 
+                                     alt="Executive Governance Boardroom" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://placehold.co/600x400/131b2e/06b6d4?text=IT+Governance'"/>
+                                <div class="absolute inset-0 bg-gradient-to-t from-deepDark via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-3 text-[11px] text-slate-300 bg-slate-900/90 px-2.5 py-1 rounded border border-slate-700">
+                                    <i class="fa-solid fa-building-user text-tealNeon mr-1"></i> Executive Boardroom & IT Governance
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 2
+            {
+                title: "2. Learning Objectives",
+                chapter: "OBJECTIVES",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">LEARNING OUTCOMES</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">วัตถุประสงค์การเรียนรู้ (Learning Objectives)</h2>
+                            <p class="text-xs sm:text-sm text-slate-400">เมื่อเรียนจบบทนี้นักศึกษาสามารถบรรลุสมรรถนะ 5 ด้าน ดังนี้:</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-auto">
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border border-borderSlate hover:border-tealNeon transition-all">
+                                <span class="text-xs font-bold font-tech text-tealNeon bg-tealNeon/10 px-2 py-0.5 rounded">1. EXPLAIN</span>
+                                <p class="text-xs text-slate-200 mt-2 font-semibold">อธิบายความหมายของ:</p>
+                                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">IT & Data Governance, IT Risk Management, Compliance, Standards, IT Ethics</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border border-borderSlate hover:border-emeraldNeon transition-all">
+                                <span class="text-xs font-bold font-tech text-emeraldNeon bg-emeraldNeon/10 px-2 py-0.5 rounded">2. ANALYZE</span>
+                                <p class="text-xs text-slate-200 mt-2 font-semibold">วิเคราะห์ปัญหา:</p>
+                                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">วิเคราะห์ปัญหาทางกฎหมายและจริยธรรมจากสถานการณ์จริงและเคสศึกษาในองค์กร</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border border-borderSlate hover:border-amberNeon transition-all">
+                                <span class="text-xs font-bold font-tech text-amberNeon bg-amberNeon/10 px-2 py-0.5 rounded">3. APPLY</span>
+                                <p class="text-xs text-slate-200 mt-2 font-semibold">ประยุกต์ใช้หลักการ:</p>
+                                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">นำหลักกฎหมาย จริยธรรม และมาตรฐานไปประยุกต์ใช้ปฏิบัติกับองค์กรยุคใหม่</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border border-borderSlate hover:border-purpleNeon transition-all">
+                                <span class="text-xs font-bold font-tech text-purpleNeon bg-purpleNeon/10 px-2 py-0.5 rounded">4. DESIGN</span>
+                                <p class="text-xs text-slate-200 mt-2 font-semibold">ออกแบบแนวนโยบาย:</p>
+                                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">ออกแบบแนวนโยบาย IT Governance และกรอบควบคุมเบื้องต้นสำหรับองค์กร</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border border-borderSlate hover:border-roseNeon transition-all sm:col-span-2 lg:col-span-2">
+                                <span class="text-xs font-bold font-tech text-roseNeon bg-roseNeon/10 px-2 py-0.5 rounded">5. EVALUATE</span>
+                                <p class="text-xs text-slate-200 mt-2 font-semibold">ประเมินความเสี่ยงองค์กร:</p>
+                                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">ประเมินว่าองค์กรมีความเสี่ยงด้านกฎหมาย ข้อมูล และภัยคุกคาม Cybersecurity อย่างไร พร้อมเสนอทางแก้ไข</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 3
+            {
+                title: "3. ทำไม “กฎหมาย” อย่างเดียวไม่เพียงพอ?",
+                chapter: "GOVERNANCE NEED",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs tracking-wider">PARADOX OF COMPLIANCE</span>
+                            <h2 class="text-xl sm:text-3xl font-bold text-white mt-1">ทำไม “กฎหมาย” อย่างเดียวไม่เพียงพอ?</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm">
+                                <div class="bg-slate-900/80 p-3.5 rounded-xl border border-borderSlate">
+                                    <p class="text-slate-300"><strong>จินตนาการ:</strong> องค์กรมีระบบ IT ที่มี Firewall, Antivirus, Password Policy, Backup, Cloud, ทำตามกฎหมายครบถ้วน...</p>
+                                    <p class="text-roseNeon font-bold mt-2">แต่พนักงานกลับแอบนำข้อมูลลูกค้าไปขายให้บริษัทโฆษณา!</p>
+                                </div>
+                                <div class="p-3.5 bg-roseNeon/10 border border-roseNeon/30 rounded-xl">
+                                    <span class="text-roseNeon font-bold text-sm block mb-1">❌ องค์กรนี้ “ปลอดภัย” หรือไม่?</span>
+                                    <p class="text-slate-200"><strong>คำตอบ: ไม่จำเป็น!</strong> เพราะ <span class="text-amberNeon font-bold">Compliance ≠ Ethics ≠ Security</span> องค์กรอาจทำตามกฎหมายขั้นต่ำ แต่ยังมีพฤติกรรมขัดจริยธรรมได้</p>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-6 bg-slate-900/90 p-4 rounded-xl border border-borderSlate overflow-x-auto">
+                                <h4 class="text-xs font-bold text-tealNeon mb-2">เปรียบเทียบ: กฎหมาย vs จริยธรรมในการทำงานจริง</h4>
+                                <table class="w-full text-[11px] text-left border-collapse min-w-[320px]">
+                                    <tr class="border-b border-slate-800 font-bold text-slate-300">
+                                        <td class="py-1.5">สถานการณ์</td>
+                                        <td class="py-1.5 text-tealNeon">กฎหมาย (Law)</td>
+                                        <td class="py-1.5 text-emeraldNeon">จริยธรรม (Ethics)</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-800 text-slate-300">
+                                        <td class="py-1.5">ใช้ข้อมูลลูกค้า</td>
+                                        <td>ต้องมีฐานทางกฎหมาย</td>
+                                        <td>เคารพความคาดหวังลูกค้า</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-800 text-slate-300">
+                                        <td class="py-1.5">Monitoring พนักงาน</td>
+                                        <td>ทำได้ตามเงื่อนไข</td>
+                                        <td>ไม่ละเมิดความเป็นส่วนตัวเกินจำเป็น</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-800 text-slate-300">
+                                        <td class="py-1.5">AI วิเคราะห์ลูกค้า</td>
+                                        <td>พิจารณากฎหมาย</td>
+                                        <td>ต้องระวัง Bias / อคติ</td>
+                                    </tr>
+                                    <tr class="text-slate-300">
+                                        <td class="py-1.5">เก็บข้อมูลระยะยาว</td>
+                                        <td>มีเหตุผล/ข้อกำหนด</td>
+                                        <td>ไม่ควรเก็บโดยไม่มีความจำเป็น</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800 text-center text-xs text-slate-300">
+                            <strong>Key Message:</strong> กฎหมายบอกว่า <span class="text-roseNeon font-bold">“อะไรห้ามทำ”</span> | จริยธรรมช่วยถามว่า <span class="text-emeraldNeon font-bold">“อะไรควรทำ”</span>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 4
+            {
+                title: "4. จาก Technology → Governance → Trust",
+                chapter: "FRAMEWORK ROADMAP",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">BUILDING DIGITAL TRUST</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">จาก Technology → Governance → Trust</h2>
+                            <p class="text-xs text-slate-400">องค์กรยุคดิจิทัลไม่ได้บริหารเพียง Hardware และ Software แต่ต้องบริหารคุณค่าตามลำดับ:</p>
+                        </div>
+                        <div class="my-auto">
+                            <!-- Horizontal Flow Diagram -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-center text-xs font-semibold">
+                                <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl text-slate-300">Technology</div>
+                                <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl text-slate-300">Information</div>
+                                <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl text-slate-300">People</div>
+                                <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl text-slate-300">Processes</div>
+                                <div class="p-3 bg-slate-900 border border-amberNeon/50 rounded-xl text-amberNeon">Risk</div>
+                                <div class="p-3 bg-slate-900 border border-tealNeon/50 rounded-xl text-tealNeon">Law & Reg</div>
+                                <div class="p-3 bg-slate-900 border border-purpleNeon/50 rounded-xl text-purpleNeon">Ethics</div>
+                                <div class="p-3 bg-gradient-to-r from-emeraldNeon to-tealNeon text-slate-950 font-bold rounded-xl shadow-lg">TRUST</div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5 text-xs">
+                                <div class="p-3.5 bg-slate-900/60 border border-borderSlate rounded-xl">
+                                    <span class="text-roseNeon font-bold block mb-1">⚠️ Tech No Governance</span>
+                                    <p class="text-slate-300 leading-relaxed">เทคโนโลยีที่ดีแต่ไม่มี Governance อาจกลายเป็นความเสี่ยงมหาศาล</p>
+                                </div>
+                                <div class="p-3.5 bg-slate-900/60 border border-borderSlate rounded-xl">
+                                    <span class="text-amberNeon font-bold block mb-1">⚠️ Big Data No Data Governance</span>
+                                    <p class="text-slate-300 leading-relaxed">ข้อมูลที่มีจำนวนมากแต่ไม่มี Data Governance อาจกลายเป็น Liability (ภาระผูกพันทางกฎหมาย)</p>
+                                </div>
+                                <div class="p-3.5 bg-slate-900/60 border border-borderSlate rounded-xl">
+                                    <span class="text-purpleNeon font-bold block mb-1">⚠️ Efficient AI No Ethics</span>
+                                    <p class="text-slate-300 leading-relaxed">AI ที่มีประสิทธิภาพสูงแต่ไม่มี Ethics อาจสร้างความไม่เป็นธรรมและทำลายแบรนด์</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 5
+            {
+                title: "5. IT Governance คืออะไร?",
+                chapter: "IT GOVERNANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">CONCEPT & DEFINITION</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">IT Governance คืออะไร?</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 sm:p-5 rounded-2xl border border-borderSlate space-y-3">
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                    <strong>IT Governance</strong> คือ ระบบการกำกับดูแลการใช้เทคโนโลยีสารสนเทศขององค์กร เพื่อให้มั่นใจว่า IT สนับสนุนเป้าหมายธุรกิจ ใช้ทรัพยากรเหมาะสม จัดการความเสี่ยง และปฏิบัติตามกฎหมาย
+                                </p>
+                                <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs space-y-1 text-slate-300">
+                                    <p>• <strong>COBIT 2019 (ISACA)</strong> เป็น Framework มาตรฐานสากลสำหรับ Governance & Management of Enterprise Information & Technology โดยมุ่งมอง I&T ในระดับทั้งองค์กร ไม่ใช่เฉพาะฝ่าย IT เท่านั้น</p>
+                                </div>
+                                <div class="p-3 bg-tealNeon/10 border border-tealNeon/30 rounded-xl text-xs sm:text-sm text-tealNeon font-bold">
+                                    💡 สูตรจำง่าย: IT Governance = Who decides + What is allowed + How controlled + How monitored
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" 
+                                         alt="IT Governance Network" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/131b2e/06b6d4?text=IT+Governance'"/>
+                                    <div class="absolute inset-0 bg-slate-900/30"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 6
+            {
+                title: "6. Governance ≠ IT Management",
+                chapter: "IT GOVERNANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">KEY DISTINCTION</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Governance ≠ IT Management</h2>
+                            <p class="text-xs text-slate-400">สองคำนี้มักถูกเข้าใจผิด แต่มีขอบเขตหน้าที่ต่างกันชัดเจน:</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border-2 border-tealNeon/50">
+                                <span class="font-tech text-tealNeon font-bold text-base block mb-2"><i class="fa-solid fa-compass mr-1"></i> IT Governance (Board / Executive)</span>
+                                <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+                                    <li>กำหนดทิศทาง (Set Direction)</li>
+                                    <li>กำหนด Accountability & Risk Appetite</li>
+                                    <li>กำกับดูแลและประเมินผล (Evaluate & Monitor)</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border-2 border-slate-700">
+                                <span class="font-tech text-slate-300 font-bold text-base block mb-2"><i class="fa-solid fa-gears mr-1"></i> IT Management (CIO / IT Team)</span>
+                                <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+                                    <li>ลงมือปฏิบัติและจัดการงานประจำวัน (Operate)</li>
+                                    <li>แก้ปัญหาทางเทคนิค IT</li>
+                                    <li>วางระบบตามนโยบาย (Implement & Execute)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] sm:text-xs text-slate-300">
+                            <strong>ตัวอย่างการแบ่งบทบาท:</strong> <br>
+                            <span class="text-tealNeon">Board:</span> “องค์กรควรใช้ Cloud หรือไม่?” | 
+                            <span class="text-emeraldNeon">Management:</span> “จะเลือก Cloud Provider รายใด?” | 
+                            <span class="text-purpleNeon">IT Team:</span> “จะ Configure อย่างไร?” | 
+                            <span class="text-amberNeon">Legal/DPO:</span> “สอดคล้องกับ PDPA หรือไม่?”
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 7
+            {
+                title: "7. องค์ประกอบของ IT Governance Policy",
+                chapter: "POLICY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">POLICY DOMAINS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">องค์ประกอบของ IT Governance Policy</h2>
+                            <p class="text-xs text-slate-400">องค์กรยุคใหม่ควรมีนโยบายอย่างน้อย 8 ด้านสำคัญ:</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto text-xs">
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate hover:border-tealNeon">
+                                <span class="font-bold text-tealNeon block mb-1">1. IT Strategy</span>
+                                <p class="text-slate-400">สอดคล้องกับ Business Strategy</p>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate hover:border-tealNeon">
+                                <span class="font-bold text-tealNeon block mb-1">2. Information Security</span>
+                                <p class="text-slate-400">กำหนดมาตรฐาน Security</p>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate hover:border-tealNeon">
+                                <span class="font-bold text-tealNeon block mb-1">3. Data Protection</span>
+                                <p class="text-slate-400">เก็บ ใช้ เปิดเผย และทำลายข้อมูล</p>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate hover:border-tealNeon">
+                                <span class="font-bold text-tealNeon block mb-1">4. Access Control</span>
+                                <p class="text-slate-400">ใครเข้าถึงข้อมูลอะไรได้บ้าง?</p>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate hover:border-tealNeon">
+                                <span class="font-bold text-tealNeon block mb-1">5. Acceptable Use</span>
+                                <p class="text-slate-400">พนักงานใช้ IT ขององค์กรอย่างไร?</p>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate hover:border-tealNeon">
+                                <span class="font-bold text-tealNeon block mb-1">6. Incident Response</span>
+                                <p class="text-slate-400">เมื่อเกิดเหตุผิดปกติ ต้องทำอย่างไร?</p>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate hover:border-tealNeon">
+                                <span class="font-bold text-tealNeon block mb-1">7. Vendor Management</span>
+                                <p class="text-slate-400">ข้อกำหนดผู้ให้บริการภายนอก</p>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate hover:border-purpleNeon">
+                                <span class="font-bold text-purpleNeon block mb-1">8. AI Governance</span>
+                                <p class="text-slate-400">หลักเกณฑ์การใช้ AI ในองค์กร</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 8
+            {
+                title: "8. Activity: “ถ้าคุณเป็น CIO”",
+                chapter: "ACTIVITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">CLASSROOM SCENARIO</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Activity: “ถ้าคุณเป็น CIO” (5–7 นาที)</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-xl border border-borderSlate text-xs sm:text-sm space-y-2">
+                                <span class="bg-amberNeon/20 text-amberNeon font-bold px-2.5 py-0.5 rounded">Scenario: AI ในมหาวิทยาลัย</span>
+                                <p class="text-slate-200 leading-relaxed mt-1">
+                                    มหาวิทยาลัยต้องการใช้ระบบ AI เพื่อวิเคราะห์ผลการเรียน แนะนำรายวิชา ตรวจจับนักศึกษาเสี่ยง Dropout และวิเคราะห์พฤติกรรมการเรียน โดยต้องใช้ข้อมูล: ชื่อ, รหัส, GPA, Attendance, ประวัติ LMS
+                                </p>
+                            </div>
+                            <div class="lg:col-span-6 bg-slate-900/90 p-4 rounded-xl border border-tealNeon/40 text-xs space-y-2">
+                                <h4 class="font-bold text-tealNeon text-sm"><i class="fa-solid fa-circle-question"></i> 5 คำถามชวนคิด:</h4>
+                                <ol class="list-decimal pl-4 space-y-1 text-slate-300">
+                                    <li>ใครควรเป็นผู้อนุมัติการใช้ AI?</li>
+                                    <li>ข้อมูลใดมีความเสี่ยงสูงที่สุด?</li>
+                                    <li>ควรมีใครอยู่ใน Governance Committee?</li>
+                                    <li>ควรแจ้งนักศึกษาหรือไม่? (Consent / Notice)</li>
+                                    <li>ถ้า AI ตัดสินใจผิด ใครต้องรับผิดชอบ?</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <span class="text-xs text-slate-400">⏱️ ตัวจับเวลาทำกิจกรรม: <strong class="text-white font-mono text-base" id="countdown-display">05:00</strong></span>
+                            <div class="flex gap-2">
+                                <button onclick="controlTimer('start')" class="px-3 py-1 bg-emeraldNeon text-slate-950 font-bold rounded text-xs">เริ่ม</button>
+                                <button onclick="controlTimer('pause')" class="px-3 py-1 bg-amberNeon text-slate-950 font-bold rounded text-xs">หยุด</button>
+                                <button onclick="controlTimer('reset')" class="px-3 py-1 bg-slate-700 text-white rounded text-xs">รีเซ็ต</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 9
+            {
+                title: "9. Governance Structure",
+                chapter: "STRUCTURE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">ORGANIZATION CHART</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Governance Structure (โครงสร้างการกำกับดูแล)</h2>
+                        </div>
+                        <div class="my-auto space-y-3">
+                            <div class="p-3 bg-slate-900/90 rounded-xl border border-tealNeon text-center max-w-md mx-auto">
+                                <span class="font-bold text-tealNeon text-sm">Board / Executive Management</span>
+                            </div>
+                            <div class="text-center text-tealNeon font-bold">↓</div>
+                            <div class="p-3 bg-slate-900/90 rounded-xl border border-emeraldNeon text-center max-w-lg mx-auto">
+                                <span class="font-bold text-emeraldNeon text-sm">IT Governance Committee</span>
+                            </div>
+                            <div class="text-center text-emeraldNeon font-bold">↓</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-[11px] text-center">
+                                <div class="p-2 bg-slate-900 rounded-lg border border-slate-700"><strong>CIO:</strong> IT Strategy</div>
+                                <div class="p-2 bg-slate-900 rounded-lg border border-slate-700"><strong>CISO:</strong> Cybersecurity</div>
+                                <div class="p-2 bg-slate-900 rounded-lg border border-slate-700"><strong>DPO:</strong> Privacy</div>
+                                <div class="p-2 bg-slate-900 rounded-lg border border-slate-700"><strong>Legal:</strong> Compliance</div>
+                                <div class="p-2 bg-slate-900 rounded-lg border border-slate-700"><strong>Risk Officer:</strong> Risk</div>
+                                <div class="p-2 bg-slate-900 rounded-lg border border-slate-700"><strong>Internal Audit:</strong> Assurance</div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-roseNeon/30 text-xs text-roseNeon text-center">
+                            <strong>หลักการสำคัญ:</strong> ไม่ควรให้ฝ่าย IT เป็นผู้กำหนดทุกอย่างเพียงฝ่ายเดียว เพราะ IT ต้องถูกกำกับโดย Business + Legal + Risk + Security + Ethics
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 10
+            {
+                title: "10. Data Governance คืออะไร?",
+                chapter: "DATA GOVERNANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">DATA LIFECYCLE</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Data Governance คืออะไร?</h2>
+                            <p class="text-xs text-slate-400">ระบบการกำกับดูแลข้อมูลตลอดวงจรชีวิต (Data Lifecycle Management):</p>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-7 space-y-3">
+                                <!-- Horizontal Lifecycle Diagram -->
+                                <div class="flex flex-wrap gap-1.5 text-[11px] font-bold text-center">
+                                    <span class="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg">Create</span> →
+                                    <span class="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg">Collect</span> →
+                                    <span class="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg">Store</span> →
+                                    <span class="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg">Use</span> →
+                                    <span class="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg">Share</span> →
+                                    <span class="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg">Archive</span> →
+                                    <span class="px-2.5 py-1.5 bg-roseNeon/20 border border-roseNeon text-roseNeon rounded-lg">Delete</span>
+                                </div>
+                                <div class="p-3.5 bg-slate-900/80 rounded-xl border border-borderSlate text-xs space-y-1 text-slate-300">
+                                    <span class="text-emeraldNeon font-bold block mb-1">เป้าหมายข้อมูลต้อง:</span>
+                                    <p>ถูกต้อง • ปลอดภัย • มีเจ้าของ • ใช้ตามวัตถุประสงค์ • เข้าถึงโดยผู้มีสิทธิ์ • ตรวจสอบย้อนหลังได้ • เก็บเท่าที่จำเป็น • ทำลายเมื่อหมดความจำเป็น</p>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=600&q=80" 
+                                         alt="Data Analytics & Governance" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/131b2e/06b6d4?text=Data+Governance'"/>
+                                    <div class="absolute inset-0 bg-slate-900/20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 11
+            {
+                title: "11. Data Ownership",
+                chapter: "ROLES",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">RESPONSIBILITY MATRIX</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Data Ownership: “ข้อมูลนี้เป็นของใคร?”</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-tealNeon/50">
+                                <span class="font-tech text-tealNeon font-bold text-sm block mb-1">Data Owner</span>
+                                <p class="text-slate-300 leading-relaxed">ผู้รับผิดชอบด้านธุรกิจและการกำกับข้อมูล กำหนดอนุมัติสิทธิ์การเข้าถึงข้อมูล</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-emeraldNeon/50">
+                                <span class="font-tech text-emeraldNeon font-bold text-sm block mb-1">Data Steward</span>
+                                <p class="text-slate-300 leading-relaxed">ผู้ดูแลคุณภาพ คลีนข้อมูล และการใช้ข้อมูลในทางปฏิบัติตามนโยบาย</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-purpleNeon/50">
+                                <span class="font-tech text-purpleNeon font-bold text-sm block mb-1">Data Custodian</span>
+                                <p class="text-slate-300 leading-relaxed">ผู้ดูแลระบบเซิร์ฟเวอร์/เทคนิคที่เก็บและสำรองข้อมูล (เช่น ฝ่าย IT / Cloud Admin)</p>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400">
+                            <strong>แนวคิดสำคัญ:</strong> มหาวิทยาลัยมีข้อมูลนักศึกษา ฝ่าย IT เป็นเพียง Custodian ไม่ใช่ Owner ตัวจริง!
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 12
+            {
+                title: "12. Data Classification",
+                chapter: "DATA GOVERNANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">CLASSIFICATION LEVELS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Data Classification (การจัดชั้นความลับข้อมูล)</h2>
+                            <p class="text-xs text-slate-400">องค์กรไม่ควรถือว่าข้อมูลทุกประเภทมีความสำคัญเท่ากัน:</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-auto text-xs">
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
+                                <span class="text-emeraldNeon font-bold text-sm block mb-1">🟢 Public</span>
+                                <p class="text-slate-300">เปิดเผยต่อสาธารณะได้</p>
+                                <span class="text-[10px] text-slate-500 mt-2 block">เช่น ข่าวประชาสัมพันธ์, ตารางกิจกรรม</span>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700">
+                                <span class="text-tealNeon font-bold text-sm block mb-1">🔵 Internal</span>
+                                <p class="text-slate-300">ใช้เฉพาะภายในองค์กร</p>
+                                <span class="text-[10px] text-slate-500 mt-2 block">เช่น Internal Memo, คู่มือปฏิบัติงาน</span>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-amberNeon/50">
+                                <span class="text-amberNeon font-bold text-sm block mb-1">🟡 Confidential</span>
+                                <p class="text-slate-300">ความลับจำกัดการเข้าถึง</p>
+                                <span class="text-[10px] text-slate-500 mt-2 block">เช่น เงินเดือน, สัญญาทางธุรกิจ</span>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-roseNeon">
+                                <span class="text-roseNeon font-bold text-sm block mb-1">🔴 Restricted / Sensitive</span>
+                                <p class="text-slate-300">เข้มงวดสูงสุด</p>
+                                <span class="text-[10px] text-slate-500 mt-2 block">เช่น Personal Data, Password, Financial</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 13
+            {
+                title: "13. PDPA กับ Data Governance",
+                chapter: "COMPLIANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">THAILAND PDPA</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">PDPA กับ Data Governance</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-borderSlate space-y-2 text-xs sm:text-sm">
+                                <p class="text-slate-200">
+                                    พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) กำหนดให้องค์กรต้องนำหลักคุ้มครองข้อมูลส่วนบุคคลมาบูรณาการใน Data Governance (ข้อมูลจากกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม MDES)
+                                </p>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1 text-slate-300 text-xs">
+                                    <p>• <strong>ก่อนเก็บ:</strong> เราจำเป็นต้องเก็บข้อมูลนี้หรือไม่?</p>
+                                    <p>• <strong>ขณะใช้:</strong> ใช้ตามวัตถุประสงค์ที่แจ้งและมีฐานทางกฎหมายหรือไม่?</p>
+                                    <p>• <strong>ก่อนเปิดเผย:</strong> มีสิทธิ์หรือฐานทางกฎหมายในการเปิดเผยหรือไม่?</p>
+                                    <p>• <strong>ก่อนเก็บต่อ:</strong> ยังจำเป็นต้องเก็บหรือไม่? (Retention Period)</p>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1633265486231-222918274146?auto=format&fit=crop&w=600&q=80" 
+                                         alt="Data Privacy Lock" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/131b2e/06b6d4?text=PDPA+Privacy'"/>
+                                    <div class="absolute inset-0 bg-slate-900/20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 14
+            {
+                title: "14. Data Governance Case",
+                chapter: "CASE STUDY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">MINI CASE STUDY</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Data Governance Case: “Customer Data”</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-borderSlate my-auto space-y-3 text-xs sm:text-sm">
+                            <p class="text-slate-200">
+                                บริษัท E-Commerce มีข้อมูลลูกค้า 1 ล้านราย ฝ่าย Marketing ต้องการนำข้อมูลไปทำ Campaign ใหม่ โดยมีข้อมูล: ชื่อ, Email, เบอร์โทร, ที่อยู่, ประวัติซื้อ, ประวัติเข้าเว็บ
+                            </p>
+                            <div class="p-3 bg-amberNeon/10 border border-amberNeon/30 rounded-lg text-amberNeon italic">
+                                Marketing กล่าวว่า: “ข้อมูลเป็นของบริษัท เพราะลูกค้าเคยสมัครสมาชิกไว้แล้ว”
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-lg border border-slate-800">
+                                <strong class="text-tealNeon block mb-1">นักศึกษาคิดเห็นอย่างไร? ให้พิจารณา:</strong>
+                                <p class="text-slate-400 text-xs">วัตถุประสงค์เดิม vs ใหม่ • ความจำเป็น • ฐานทางกฎหมาย • Privacy Notice • สิทธิเจ้าของข้อมูล • ความเสี่ยงต่อชื่อเสียง</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 15
+            {
+                title: "15. IT Risk Management",
+                chapter: "RISK MANAGEMENT",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs tracking-wider">RISK PRINCIPLES</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">IT Risk Management (การบริหารความเสี่ยง)</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-borderSlate space-y-3 text-xs sm:text-sm">
+                                <div class="p-2.5 bg-roseNeon/10 border border-roseNeon/30 rounded-lg text-roseNeon font-bold">
+                                    Risk = โอกาสเกิด (Likelihood) × ผลกระทบ (Impact)
+                                </div>
+                                <p class="text-slate-300">
+                                    การบริหารความเสี่ยงไม่ใช่การป้องกันทุกอย่าง 100% (ซึ่งทำไม่ได้) แต่คือกระบวนการ 4 ขั้นตอน:
+                                </p>
+                                <div class="grid grid-cols-2 gap-2 text-xs">
+                                    <div class="p-2 bg-slate-950 rounded border border-slate-800">1. Identify (ระบุความเสี่ยง)</div>
+                                    <div class="p-2 bg-slate-950 rounded border border-slate-800">2. Assess (ประเมินโอกาส/ผลกระทบ)</div>
+                                    <div class="p-2 bg-slate-950 rounded border border-slate-800">3. Treat (จัดการรับมือความเสี่ยง)</div>
+                                    <div class="p-2 bg-slate-950 rounded border border-slate-800">4. Monitor (ติดตามประเมินซ้ำ)</div>
+                                </div>
+                                <p class="text-[11px] text-slate-400 italic">อ้างอิง NIST Cybersecurity Framework 2.0 (NIST CSRC)</p>
+                            </div>
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" 
+                                         alt="Cyber Risk Control" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/131b2e/f43f5e?text=Risk+Management'"/>
+                                    <div class="absolute inset-0 bg-slate-900/20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 16
+            {
+                title: "16. Risk Matrix",
+                chapter: "RISK MANAGEMENT",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">EVALUATION MATRIX</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Risk Matrix (เมทริกซ์ประเมินความเสี่ยง)</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+                            <!-- Matrix Table Graphic -->
+                            <div class="lg:col-span-6 bg-slate-900/90 p-4 rounded-xl border border-borderSlate">
+                                <h4 class="text-xs font-bold text-tealNeon mb-2 text-center">Likelihood vs Impact Grid</h4>
+                                <div class="grid grid-cols-4 gap-1.5 text-center text-[10px] font-bold">
+                                    <div class="p-2 bg-slate-950 text-slate-400">Impact / Likelihood</div>
+                                    <div class="p-2 bg-slate-950 text-slate-400">ต่ำ</div>
+                                    <div class="p-2 bg-slate-950 text-slate-400">กลาง</div>
+                                    <div class="p-2 bg-slate-950 text-slate-400">สูง</div>
+                                    
+                                    <div class="p-2 bg-slate-950 text-slate-400">สูง</div>
+                                    <div class="p-2 bg-amberNeon text-slate-950">🟡 Medium</div>
+                                    <div class="p-2 bg-roseNeon text-white">🟠 High</div>
+                                    <div class="p-2 bg-rose-600 text-white font-extrabold">🔴 Critical</div>
+
+                                    <div class="p-2 bg-slate-950 text-slate-400">กลาง</div>
+                                    <div class="p-2 bg-emeraldNeon text-slate-950">🟢 Low</div>
+                                    <div class="p-2 bg-amberNeon text-slate-950">🟡 Medium</div>
+                                    <div class="p-2 bg-roseNeon text-white">🟠 High</div>
+
+                                    <div class="p-2 bg-slate-950 text-slate-400">ต่ำ</div>
+                                    <div class="p-2 bg-emeraldNeon text-slate-950">🟢 Low</div>
+                                    <div class="p-2 bg-emeraldNeon text-slate-950">🟢 Low</div>
+                                    <div class="p-2 bg-amberNeon text-slate-950">🟡 Medium</div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-xl border border-borderSlate text-xs space-y-2">
+                                <span class="text-roseNeon font-bold block">Activity: จัดอันดับความเสี่ยง 5 เรื่อง</span>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                                    <li>1. Phishing attacks ต่อพนักงาน</li>
+                                    <li>2. Ransomware ล็อกฐานข้อมูล</li>
+                                    <li>3. Data Leak จากพนักงานภายใน</li>
+                                    <li>4. Insider Threat</li>
+                                    <li>5. Cloud Misconfiguration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 17
+            {
+                title: "17. Risk Treatment",
+                chapter: "RISK MANAGEMENT",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">STRATEGIES</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Risk Treatment (4 ทางเลือกการจัดการความเสี่ยง)</h2>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto text-xs">
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700 hover:border-roseNeon">
+                                <span class="font-bold text-roseNeon text-sm block mb-1">1. Avoid</span>
+                                <p class="text-slate-300">หลีกเลี่ยงไม่ใช้เทคโนโลยีหรือกิจกรรมที่มีความเสี่ยงนั้นสูงเกินไป</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700 hover:border-emeraldNeon">
+                                <span class="font-bold text-emeraldNeon text-sm block mb-1">2. Reduce / Mitigate</span>
+                                <p class="text-slate-300">ลดความเสี่ยงด้วยเทคโนโลยี เช่น MFA, Encryption, Backup</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700 hover:border-amberNeon">
+                                <span class="font-bold text-amberNeon text-sm block mb-1">3. Transfer</span>
+                                <p class="text-slate-300">ถ่ายโอนความเสี่ยง เช่น ทำประกัน Cyber Insurance, Contract</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-700 hover:border-purpleNeon">
+                                <span class="font-bold text-purpleNeon text-sm block mb-1">4. Accept</span>
+                                <p class="text-slate-300">ยอมรับความเสี่ยง (Informed Acceptance บนความเข้าใจลึกซึ้ง)</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 18
+            {
+                title: "18. Activity: Risk Detective",
+                chapter: "ACTIVITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs tracking-wider">CASE WORKSHOP</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Activity: Risk Detective (ค้นหาความเสี่ยง)</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-xl border border-borderSlate text-xs space-y-1.5">
+                                <span class="font-bold text-amberNeon block">Scenario: บริษัท Startup แห่งหนึ่ง</span>
+                                <p class="text-slate-300">• Server อยู่บน Cloud • Admin ใช้ Password อย่างเดียว ไม่มี MFA • Backup เดือนละครั้ง • Developer ทุกคนเป็น Admin • มีข้อมูลลูกค้าแต่ไม่มี Incident Response Plan • ไม่มี Security Training</p>
+                            </div>
+                            <div class="lg:col-span-6 bg-slate-900/90 p-4 rounded-xl border border-roseNeon/40 text-xs space-y-2">
+                                <span class="font-bold text-roseNeon block">ให้ค้นหาอย่างน้อย 5 Risks แล้วตอบ:</span>
+                                <p class="text-slate-300">1. Risk คืออะไร? | 2. สาเหตุคืออะไร? | 3. ผลกระทบ? | 4. Likelihood? | 5. วิธีลด Risk และใครรับผิดชอบ?</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 19
+            {
+                title: "19. Legal Compliance คืออะไร?",
+                chapter: "COMPLIANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">COMPLIANCE DEFINITION</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Legal Compliance คืออะไร?</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 sm:p-5 rounded-2xl border border-borderSlate my-auto space-y-3 text-xs sm:text-sm">
+                            <p class="text-slate-200">
+                                <strong>Compliance</strong> คือการทำให้องค์กรปฏิบัติตามกฎหมาย กฎระเบียบ ข้อกำหนดหน่วยงานกำกับ สัญญา และมาตรฐานสากล
+                            </p>
+                            <div class="p-3 bg-tealNeon/10 border border-tealNeon/30 rounded-xl text-tealNeon font-bold text-center">
+                                Compliance ไม่ใช่แค่ “มีเอกสาร” แต่ต้องแสดง Evidence ปฏิบัติตามสายงาน: <br>
+                                <span class="text-xs text-slate-300 font-mono mt-1 block">Policy → Procedure → Implementation → Monitoring → Evidence</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 20
+            {
+                title: "20. กฎหมาย IT ที่องค์กรไทยควรรู้จัก",
+                chapter: "COMPLIANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">THAILAND IT LAWS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">4 กฎหมาย IT ที่องค์กรไทยควรรู้จัก</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
+                                    <span class="font-bold text-tealNeon block mb-1">1. PDPA (2562)</span>
+                                    <p class="text-slate-300">คุ้มครองข้อมูลส่วนบุคคลและสิทธิ Data Subject (MDES)</p>
+                                </div>
+                                <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
+                                    <span class="font-bold text-emeraldNeon block mb-1">2. พ.ร.บ. คอมพิวเตอร์</span>
+                                    <p class="text-slate-300">ความผิดเกี่ยวกับระบบและข้อมูลคอมพิวเตอร์ (ETDA)</p>
+                                </div>
+                                <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
+                                    <span class="font-bold text-amberNeon block mb-1">3. พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์</span>
+                                    <p class="text-slate-300">การทำธุรกรรม ผลทางกฎหมายของลายมือชื่อดิจิทัล (ETDA)</p>
+                                </div>
+                                <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
+                                    <span class="font-bold text-roseNeon block mb-1">4. พ.ร.บ. ไซเบอร์ (2562)</span>
+                                    <p class="text-slate-300">มาตรการ Cybersecurity องค์กร CII และภาครัฐ (NCSA)</p>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80" 
+                                         alt="Law Hammer & Code" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/131b2e/06b6d4?text=IT+Laws'"/>
+                                    <div class="absolute inset-0 bg-slate-900/20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 21
+            {
+                title: "21. Compliance Mapping",
+                chapter: "COMPLIANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">MAPPING MATRIX</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Compliance Mapping (การแปลงกฎหมายสู่ Control)</h2>
+                        </div>
+                        <div class="overflow-x-auto my-auto">
+                            <table class="w-full text-xs text-left border-collapse border border-borderSlate min-w-[500px]">
+                                <tr class="bg-slate-900 text-tealNeon font-bold border-b border-borderSlate">
+                                    <td class="p-2.5">Legal Requirement</td>
+                                    <td class="p-2.5">Technical & Organizational Control Mapping</td>
+                                </tr>
+                                <tr class="border-b border-slate-800 text-slate-300">
+                                    <td class="p-2.5 font-semibold">Personal Data Protection</td>
+                                    <td class="p-2.5">Access Control / Data Minimization Policy</td>
+                                </tr>
+                                <tr class="border-b border-slate-800 text-slate-300">
+                                    <td class="p-2.5 font-semibold">Data Security</td>
+                                    <td class="p-2.5">Encryption (At rest & In transit)</td>
+                                </tr>
+                                <tr class="border-b border-slate-800 text-slate-300">
+                                    <td class="p-2.5 font-semibold">Incident Management</td>
+                                    <td class="p-2.5">Incident Response Plan & Breached Notification</td>
+                                </tr>
+                                <tr class="border-b border-slate-800 text-slate-300">
+                                    <td class="p-2.5 font-semibold">Electronic Transactions</td>
+                                    <td class="p-2.5">Authentication / Integrity Log</td>
+                                </tr>
+                                <tr class="text-slate-300">
+                                    <td class="p-2.5 font-semibold">Cybersecurity Law</td>
+                                    <td class="p-2.5">SOC Monitoring / Threat Detection System</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 22
+            {
+                title: "22. Compliance Evidence",
+                chapter: "COMPLIANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">AUDIT PROOF</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Compliance Evidence (หลักฐานการปฏิบัติตาม)</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto text-xs">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-xl border border-borderSlate space-y-2">
+                                <span class="font-bold text-roseNeon block">💬 สถานการณ์ Auditor ถาม:</span>
+                                <p class="text-slate-400">“องค์กรของคุณมีมาตรการป้องกันข้อมูลอย่างไร?”</p>
+                                <div class="p-2 bg-roseNeon/10 text-roseNeon rounded">❌ ไม่ดี: “เรามีระบบ Security ที่ดีครับ”</div>
+                                <div class="p-2 bg-emeraldNeon/10 text-emeraldNeon rounded">✅ คำตอบที่ดีกว่า: “เรามี Access Control Policy มีการ Review สิทธิ์ทุก 6 เดือน และมี Log เป็น Evidence พร้อมสุ่มตรวจ”</div>
+                            </div>
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-xl border border-borderSlate space-y-1 text-slate-300">
+                                <span class="font-bold text-tealNeon block mb-1">ตัวอย่าง Evidence สำคัญ:</span>
+                                <p>• Access Logs / Audit Logs • Training Records</p>
+                                <p>• Incident Records • Risk Assessment Reports</p>
+                                <p>• Backup Test Logs • Security Pen-test Reports</p>
+                                <p>• Data Processing Agreement (DPA) กับ Vendor</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 23
+            {
+                title: "23. Standards vs Laws",
+                chapter: "STANDARDS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">HIERARCHY</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Standards vs Laws (ความแตกต่างสำคัญ)</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 my-auto text-center text-xs">
+                            <div class="p-3 bg-slate-900 border border-roseNeon rounded-xl">
+                                <span class="font-bold text-roseNeon block">Law</span>
+                                <p class="text-slate-400 mt-1">กฎหมายที่รัฐบังคับต้องทำ</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-tealNeon rounded-xl">
+                                <span class="font-bold text-tealNeon block">Standard</span>
+                                <p class="text-slate-400 mt-1">มาตรฐานสากลยกระดับบริหาร</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-emeraldNeon rounded-xl">
+                                <span class="font-bold text-emeraldNeon block">Framework</span>
+                                <p class="text-slate-400 mt-1">กรอบช่วยจัดระบบบริหารจัดการ</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-amberNeon rounded-xl">
+                                <span class="font-bold text-amberNeon block">Policy</span>
+                                <p class="text-slate-400 mt-1">นโยบายภายในองค์กร</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-purpleNeon rounded-xl">
+                                <span class="font-bold text-purpleNeon block">Procedure</span>
+                                <p class="text-slate-400 mt-1">ขั้นตอนการปฏิบัติงานจริง</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 24
+            {
+                title: "24. ISO/IEC 27001",
+                chapter: "STANDARDS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">ISMS STANDARD</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">ISO/IEC 27001:2022</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-borderSlate space-y-3 text-xs sm:text-sm">
+                                <p class="text-slate-200">
+                                    มาตรฐานสากลสำหรับ <strong>Information Security Management System (ISMS)</strong> กำหนดข้อกำหนดสร้าง ดำเนินการ รักษา และปรับปรุงความปลอดภัยสากล (ISO Official)
+                                </p>
+                                <div class="p-3 bg-slate-950 rounded-xl border border-borderSlate space-y-1">
+                                    <span class="text-tealNeon font-bold block mb-1"><i class="fa-solid fa-shield"></i> หัวใจสำคัญ: CIA Triad</span>
+                                    <p class="text-slate-300">• <strong>Confidentiality:</strong> ข้อมูลไม่ถูกเปิดเผยแก่ผู้ไม่มีสิทธิ์</p>
+                                    <p class="text-slate-300">• <strong>Integrity:</strong> ข้อมูลไม่ถูกแก้ไขโดยไม่ได้รับอนุญาต</p>
+                                    <p class="text-slate-300">• <strong>Availability:</strong> ข้อมูลพร้อมใช้งานเมื่อจำเป็น</p>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" 
+                                         alt="ISO Security Standard" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/131b2e/06b6d4?text=ISO+27001'"/>
+                                    <div class="absolute inset-0 bg-slate-900/20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 25
+            {
+                title: "25. NIST Cybersecurity Framework 2.0",
+                chapter: "STANDARDS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">NIST CSF 2.0</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">NIST Cybersecurity Framework 2.0</h2>
+                            <p class="text-xs text-slate-400">แนวทางบริหาร Cybersecurity Risk ครอบคลุม 6 ฟังก์ชันหลัก (NIST CSRC):</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 my-auto text-center text-xs font-bold">
+                            <div class="p-3 bg-purpleNeon/20 border border-purpleNeon rounded-xl text-purpleNeon">GOVERN</div>
+                            <div class="p-3 bg-blueNeon/20 border border-blueNeon rounded-xl text-blueNeon">IDENTIFY</div>
+                            <div class="p-3 bg-emeraldNeon/20 border border-emeraldNeon rounded-xl text-emeraldNeon">PROTECT</div>
+                            <div class="p-3 bg-amberNeon/20 border border-amberNeon rounded-xl text-amberNeon">DETECT</div>
+                            <div class="p-3 bg-roseNeon/20 border border-roseNeon rounded-xl text-roseNeon">RESPOND</div>
+                            <div class="p-3 bg-tealNeon/20 border border-tealNeon rounded-xl text-tealNeon">RECOVER</div>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-300 text-center">
+                            <strong>Key Idea:</strong> Cybersecurity ไม่ใช่แค่ Protect แต่ต้องคิดวงจรสมบูรณ์ตั้งแต่ <span class="text-tealNeon font-bold">Govern → Identify → Protect → Detect → Respond → Recover</span>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 26
+            {
+                title: "26. COBIT Framework",
+                chapter: "STANDARDS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">ENTERPRISE IT GOVERNANCE</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">COBIT 2019 Framework (ISACA)</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-borderSlate my-auto space-y-3 text-xs sm:text-sm">
+                            <p class="text-slate-200">
+                                COBIT ช่วยองค์กรเชื่อมโยงเป้าหมายธุรกิจเข้ากับเป้าหมายเทคโนโลยีอย่างเป็นระบบ:
+                            </p>
+                            <div class="flex flex-wrap justify-center items-center gap-2 font-bold text-center text-xs">
+                                <span class="px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-amberNeon">Business Goals</span> →
+                                <span class="px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-tealNeon">IT Goals</span> →
+                                <span class="px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-emeraldNeon">Processes</span> →
+                                <span class="px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-purpleNeon">Controls</span> →
+                                <span class="px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-roseNeon">Metrics</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 27
+            {
+                title: "27. เปรียบเทียบ Framework สำคัญ",
+                chapter: "STANDARDS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">FRAMEWORK COMPARISON</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">เปรียบเทียบ Framework / Standard สำคัญ</h2>
+                        </div>
+                        <div class="overflow-x-auto my-auto">
+                            <table class="w-full text-xs text-left border-collapse border border-borderSlate min-w-[500px]">
+                                <tr class="bg-slate-900 text-tealNeon font-bold border-b border-borderSlate">
+                                    <td class="p-2.5">Framework / Standard</td>
+                                    <td class="p-2.5">จุดเน้นหลัก (Focus Area)</td>
+                                </tr>
+                                <tr class="border-b border-slate-800 text-slate-300"><td class="p-2 font-bold text-tealNeon">COBIT</td><td>IT Governance & Enterprise Management</td></tr>
+                                <tr class="border-b border-slate-800 text-slate-300"><td class="p-2 font-bold text-emeraldNeon">ISO/IEC 27001</td><td>Information Security Management System (ISMS)</td></tr>
+                                <tr class="border-b border-slate-800 text-slate-300"><td class="p-2 font-bold text-amberNeon">NIST CSF 2.0</td><td>Cybersecurity Risk Management</td></tr>
+                                <tr class="border-b border-slate-800 text-slate-300"><td class="p-2 font-bold text-purpleNeon">ISO 31000</td><td>General Enterprise Risk Management</td></tr>
+                                <tr class="border-b border-slate-800 text-slate-300"><td class="p-2 font-bold text-roseNeon">ISO/IEC 27701</td><td>Privacy Information Management System (PIMS)</td></tr>
+                                <tr class="text-slate-300"><td class="p-2 font-bold text-blueNeon">ITIL</td><td>IT Service Management (ITSM)</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 28
+            {
+                title: "28. การนำ Framework หลายตัวมาใช้ร่วมกัน",
+                chapter: "STANDARDS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">INTEGRATED STACK</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">การนำหลาย Framework มาใช้ร่วมกัน (Integrated Framework Stack)</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-borderSlate my-auto space-y-2 text-xs">
+                            <div class="p-2 bg-slate-950 rounded border border-tealNeon/50 text-slate-200"><strong>COBIT:</strong> กำหนดภาพรวม IT Governance ขององค์กร</div>
+                            <div class="p-2 bg-slate-950 rounded border border-emeraldNeon/50 text-slate-200"><strong>ISO 27001:</strong> จัดระบบโครงสร้าง Information Security</div>
+                            <div class="p-2 bg-slate-950 rounded border border-amberNeon/50 text-slate-200"><strong>NIST CSF:</strong> บริหารจัดการ Cybersecurity Risk รับมือภัยไซเบอร์</div>
+                            <div class="p-2 bg-slate-950 rounded border border-purpleNeon/50 text-slate-200"><strong>PDPA:</strong> กำหนดมาตรฐานคุ้มครองข้อมูลส่วนบุคคลตามกฎหมาย</div>
+                            <div class="p-2.5 bg-gradient-to-r from-tealNeon to-emeraldNeon text-slate-950 font-bold rounded text-center">
+                                ผลลัพธ์: Law + Governance + Risk + Security + Ethics กลายเป็นระบบอันหนึ่งอันเดียวกัน
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 29
+            {
+                title: "29. Case Study: “ข้อมูลลูกค้าหลุด”",
+                chapter: "CASE STUDY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs tracking-wider">REAL-WORLD INCIDENT</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Case Study: “ข้อมูลลูกค้าหลุด 500,000 ราย”</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-borderSlate space-y-2 text-xs text-slate-300">
+                                <span class="font-bold text-roseNeon text-sm block">สถานการณ์:</span>
+                                <p>บริษัท E-Commerce ตรวจพบ Database ลูกค้า 500,000 รายถูกแฮกจากการใช้ Password ของ Admin โดยไม่มี MFA, Log ไม่สมบูรณ์, ไม่มี Incident Response Plan</p>
+                                <div class="bg-slate-950 p-2.5 rounded border border-slate-800 text-slate-300 space-y-1">
+                                    <strong class="text-tealNeon">ประเด็นวิเคราะห์:</strong> Governance / Data Governance / Risk / Law / Ethics / Standards
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80" 
+                                         alt="Data Breach Hacker" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/131b2e/f43f5e?text=Data+Breach'"/>
+                                    <div class="absolute inset-0 bg-slate-900/20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 30
+            {
+                title: "30. Ethical Dilemma: การแจ้งเตือน Data Breach",
+                chapter: "DILEMMA",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">ETHICAL DILEMMA POLL</span>
+                            <h2 class="text-xl sm:text-3xl font-bold text-white mt-1">“ควรบอกลูกค้าทันทีหรือรอให้ตรวจสอบเสร็จ?”</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto">
+                            <div class="lg:col-span-6 space-y-2 text-xs">
+                                <div class="p-3 bg-slate-900 rounded border border-slate-700">
+                                    <strong class="text-amberNeon">ฝ่าย A:</strong> “ควรรอให้รู้ข้อมูลทั้งหมดก่อน เพราะไม่อยากสร้างความตื่นตระหนก”
+                                </div>
+                                <div class="p-3 bg-slate-900 rounded border border-slate-700">
+                                    <strong class="text-tealNeon">ฝ่าย B:</strong> “ควรแจ้งโดยเร็ว เพราะลูกค้ามีสิทธิ์รู้ว่าข้อมูลอาจได้รับผลกระทบ”
+                                </div>
+                            </div>
+                            <div class="lg:col-span-6 bg-slate-900/90 p-4 rounded-xl border border-borderSlate text-xs space-y-2">
+                                <span class="font-bold text-tealNeon block">ให้นักศึกษาลงคะแนนเสียง (Interactive Poll):</span>
+                                <div class="grid grid-cols-2 gap-2" id="dilemma-buttons-container">
+                                    <button onclick="voteDilemmaOption('A')" class="p-2 bg-slate-800 hover:bg-tealNeon hover:text-slate-950 rounded border border-slate-700 font-bold transition-all">A — แจ้งทันที</button>
+                                    <button onclick="voteDilemmaOption('B')" class="p-2 bg-slate-800 hover:bg-amberNeon hover:text-slate-950 rounded border border-slate-700 font-bold transition-all">B — รอตรวจสอบเสร็จ</button>
+                                    <button onclick="voteDilemmaOption('C')" class="p-2 bg-slate-800 hover:bg-emeraldNeon hover:text-slate-950 rounded border border-slate-700 font-bold transition-all">C — แจ้งเฉพาะผู้กระทบ</button>
+                                    <button onclick="voteDilemmaOption('D')" class="p-2 bg-slate-800 hover:bg-purpleNeon hover:text-slate-950 rounded border border-slate-700 font-bold transition-all">D — ให้ Legal ตัดสินใจ</button>
+                                </div>
+                                <div id="poll-results-display" class="mt-2 text-[11px] text-slate-400"></div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 31
+            {
+                title: "31. Privacy by Design",
+                chapter: "DESIGN PRINCIPLES",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">PRIVACY BY DESIGN</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Privacy by Design (การคุ้มครองตั้งแต่การออกแบบ)</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-borderSlate my-auto space-y-3 text-xs sm:text-sm">
+                            <p class="text-slate-200">
+                                การปฏิบัติตามกฎหมายไม่ควรเกิดขึ้นหลังจากสร้างระบบเสร็จแล้ว แต่ต้องคิดตั้งแต่ <strong>Design Stage</strong>
+                            </p>
+                            <div class="p-3.5 bg-tealNeon/10 border border-tealNeon/30 rounded-xl font-bold text-tealNeon text-center">
+                                หลักคิดสากล: “Don't collect first and ask questions later.”
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 32
+            {
+                title: "32. Ethics by Design",
+                chapter: "DESIGN PRINCIPLES",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-purpleNeon text-xs tracking-wider">AI ETHICS BY DESIGN</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Ethics by Design: Accuracy ≠ Fairness</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-borderSlate space-y-2 text-xs sm:text-sm">
+                                <span class="font-bold text-purpleNeon block">Case: AI Recruitment System</span>
+                                <p class="text-slate-300">
+                                    บริษัทใช้ AI คัดเลือกพนักงานจาก Historical Employee Data แต่หากข้อมูลในอดีตมี Bias AI จะยิ่งเรียนรู้และคัดเลือกเพศหนึ่งมากกว่าอีกเพศหนึ่งอย่างไม่เป็นธรรม
+                                </p>
+                                <div class="p-2.5 bg-roseNeon/10 border border-roseNeon/30 rounded-lg text-roseNeon font-bold">
+                                    AI ทำตามข้อมูลได้ถูกต้องแม่นยำ (Accuracy) แต่ผลลัพธ์ยังอาจไม่ยุติธรรม (Fairness)!
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" 
+                                         alt="AI Bias Concept" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/131b2e/a855f7?text=Ethics+by+Design'"/>
+                                    <div class="absolute inset-0 bg-slate-900/20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 33
+            {
+                title: "33. Human Accountability",
+                chapter: "ETHICS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">HUMAN IN THE LOOP</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Human Accountability (ความรับผิดชอบของมนุษย์)</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-borderSlate my-auto space-y-3 text-xs sm:text-sm">
+                            <p class="text-slate-200 font-bold">
+                                “AI ไม่ควรกลายเป็นข้ออ้างในการหลีกเลี่ยงความรับผิดชอบขององค์กร”
+                            </p>
+                            <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 text-slate-300 space-y-1">
+                                <p>• หาก AI ประเมินผิดพลาดตัดสิทธิ์ทุนนักศึกษา มนุษย์ (University / Executives) คือผู้รับผิดชอบทางกฎหมายและจริยธรรม ไม่ใช่ตัว AI</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 34
+            {
+                title: "34. IT Governance Maturity",
+                chapter: "MATURITY MODEL",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">MATURITY LEVELS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">IT Governance Maturity (ระดับการพัฒนา)</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 my-auto text-center text-xs">
+                            <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl">
+                                <span class="font-bold text-roseNeon block">Level 1</span>
+                                <p class="text-slate-400 mt-1">Ad Hoc (เกิดปัญหาค่อยแก้)</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl">
+                                <span class="font-bold text-amberNeon block">Level 2</span>
+                                <p class="text-slate-400 mt-1">Repeatable (มีขั้นตอนบางส่วน)</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl">
+                                <span class="font-bold text-tealNeon block">Level 3</span>
+                                <p class="text-slate-400 mt-1">Defined (มี Policy & Process ชัดเจน)</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl">
+                                <span class="font-bold text-blueNeon block">Level 4</span>
+                                <p class="text-slate-400 mt-1">Managed (มี Metrics & Monitoring)</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-emeraldNeon rounded-xl">
+                                <span class="font-bold text-emeraldNeon block">Level 5</span>
+                                <p class="text-slate-400 mt-1">Optimized (ปรับปรุงต่อเนื่อง)</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 35
+            {
+                title: "35. Mini Workshop: สร้าง IT Governance",
+                chapter: "WORKSHOP",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">GROUP WORKSHOP</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Mini Workshop: ออกแบบ IT Governance ให้องค์กร</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-borderSlate my-auto text-xs space-y-2">
+                            <span class="font-bold text-tealNeon block">แบ่งกลุ่ม 4–5 คน เลือกองค์กร: University, Hospital, Bank, E-Commerce, Hotel, Startup</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-slate-300">
+                                <div class="p-2 bg-slate-950 rounded">1. 5 IT Governance Policies</div>
+                                <div class="p-2 bg-slate-950 rounded">2. 5 Data Classifications</div>
+                                <div class="p-2 bg-slate-950 rounded">3. 5 Major IT Risks</div>
+                                <div class="p-2 bg-slate-950 rounded">4. Relevant Laws</div>
+                                <div class="p-2 bg-slate-950 rounded">5. Select 2 Standards</div>
+                                <div class="p-2 bg-slate-950 rounded">6. 2 Ethical Issues</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 36
+            {
+                title: "36. Governance Canvas",
+                chapter: "WORKSHOP",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">FRAMEWORK CANVAS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Governance Canvas (ผังการกำกับดูแล)</h2>
+                        </div>
+                        <!-- Interactive/Infographic Flow -->
+                        <div class="my-auto space-y-2 text-xs text-center">
+                            <div class="p-2 bg-slate-900 font-bold text-amberNeon border border-amberNeon rounded-lg max-w-xs mx-auto">BUSINESS GOALS</div>
+                            <div class="text-tealNeon font-bold">↓</div>
+                            <div class="p-2 bg-slate-900 font-bold text-tealNeon border border-tealNeon rounded-lg max-w-sm mx-auto">IT GOVERNANCE</div>
+                            <div class="text-tealNeon font-bold">↓</div>
+                            <div class="grid grid-cols-3 gap-2 max-w-xl mx-auto font-bold">
+                                <div class="p-2 bg-slate-900 text-tealNeon border border-slate-700 rounded">DATA → PRIVACY</div>
+                                <div class="p-2 bg-slate-900 text-amberNeon border border-slate-700 rounded">RISK → SECURITY</div>
+                                <div class="p-2 bg-slate-900 text-roseNeon border border-slate-700 rounded">COMPLIANCE → LAW</div>
+                            </div>
+                            <div class="text-purpleNeon font-bold">↓</div>
+                            <div class="p-2 bg-slate-900 font-bold text-purpleNeon border border-purpleNeon rounded-lg max-w-xs mx-auto">ETHICS</div>
+                            <div class="text-emeraldNeon font-bold">↓</div>
+                            <div class="p-2 bg-emeraldNeon text-slate-950 font-extrabold rounded-lg max-w-xs mx-auto shadow-lg">DIGITAL TRUST</div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 37
+            {
+                title: "37. 10 คำถามที่ CIO ควรถาม",
+                chapter: "EXECUTIVE CHECKLIST",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">CIO CHECKLIST</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">10 คำถามที่ CIO ควรถามก่อนอนุมัติ Tech</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 my-auto text-xs text-slate-300">
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">1. เทคโนโลยีนี้สร้าง Value อะไร?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">2. กำลังเก็บข้อมูลอะไรบ้าง?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">3. ใครเป็น Data Owner?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">4. ใครเข้าถึงข้อมูลได้บ้าง?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">5. ความเสี่ยงหลักคืออะไร?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">6. มีกฎหมายอะไรเกี่ยวข้องบ้าง?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">7. Third-party Vendor มีหน้าที่อะไร?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">8. ถ้า Data Breach จะทำอย่างไร?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">9. มี Bias หรือ Ethical Risk หรือไม่?</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">10. ใครรับผิดชอบเมื่อเกิดปัญหา?</div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 38
+            {
+                title: "38. จาก “Compliance” สู่ “Digital Trust”",
+                chapter: "DIGITAL TRUST",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-emeraldNeon text-xs tracking-wider">TRUST FORMULA</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">จาก “Compliance” สู่ “Digital Trust”</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-borderSlate my-auto space-y-3 text-xs sm:text-sm text-center">
+                            <div class="flex flex-wrap justify-center gap-2 font-bold text-xs text-slate-200">
+                                <span class="p-2 bg-slate-950 border border-slate-700 rounded">Security</span> +
+                                <span class="p-2 bg-slate-950 border border-slate-700 rounded">Privacy</span> +
+                                <span class="p-2 bg-slate-950 border border-slate-700 rounded">Transparency</span> +
+                                <span class="p-2 bg-slate-950 border border-slate-700 rounded">Reliability</span> +
+                                <span class="p-2 bg-slate-950 border border-slate-700 rounded">Fairness</span> +
+                                <span class="p-2 bg-slate-950 border border-slate-700 rounded">Accountability</span>
+                            </div>
+                            <div class="text-2xl font-extrabold text-emeraldNeon text-glow-emerald">
+                                = DIGITAL TRUST
+                            </div>
+                            <p class="text-xs text-slate-400 italic">กฎหมายช่วยสร้าง “ขั้นต่ำที่ต้องทำ” | จริยธรรมช่วยสร้าง “มาตรฐานที่ควรทำ”</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 39
+            {
+                title: "39. สรุป 5 เสาหลัก",
+                chapter: "SUMMARY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">SUMMARY PILLARS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">สรุป 5 เสาหลักในการประยุกต์ใช้ในองค์กร</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 my-auto text-xs">
+                            <div class="p-3 bg-slate-900 border border-tealNeon rounded-xl">
+                                <strong class="text-tealNeon block mb-1">1. IT Governance</strong>
+                                <p class="text-slate-300">ใครตัดสินใจ?</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-emeraldNeon rounded-xl">
+                                <strong class="text-emeraldNeon block mb-1">2. Data Governance</strong>
+                                <p class="text-slate-300">ควบคุมข้อมูลอย่างไร?</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-amberNeon rounded-xl">
+                                <strong class="text-amberNeon block mb-1">3. Risk Management</strong>
+                                <p class="text-slate-300">อะไรอาจผิดพลาด?</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-roseNeon rounded-xl">
+                                <strong class="text-roseNeon block mb-1">4. Legal Compliance</strong>
+                                <p class="text-slate-300">ทำตามกฎหมายหรือไม่?</p>
+                            </div>
+                            <div class="p-3 bg-slate-900 border border-purpleNeon rounded-xl">
+                                <strong class="text-purpleNeon block mb-1">5. Standards</strong>
+                                <p class="text-slate-300">มี Framework สากลหรือไม่?</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 40
+            {
+                title: "40. Final Thinking: เลือก 3 เรื่องแรกของ CIO",
+                chapter: "FINAL THINKING",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">FINAL REFLECTION</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">“ถ้าคุณได้รับแต่งตั้งเป็น CIO ในวันพรุ่งนี้ สิ่งแรกที่คุณจะตรวจสอบคืออะไร?”</h2>
+                            <p class="text-xs text-slate-400">เลือก 3 เรื่องที่คิดว่าสำคัญที่สุด:</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-auto text-xs" id="cio-options-grid">
+                            <button onclick="toggleCIOSelection('A')" id="cio-btn-A" class="p-2.5 bg-slate-900 border border-slate-700 rounded-lg hover:border-tealNeon">A. Security</button>
+                            <button onclick="toggleCIOSelection('B')" id="cio-btn-B" class="p-2.5 bg-slate-900 border border-slate-700 rounded-lg hover:border-tealNeon">B. Data Governance</button>
+                            <button onclick="toggleCIOSelection('C')" id="cio-btn-C" class="p-2.5 bg-slate-900 border border-slate-700 rounded-lg hover:border-tealNeon">C. Legal Compliance</button>
+                            <button onclick="toggleCIOSelection('D')" id="cio-btn-D" class="p-2.5 bg-slate-900 border border-slate-700 rounded-lg hover:border-tealNeon">D. IT Policy</button>
+                            <button onclick="toggleCIOSelection('E')" id="cio-btn-E" class="p-2.5 bg-slate-900 border border-slate-700 rounded-lg hover:border-tealNeon">E. Cyber Risk</button>
+                            <button onclick="toggleCIOSelection('F')" id="cio-btn-F" class="p-2.5 bg-slate-900 border border-slate-700 rounded-lg hover:border-tealNeon">F. People & Culture</button>
+                            <button onclick="toggleCIOSelection('G')" id="cio-btn-G" class="p-2.5 bg-slate-900 border border-slate-700 rounded-lg hover:border-tealNeon">G. AI Ethics</button>
+                            <button onclick="toggleCIOSelection('H')" id="cio-btn-H" class="p-2.5 bg-slate-900 border border-slate-700 rounded-lg hover:border-tealNeon">H. Vendor Risk</button>
+                        </div>
+                        <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800 text-xs text-tealNeon text-center font-bold" id="cio-selection-summary">
+                            เลือกไปแล้ว: 0 / 3 เรื่อง
+                        </div>
+                    </div>
+                `
+            },
+            // Bonus Slide 41: Exercises
+            {
+                title: "41. แบบฝึกหัดคิดวิเคราะห์ 5 ข้อ",
+                chapter: "EXERCISES",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">ESSAY & ANALYSIS EXERCISES</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">แบบฝึกหัด</h2>
+                        </div>
+                        <div class="space-y-2 overflow-y-auto pr-1 text-xs my-auto max-h-[55vh]">
+                            <details class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                                <summary class="font-bold text-tealNeon cursor-pointer">ข้อ 1 — IT Governance (บริษัทอนุญาตให้ฝ่าย IT เลือก Cloud เองทั้งหมด)</summary>
+                                <p class="text-slate-300 mt-2"><strong>คำถาม:</strong> วิเคราะห์ปัญหาด้าน IT Governance ที่เกิดขึ้นอย่างน้อย 3 ประเด็น และเสนอรูปแบบ Governance ที่เหมาะสม (Accountability, Decision Rights, Risk, Legal, Data Ownership)</p>
+                            </details>
+                            <details class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                                <summary class="font-bold text-emeraldNeon cursor-pointer">ข้อ 2 — Data Governance & Privacy (มหาวิทยาลัยใช้ AI ทำนาย Dropout)</summary>
+                                <p class="text-slate-300 mt-2"><strong>คำถาม:</strong> วิเคราะห์การทำ Data Governance คุ้มครองสิทธินักศึกษา (Classification, Purpose, Access, Minimization, AI Ethics)</p>
+                            </details>
+                            <details class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                                <summary class="font-bold text-amberNeon cursor-pointer">ข้อ 3 — Cyber Risk (E-Commerce โดน Ransomware 3 วัน)</summary>
+                                <p class="text-slate-300 mt-2"><strong>คำถาม:</strong> วิเคราะห์ 4 Risks, สาเหตุ, ผลกระทบ, วิธีลดความเสี่ยง และ Framework ที่นำมาใช้</p>
+                            </details>
+                            <details class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                                <summary class="font-bold text-purpleNeon cursor-pointer">ข้อ 4 — Legal Compliance + Ethics (ใช้ข้อมูลลูกค้าทำ AI Personalized Ads)</summary>
+                                <p class="text-slate-300 mt-2"><strong>คำถาม:</strong> วิเคราะห์ 4 มุมมอง: Legal, Privacy, Ethical, Business Perspective</p>
+                            </details>
+                            <details class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                                <summary class="font-bold text-roseNeon cursor-pointer">ข้อ 5 — Integrated Case Study “Digital Hospital”</summary>
+                                <p class="text-slate-300 mt-2"><strong>คำถาม:</strong> ออกแบบการกำกับดูแลโรงพยาบาลดิจิทัลให้ครอบคลุม Governance, Data, Risk, Legal, Standards, Ethics, AI Accountability, Trust</p>
+                            </details>
+                        </div>
+                    </div>
+                `
+            },
+            // Bonus Slide 42: Board Meeting Simulation
+            {
+                title: "42. กิจกรรม Board Meeting Simulation",
+                chapter: "SIMULATION",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">BOARD MEETING SIMULATION</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">จำลองการประชุมคณะกรรมการ (Board Meeting)</h2>
+                        </div>
+                        <div class="bg-slate-900/80 p-3.5 rounded-xl border border-borderSlate text-xs space-y-2 my-auto">
+                            <span class="font-bold text-amberNeon">Scenario: อนุมัติใช้ AI Customer Analytics Platform หรือไม่?</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-slate-300">
+                                <div class="p-2 bg-slate-950 rounded"><strong>Group 1 CEO:</strong> Focus Business Value</div>
+                                <div class="p-2 bg-slate-950 rounded"><strong>Group 2 CIO:</strong> Focus Technology</div>
+                                <div class="p-2 bg-slate-950 rounded"><strong>Group 3 CISO:</strong> Focus Cybersecurity</div>
+                                <div class="p-2 bg-slate-950 rounded"><strong>Group 4 DPO:</strong> Focus Data Protection</div>
+                                <div class="p-2 bg-slate-950 rounded"><strong>Group 5 Legal:</strong> Focus Compliance</div>
+                                <div class="p-2 bg-slate-950 rounded"><strong>Group 6 Customer Rep:</strong> Focus Rights</div>
+                            </div>
+                            <div class="p-2 bg-slate-950 rounded border border-slate-800 text-[11px] text-slate-400">
+                                <strong>Rubric Assessment (100 คะแนน):</strong> วิเคราะห์กฎหมาย (20), ความเสี่ยง (20), Data Governance (15), Cybersecurity (15), Ethics (15), Business (10), Presentation (5)
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Bonus Slide 43: References
+            {
+                title: "43. Teaching Takeaways & References",
+                chapter: "REFERENCES",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">TAKEAWAYS & OFFICIAL REFERENCES</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Teaching Takeaways & แหล่งอ้างอิงหลัก</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto text-xs">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-3.5 rounded-xl border border-borderSlate space-y-1.5">
+                                <span class="font-bold text-emeraldNeon block">💡 Teaching Takeaways:</span>
+                                <p class="text-slate-300">• จาก “IT ทำตามกฎหมาย” → <strong class="text-tealNeon">“IT ถูกกำกับดูแลอย่างเป็นระบบ”</strong></p>
+                                <p class="text-slate-300">• จาก “ข้อมูลเป็นขององค์กร” → <strong class="text-tealNeon">“ข้อมูลมี Owner & Purpose”</strong></p>
+                                <p class="text-slate-300">• จาก “Security เป็นเรื่องฝ่าย IT” → <strong class="text-tealNeon">“Cyber Risk เป็นเรื่องทั้งองค์กร”</strong></p>
+                                <p class="text-slate-300">• จาก “Compliance คือเอกสาร” → <strong class="text-tealNeon">“Compliance คือ Evidence ปฏิบัติจริง”</strong></p>
+                            </div>
+                            <div class="lg:col-span-6 bg-slate-900/80 p-3.5 rounded-xl border border-borderSlate space-y-1 text-slate-300 text-[11px]">
+                                <span class="font-bold text-tealNeon block mb-1">📚 แหล่งอ้างอิงทางการ (Official References):</span>
+                                <p>• <strong>ISO/IEC 27001:2022:</strong> ISO Official (ISMS Standards)</p>
+                                <p>• <strong>NIST CSF 2.0:</strong> NIST Computer Security Resource Center</p>
+                                <p>• <strong>COBIT 2019:</strong> ISACA Enterprise I&T Governance</p>
+                                <p>• <strong>PDPA พ.ศ. 2562:</strong> กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (MDES)</p>
+                                <p>• <strong>พ.ร.บ. คอมพิวเตอร์ & ธุรกรรมอิเล็กทรอนิกส์:</strong> ETDA Official</p>
+                                <p>• <strong>พ.ร.บ. การรักษาความมั่นคงปลอดภัยไซเบอร์:</strong> NCSA Official</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // Functions for interactive UI elements
+        function renderSidebar() {
+            const listContainer = document.getElementById("sidebar-list");
+            listContainer.innerHTML = "";
+            
+            slides.forEach((slide, index) => {
+                const btn = document.createElement("button");
+                btn.className = `w-full text-left p-2 rounded-lg border text-xs transition-all flex justify-between items-center ${
+                    index === currentSlideIndex 
+                        ? "bg-tealNeon/10 border-tealNeon text-tealNeon font-bold" 
+                        : "bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-600"
+                }`;
+                btn.onclick = () => {
+                    goToSlide(index);
+                    if (window.innerWidth < 768) toggleSidebar();
+                };
+                
+                btn.innerHTML = `
+                    <span class="truncate max-w-[220px]">${slide.title}</span>
+                    <span class="text-[9px] bg-slate-950 px-1.5 py-0.5 rounded font-mono text-slate-500">${slide.chapter}</span>
+                `;
+                listContainer.appendChild(btn);
+            });
+        }
+
+        function filterSlides() {
+            const query = document.getElementById("slide-search").value.toLowerCase();
+            const items = document.getElementById("sidebar-list").children;
+            slides.forEach((slide, i) => {
+                if (slide.title.toLowerCase().includes(query) || slide.chapter.toLowerCase().includes(query)) {
+                    items[i].style.display = "flex";
+                } else {
+                    items[i].style.display = "none";
+                }
+            });
+        }
+
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("translate-x-full");
+        }
+
+        function renderSlide() {
+            const currentSlide = slides[currentSlideIndex];
+            document.getElementById("slide-content").innerHTML = currentSlide.html;
+            document.getElementById("header-chapter").innerText = currentSlide.chapter;
+            
+            const numText = (currentSlideIndex + 1).toString().padStart(2, '0');
+            const totalText = slides.length.toString().padStart(2, '0');
+            document.getElementById("slide-number-display").innerText = `SLIDE ${numText} / ${totalText}`;
+            
+            renderSidebar();
+            rehydrateInteractiveElements();
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slides.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderSlide();
+        }
+
+        // Interactive Timer Controller
+        function controlTimer(action) {
+            if (action === 'start') {
+                if (timerInterval) return;
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerUI();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        alert("⏱️ หมดเวลาในการทำกิจกรรมแล้ว!");
+                    }
+                }, 1000);
+            } else if (action === 'pause') {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            } else if (action === 'reset') {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerSeconds = 300;
+                updateTimerUI();
+            }
+        }
+
+        function updateTimerUI() {
+            const display = document.getElementById("countdown-display");
+            if (!display) return;
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            display.innerText = `${mins}:${secs}`;
+        }
+
+        // CIO Priority Selection Handler
+        function toggleCIOSelection(optionKey) {
+            const index = selectedCIOOptions.indexOf(optionKey);
+            if (index > -1) {
+                selectedCIOOptions.splice(index, 1);
+            } else {
+                if (selectedCIOOptions.length < 3) {
+                    selectedCIOOptions.push(optionKey);
+                } else {
+                    alert("คุณเลือกครบ 3 เรื่องแล้ว! (สามารถคลิกซ้ำเพื่อยกเลิกตัวเลือกเดิม)");
+                    return;
+                }
+            }
+            
+            // Highlight Buttons
+            ['A','B','C','D','E','F','G','H'].forEach(key => {
+                const btn = document.getElementById(`cio-btn-${key}`);
+                if (btn) {
+                    if (selectedCIOOptions.includes(key)) {
+                        btn.classList.add("bg-tealNeon", "text-slate-950", "font-bold");
+                        btn.classList.remove("bg-slate-900");
+                    } else {
+                        btn.classList.remove("bg-tealNeon", "text-slate-950", "font-bold");
+                        btn.classList.add("bg-slate-900");
+                    }
+                }
+            });
+
+            const summary = document.getElementById("cio-selection-summary");
+            if (summary) {
+                summary.innerText = `เลือกไปแล้ว (${selectedCIOOptions.length}/3 เรื่อง): ${selectedCIOOptions.join(', ') || 'ยังไม่ได้เลือก'}`;
+            }
+        }
+
+        // Dilemma Poll Handler
+        function voteDilemmaOption(optionKey) {
+            userVotedDilemma = optionKey;
+            dilemmaVotes[optionKey]++;
+            const display = document.getElementById("poll-results-display");
+            if (display) {
+                display.innerHTML = `
+                    <div class="p-2 bg-slate-950 rounded border border-tealNeon text-tealNeon">
+                        ✅ ขอบคุณสำหรับการลงคะแนน! (เลือกข้อ ${optionKey}) <br>
+                        สถิติชั้นเรียน: A: ${dilemmaVotes.A} | B: ${dilemmaVotes.B} | C: ${dilemmaVotes.C} | D: ${dilemmaVotes.D}
+                    </div>
+                `;
+            }
+        }
+
+        function rehydrateInteractiveElements() {
+            updateTimerUI();
+        }
+
+        // Event Listeners for Keyboard and Touch Gestures
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") nextSlide();
+            if (e.key === "ArrowLeft") prevSlide();
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+        document.addEventListener("touchstart", e => touchStartX = e.changedTouches[0].screenX);
+        document.addEventListener("touchend", e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) prevSlide();
+        });
+
+        // Initialize presentation deck
+        window.onload = () => {
+            renderSlide();
+        };
+    </script>
+</body>
+</html>

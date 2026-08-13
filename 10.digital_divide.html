@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ความเท่าเทียมกันทางสังคมและ Digital Divide - IT Laws & Ethics</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Thai, Sarabun, Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepDark: '#070a13',
+                        cardDark: '#0f172a',
+                        borderSlate: '#334155',
+                        emeraldNeon: '#10b981',
+                        tealNeon: '#06b6d4',
+                        amberNeon: '#f59e0b',
+                        roseNeon: '#f43f5e',
+                        indigoNeon: '#8b5cf6',
+                        skyNeon: '#0284c7'
+                    },
+                    fontFamily: {
+                        thai: ['"IBM Plex Sans Thai"', 'Sarabun', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+            background-color: #070a13;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .slide-frame {
+            transition: all 0.3s ease-in-out;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+    </style>
+</head>
+<body class="text-slate-100 flex flex-col min-h-screen select-none">
+
+    <!-- Top Navigation Utility Bar -->
+    <header class="bg-cardDark border-b border-borderSlate px-4 sm:px-8 py-3.5 flex justify-between items-center z-50 shadow-md">
+        <div class="flex items-center gap-3">
+            <span class="font-tech text-tealNeon font-bold tracking-wider text-xs sm:text-sm md:text-base">LAWS & ETHICS FOR IT & DIGITAL INNOVATION</span>
+            <span class="text-[10px] sm:text-xs bg-slate-800 text-tealNeon px-2.5 py-1 rounded-full border border-tealNeon/30 font-semibold hidden sm:inline-block">BACHELOR PROGRAM</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-4">
+            <span class="text-xs text-slate-300 hidden lg:inline"><i class="fa-solid fa-graduation-cap mr-1.5 text-tealNeon"></i> หัวข้อ: ความเท่าเทียมกันทางสังคมและ Digital Divide</span>
+            <button onclick="toggleSidebar()" class="text-slate-200 hover:text-tealNeon transition-all text-xs sm:text-sm px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg border border-borderSlate flex items-center gap-2">
+                <i class="fa-solid fa-list-ul"></i> <span class="font-semibold hidden sm:inline">สไลด์ทั้งหมด</span><span class="sm:hidden font-semibold">เมนู</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow flex relative justify-center items-center py-3 sm:py-6 px-2 sm:px-4 md:px-8">
+        
+        <!-- Slide Sidebar Navigator -->
+        <aside id="sidebar" class="fixed right-0 top-[60px] bottom-0 w-full sm:w-80 bg-cardDark border-l border-borderSlate shadow-2xl transition-transform duration-300 transform translate-x-full z-40 overflow-y-auto p-4">
+            <div class="flex justify-between items-center border-b border-borderSlate pb-3 mb-4">
+                <h3 class="font-tech text-tealNeon text-sm tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-compass"></i> SLIDE NAVIGATION
+                </h3>
+                <button onclick="toggleSidebar()" class="text-slate-400 hover:text-roseNeon text-lg sm:hidden">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="sidebar-list" class="flex flex-col gap-2">
+                <!-- Sidebar items dynamically rendered by JS -->
+            </div>
+        </aside>
+
+        <!-- Slide Frame Container: Fully Responsive Aspect Ratio -->
+        <div class="w-full max-w-7xl h-auto min-h-[78vh] lg:min-h-0 lg:aspect-[16/9] bg-cardDark rounded-2xl border-2 border-borderSlate shadow-2xl relative p-4 sm:p-7 md:p-10 lg:p-12 flex flex-col justify-between overflow-y-auto slide-frame">
+            
+            <!-- Tech Ambient Glow Effects -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-tealNeon/10 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-indigoNeon/10 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+
+            <!-- Dynamic Slide Content Injection Point -->
+            <div id="slide-content" class="relative z-10 w-full h-full flex flex-col justify-between">
+                <!-- Slide HTML rendered here -->
+            </div>
+
+            <!-- Slide Footer Bar -->
+            <div class="border-t border-borderSlate/60 pt-3 mt-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400 relative z-10">
+                <div class="flex items-center gap-2 sm:gap-4 text-center sm:text-left">
+                    <span class="font-tech text-tealNeon font-bold">COURSE: IT LAWS & ETHICS</span>
+                    <span class="hidden sm:inline text-slate-600">|</span>
+                    <span class="hidden sm:inline">Social Equality & The Digital Divide</span>
+                </div>
+                <div class="font-tech text-emeraldNeon font-bold text-xs sm:text-sm" id="slide-number-display">
+                    SLIDE 01 / 35
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Controls Floating Dock -->
+    <div class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-cardDark/95 backdrop-blur-md border border-borderSlate px-4 py-2.5 sm:px-8 sm:py-3 rounded-xl sm:rounded-full flex gap-3 sm:gap-6 items-center shadow-2xl z-30 w-[92%] sm:w-auto justify-between sm:justify-start">
+        <button onclick="prevSlide()" class="hover:text-tealNeon text-slate-300 transition-colors px-3 py-1 text-base sm:text-xl flex items-center gap-1" title="สไลด์ก่อนหน้า">
+            <i class="fa-solid fa-chevron-left"></i> <span class="text-xs hidden sm:inline">ย้อนกลับ</span>
+        </button>
+        <span class="text-xs text-slate-400 border-x border-slate-700 px-4 py-1 flex items-center gap-2 hidden sm:flex">
+            ควบคุมด้วยคีย์บอร์ด <kbd class="bg-slate-800 text-tealNeon px-1.5 py-0.5 rounded text-[10px] border border-slate-700">←</kbd> <kbd class="bg-slate-800 text-tealNeon px-1.5 py-0.5 rounded text-[10px] border border-slate-700">→</kbd>
+        </span>
+        <span class="text-xs text-slate-400 border-x border-slate-700 px-3 py-1 flex items-center gap-2 sm:hidden">
+            <i class="fa-solid fa-hand-pointer text-tealNeon"></i> ปัดเพื่อเปลี่ยนสไลด์
+        </span>
+        <button onclick="nextSlide()" class="hover:text-tealNeon text-slate-300 transition-colors px-3 py-1 text-base sm:text-xl flex items-center gap-1" title="สไลด์ถัดไป">
+            <span class="text-xs hidden sm:inline">ถัดไป</span> <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        // Store state for interactive audit / polls
+        let auditScores = { t1:0, t2:0, t3:0, t4:0, t5:0, t6:0, t7:0 };
+        let matrixAnswers = { q1:'Open', q2:'Restricted', q3:'Confidential', q4:'Restricted', q5:'Confidential', q6:'Open', q7:'Confidential' };
+
+        const slides = [
+            {
+                title: "Slide 1: Title Slide",
+                chapter: "WELCOME",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full py-2">
+                        <div class="lg:col-span-7 flex flex-col justify-center gap-3 sm:gap-5">
+                            <span class="font-tech text-tealNeon text-xs tracking-widest font-bold uppercase bg-tealNeon/10 border border-tealNeon/20 px-3.5 py-1 rounded-full self-start">LECTURE PRESENTATION</span>
+                            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight bg-gradient-to-r from-white via-slate-100 to-tealNeon bg-clip-text text-transparent">
+                                ความเท่าเทียมกันทางสังคมและ Digital Divide
+                            </h1>
+                            <h2 class="text-lg sm:text-xl md:text-2xl text-indigoNeon font-medium -mt-1 font-tech">
+                                Social Equality and the Digital Divide
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                วิชา: <strong class="text-white">Laws and Ethics for Information Technology and Digital Innovation</strong>
+                            </p>
+                            <div class="border-l-4 border-amberNeon pl-4 py-2 bg-amberNeon/5 rounded-r-lg">
+                                <h3 class="text-xs sm:text-sm md:text-base font-bold text-amberNeon flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-question"></i> คำถามเปิดชั้นเรียน:
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-200 mt-1 italic">
+                                    “ถ้าคนสองคนมี Smartphone เหมือนกัน แปลว่าทั้งสองคนมีโอกาสทางดิจิทัลเท่าเทียมกันหรือไม่?”
+                                </p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 h-full flex justify-center items-center">
+                            <div class="relative w-full max-w-[420px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-2 border-borderSlate">
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Students using technology" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://placehold.co/600x400/0f172a/06b6d4?text=Digital+Equality'"/>
+                                <div class="absolute inset-0 bg-gradient-to-t from-deepDark via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-3 text-[11px] text-slate-300 bg-slate-900/90 px-2.5 py-1 rounded-md border border-slate-700">
+                                    <i class="fa-solid fa-scale-balanced text-tealNeon mr-1"></i> Equal Access vs Equal Benefit
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 2: Learning Objectives",
+                chapter: "OBJECTIVES",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">LEARNING OUTCOMES</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">วัตถุประสงค์การเรียนรู้ (Learning Objectives)</h2>
+                            <p class="text-xs sm:text-sm text-slate-400">เมื่อเรียนจบบทนี้ นักศึกษาสามารถ:</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-auto">
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 hover:border-tealNeon/50 transition-all">
+                                <div class="w-8 h-8 rounded-lg bg-tealNeon/15 flex items-center justify-center text-tealNeon font-bold text-sm mb-2"><i class="fa-solid fa-sitemap"></i></div>
+                                <h3 class="text-xs sm:text-sm font-bold text-white">1. นิยาม & สาเหตุ</h3>
+                                <p class="text-[11px] text-slate-300 mt-1">อธิบายแนวคิด Digital Divide และวิเคราะห์สาเหตุของความเหลื่อมล้ำทางดิจิทัลได้</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 hover:border-indigoNeon/50 transition-all">
+                                <div class="w-8 h-8 rounded-lg bg-indigoNeon/15 flex items-center justify-center text-indigoNeon font-bold text-sm mb-2"><i class="fa-solid fa-file-contract"></i></div>
+                                <h3 class="text-xs sm:text-sm font-bold text-white">2. สิทธิและหลักการ</h3>
+                                <p class="text-[11px] text-slate-300 mt-1">อธิบายความสำคัญของการเข้าถึงเท่าเทียม, Right to Information และ Universal Design</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 hover:border-emeraldNeon/50 transition-all">
+                                <div class="w-8 h-8 rounded-lg bg-emeraldNeon/15 flex items-center justify-center text-emeraldNeon font-bold text-sm mb-2"><i class="fa-solid fa-universal-access"></i></div>
+                                <h3 class="text-xs sm:text-sm font-bold text-white">3. การประยุกต์ใช้งาน</h3>
+                                <p class="text-[11px] text-slate-300 mt-1">ประยุกต์แนวคิด Accessibility (WCAG/POUR) กับ Website และ Application ได้</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 hover:border-amberNeon/50 transition-all">
+                                <div class="w-8 h-8 rounded-lg bg-amberNeon/15 flex items-center justify-center text-amberNeon font-bold text-sm mb-2"><i class="fa-solid fa-gavel"></i></div>
+                                <h3 class="text-xs sm:text-sm font-bold text-white">4. กฎหมาย & จริยธรรม</h3>
+                                <p class="text-[11px] text-slate-300 mt-1">วิเคราะห์ประเด็นกฎหมาย จริยธรรม และเสนอแนวทางลดความเหลื่อมล้ำในสังคม</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigoNeon/10 border-l-4 border-indigoNeon p-3 rounded-r-xl text-xs text-slate-300">
+                            <strong>เป้าหมายสำคัญ:</strong> การพัฒนาเทคโนโลยีต้องไม่สร้างผลกระทบข้างเคียงที่ทำให้คนกลุ่มใดกลุ่มหนึ่งถูกทิ้งไว้ข้างหลัง (Digital Inclusion)
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 3: Why Digital Equality Matters?",
+                chapter: "IMPORTANCE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">REALITY CHECK</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">ทำไม Digital Equality จึงสำคัญ?</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-center">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                                <h3 class="text-xs sm:text-sm font-bold text-amberNeon flex items-center gap-2 mb-2">
+                                    <i class="fa-solid fa-university"></i> ลองจินตนาการว่า... มหาวิทยาลัยประกาศบังคับ:
+                                </h3>
+                                <p class="text-xs text-slate-300 mb-3">“ตั้งแต่ปีนี้ นักศึกษาทุกคนต้องทำทุกอย่างผ่านระบบ Online 100%”</p>
+                                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                                    <div class="bg-slate-950 p-2 rounded border border-slate-800"><i class="fa-solid fa-check text-emeraldNeon mr-1"></i> ลงทะเบียนเรียน & ส่งงาน</div>
+                                    <div class="bg-slate-950 p-2 rounded border border-slate-800"><i class="fa-solid fa-check text-emeraldNeon mr-1"></i> สอบ & ขอเอกสารสำคัญ</div>
+                                    <div class="bg-slate-950 p-2 rounded border border-slate-800"><i class="fa-solid fa-check text-emeraldNeon mr-1"></i> ติดต่ออาจารย์ & รับข่าวสาร</div>
+                                    <div class="bg-slate-950 p-2 rounded border border-slate-800"><i class="fa-solid fa-check text-emeraldNeon mr-1"></i> สมัครทุน & ชำระค่าธรรมเนียม</div>
+                                </div>
+                                <div class="mt-3 text-xs text-roseNeon font-semibold bg-roseNeon/10 p-2.5 rounded-lg border border-roseNeon/20">
+                                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> คำถาม: จะเกิดอะไรขึ้นกับนักศึกษาที่ไม่มี Laptop, เน็ตช้า, อยู่พื้นที่อับสัญญาณ, มีความพิการ, หรือขาด Digital Skills?
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-5 flex flex-col gap-3">
+                                <div class="p-4 bg-gradient-to-br from-indigoNeon/20 to-slate-900 border border-indigoNeon/30 rounded-xl">
+                                    <h4 class="text-xs sm:text-sm font-bold text-white mb-1"><i class="fa-solid fa-key text-tealNeon"></i> ประเด็นสำคัญ</h4>
+                                    <p class="text-xs text-slate-300 leading-relaxed">
+                                        <strong>Digital Transformation</strong> ที่มุ่งเน้นแต่ประสิทธิภาพ ความเร็ว และความสะดวกของระบบ โดยไม่คำนึงถึง <strong>Digital Inclusion</strong> อาจกลายเป็นตัวเร่งให้ความเหลื่อมล้ำในสังคมขยายกว้างยิ่งขึ้น
+                                    </p>
+                                </div>
+                                <div class="relative aspect-[16/9] rounded-xl overflow-hidden border border-slate-800 shadow-md">
+                                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="Students struggling with tech" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x350/0f172a/f59e0b?text=Digital+Exclusion'"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 4: Transformation to Inclusion Framework",
+                chapter: "FRAMEWORK",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">CONCEPTUAL FRAMEWORK</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">จาก Digital Transformation สู่ Digital Inclusion</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                                <span class="bg-tealNeon/20 text-tealNeon px-2.5 py-0.5 rounded text-xs font-bold font-tech">1. Digital Transformation</span>
+                                <p class="text-xs text-slate-300 mt-2">องค์กรนำเทคโนโลยีมาเปลี่ยนแปลงกระบวนการทำงาน บริการ Business Model และ Customer Experience เพื่อความมีประสิทธิภาพสูงสุด</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-indigoNeon/40">
+                                <span class="bg-indigoNeon/20 text-indigoNeon px-2.5 py-0.5 rounded text-xs font-bold font-tech">2. Digital Inclusion</span>
+                                <p class="text-xs text-slate-300 mt-2">ทำให้คนทุกกลุ่มสามารถ <strong class="text-emeraldNeon">Access → Use → Benefit</strong> (เข้าถึง → ใช้งาน → ได้รับประโยชน์) ได้อย่างเท่าเทียมและเป็นธรรม</p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Framework Chain -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                            <h3 class="text-xs font-bold text-slate-300 mb-3 text-center uppercase tracking-wider">Digital Inclusion Opportunity Chain</h3>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-center text-xs">
+                                <div class="bg-slate-900 px-3 py-2 rounded-lg border border-slate-700 flex-1 min-w-[100px]">
+                                    <div class="text-tealNeon font-bold">Technology</div>
+                                    <div class="text-[10px] text-slate-400">โครงสร้างพื้นฐาน</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-slate-600 hidden sm:inline"></i>
+                                <div class="bg-slate-900 px-3 py-2 rounded-lg border border-slate-700 flex-1 min-w-[100px]">
+                                    <div class="text-skyNeon font-bold">Access</div>
+                                    <div class="text-[10px] text-slate-400">การเข้าถึงสัญญาณ</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-slate-600 hidden sm:inline"></i>
+                                <div class="bg-slate-900 px-3 py-2 rounded-lg border border-slate-700 flex-1 min-w-[100px]">
+                                    <div class="text-indigoNeon font-bold">Ability</div>
+                                    <div class="text-[10px] text-slate-400">ทักษะ & ความสามารถ</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-slate-600 hidden sm:inline"></i>
+                                <div class="bg-slate-900 px-3 py-2 rounded-lg border border-slate-700 flex-1 min-w-[100px]">
+                                    <div class="text-amberNeon font-bold">Usage</div>
+                                    <div class="text-[10px] text-slate-400">การใช้งานอย่างมีความหมาย</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right text-slate-600 hidden sm:inline"></i>
+                                <div class="bg-emeraldNeon/20 border border-emeraldNeon/40 px-3 py-2 rounded-lg flex-1 min-w-[110px]">
+                                    <div class="text-emeraldNeon font-bold">Opportunity</div>
+                                    <div class="text-[10px] text-slate-300">โอกาสเศรษฐกิจ/สังคม</div>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 text-center mt-3">
+                                <i class="fa-solid fa-circle-exclamation text-roseNeon"></i> หากเกิดอุปสรรค (Barrier) ในขั้นตอนใดขั้นตอนหนึ่ง ความเท่าเทียมทางดิจิทัลจะไม่สามารถเกิดขึ้นได้จริง
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 5: What is the Digital Divide?",
+                chapter: "DEFINITION",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">DEFINITION & GLOBAL DATA</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Digital Divide คืออะไร?</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-center">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                    <strong class="text-tealNeon">Digital Divide (ความเหลื่อมล้ำทางดิจิทัล)</strong> หมายถึง ช่องว่างหรือความแตกต่างระหว่างบุคคล กลุ่มคน ชุมชน หรือประเทศในการเข้าถึงและใช้ประโยชน์จากเทคโนโลยีดิจิทัล
+                                </p>
+                                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                                    <div class="bg-slate-950 p-2 rounded border border-slate-800"><i class="fa-solid fa-wifi text-tealNeon mr-1"></i> Infrastructure & Device</div>
+                                    <div class="bg-slate-950 p-2 rounded border border-slate-800"><i class="fa-solid fa-coins text-amberNeon mr-1"></i> Affordability (ราคา)</div>
+                                    <div class="bg-slate-950 p-2 rounded border border-slate-800"><i class="fa-solid fa-graduation-cap text-indigoNeon mr-1"></i> Digital & Info Literacy</div>
+                                    <div class="bg-slate-950 p-2 rounded border border-slate-800"><i class="fa-solid fa-universal-access text-emeraldNeon mr-1"></i> Accessibility & Safety</div>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-950 p-4 rounded-xl border border-indigoNeon/30">
+                                <div class="flex items-center gap-2 text-indigoNeon font-bold text-xs mb-2">
+                                    <i class="fa-solid fa-globe"></i> ITU Report (2025 Highlights)
+                                </div>
+                                <div class="text-3xl font-bold text-white font-tech">2.2 Billion</div>
+                                <p class="text-xs text-roseNeon font-medium mt-1">ประชากรโลกราว 2.2 พันล้านคนยังคง Offline อยู่</p>
+                                <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                                    แม้ Mobile Broadband จะครอบคลุมพื้นที่กว้างขึ้น แต่ปัญหาหลักในปัจจุบันคือนโยบายเรื่อง <strong>คุณภาพ (Quality)</strong> และ <strong>ความสามารถในการจ่าย (Affordability)</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 6: 3 Levels of Digital Divide",
+                chapter: "THREE LEVELS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">TAXONOMY</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Digital Divide ไม่ได้มีเพียง “หนึ่งช่องว่าง”</h2>
+                            <p class="text-xs text-slate-400">การศึกษาแบ่งความเหลื่อมล้ำทางดิจิทัลออกเป็น 3 ระดับสำคัญ:</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto">
+                            <!-- Level 1 -->
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-tealNeon/40 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-tech text-tealNeon bg-tealNeon/10 px-2 py-0.5 rounded border border-tealNeon/20">LEVEL 1</span>
+                                    <h3 class="text-sm font-bold text-white mt-2">Access Divide</h3>
+                                    <p class="text-xs text-tealNeon mt-0.5 font-medium">ใครสามารถเข้าถึงอุปกรณ์/อินเทอร์เน็ตได้บ้าง?</p>
+                                    <ul class="text-[11px] text-slate-300 mt-2 space-y-1">
+                                        <li>• สัญญาณ Internet / Broadband</li>
+                                        <li>• มี Computer หรือ Smartphone</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Level 2 -->
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-indigoNeon/40 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-tech text-indigoNeon bg-indigoNeon/10 px-2 py-0.5 rounded border border-indigoNeon/20">LEVEL 2</span>
+                                    <h3 class="text-sm font-bold text-white mt-2">Usage & Skills Divide</h3>
+                                    <p class="text-xs text-indigoNeon mt-0.5 font-medium">แม้มี Internet แต่ใช้อย่างมีประสิทธิภาพแค่ไหน?</p>
+                                    <ul class="text-[11px] text-slate-300 mt-2 space-y-1">
+                                        <li>• Digital / Info Literacy</li>
+                                        <li>• Cybersecurity Awareness</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Level 3 -->
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-emeraldNeon/40 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-tech text-emeraldNeon bg-emeraldNeon/10 px-2 py-0.5 rounded border border-emeraldNeon/20">LEVEL 3</span>
+                                    <h3 class="text-sm font-bold text-white mt-2">Outcome Divide</h3>
+                                    <p class="text-xs text-emeraldNeon mt-0.5 font-medium">ใครเปลี่ยนเทคโนโลยีเป็นประโยชน์ได้มากกว่า?</p>
+                                    <ul class="text-[11px] text-slate-300 mt-2 space-y-1">
+                                        <li>• ใช้เพื่อเรียน/ทำงาน/สร้างอาชีพ</li>
+                                        <li>• ใช้เพื่อความบันเทิงเป็นหลัก</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-roseNeon/10 border-l-4 border-roseNeon p-3 rounded-r-xl text-xs text-slate-200 text-center font-bold">
+                            สรุปสำคัญ: Access ≠ Equality of Outcome (การมีอุปกรณ์ไม่ได้ประกันว่าจะได้ผลลัพธ์ที่เท่าเทียม)
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 7: Activity - Smartphone Equality?",
+                chapter: "ACTIVITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">INTERACTIVE GROUP DISCUSSION</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">กิจกรรม: “ทุกคนมี Smartphone แล้วเท่าเทียมจริงหรือ?”</h2>
+                        </div>
+                        
+                        <!-- Interactive Persona Selector -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-auto">
+                            <button onclick="showPersona('A')" id="btn-pA" class="p-3 bg-tealNeon/20 border-2 border-tealNeon rounded-xl text-left transition-all">
+                                <div class="text-xs font-bold text-tealNeon">Person A</div>
+                                <div class="text-[11px] text-white">นักศึกษากรุงเทพฯ</div>
+                                <div class="text-[10px] text-slate-400">Laptop + Wi-Fi + Phone</div>
+                            </button>
+                            <button onclick="showPersona('B')" id="btn-pB" class="p-3 bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-xl text-left transition-all">
+                                <div class="text-xs font-bold text-skyNeon">Person B</div>
+                                <div class="text-[11px] text-white">นักศึกษาต่างจังหวัด</div>
+                                <div class="text-[10px] text-slate-400">Smartphone แต่ไม่มี Laptop</div>
+                            </button>
+                            <button onclick="showPersona('C')" id="btn-pC" class="p-3 bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-xl text-left transition-all">
+                                <div class="text-xs font-bold text-amberNeon">Person C</div>
+                                <div class="text-[11px] text-white">ผู้สูงอายุ</div>
+                                <div class="text-[10px] text-slate-400">มี Phone แต่ Skills ต่ำ</div>
+                            </button>
+                            <button onclick="showPersona('D')" id="btn-pD" class="p-3 bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-xl text-left transition-all">
+                                <div class="text-xs font-bold text-roseNeon">Person D</div>
+                                <div class="text-[11px] text-white">ผู้พิการทางสายตา</div>
+                                <div class="text-[10px] text-slate-400">App ไม่รองรับ Screen Reader</div>
+                            </button>
+                        </div>
+
+                        <!-- Persona Detailed Feedback Display -->
+                        <div id="persona-detail" class="bg-slate-950 p-4 rounded-xl border border-slate-800 min-h-[120px] flex flex-col justify-center">
+                            <!-- Injected by JS function showPersona -->
+                        </div>
+
+                        <div class="text-[11px] text-slate-400 text-center">
+                            <i class="fa-solid fa-clock text-amberNeon"></i> เวลาทำกิจกรรม: 5–10 นาที | ลองวิเคราะห์: ใครมี Digital Barrier และเกิดจากอะไร?
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 8: 6 Dimensions of Equal Access",
+                chapter: "ACCESSIBILITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">UNIVERSAL & MEANINGFUL CONNECTIVITY</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">การเข้าถึงเทคโนโลยีอย่างเท่าเทียม (6 มิติ)</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-auto text-xs">
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-tealNeon font-bold flex items-center gap-1.5"><i class="fa-solid fa-signal"></i> 1. Availability</div>
+                                <div class="text-[11px] text-slate-300 mt-1">มีโครงข่าย/บริการในพื้นที่หรือไม่?</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-amberNeon font-bold flex items-center gap-1.5"><i class="fa-solid fa-wallet"></i> 2. Affordability</div>
+                                <div class="text-[11px] text-slate-300 mt-1">ราคาค่าบริการจ่ายไหวหรือไม่?</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-skyNeon font-bold flex items-center gap-1.5"><i class="fa-solid fa-gauge-high"></i> 3. Quality</div>
+                                <div class="text-[11px] text-slate-300 mt-1">ความเร็ว/ความเสถียรดีพอหรือไม่?</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-indigoNeon font-bold flex items-center gap-1.5"><i class="fa-solid fa-laptop font-bold"></i> 4. Devices</div>
+                                <div class="text-[11px] text-slate-300 mt-1">มีอุปกรณ์ที่เหมาะสมกับการใช้งานหรือไม่?</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-emeraldNeon font-bold flex items-center gap-1.5"><i class="fa-solid fa-user-gear"></i> 5. Skills</div>
+                                <div class="text-[11px] text-slate-300 mt-1">มีทักษะใช้งานเทคโนโลยีเป็นหรือไม่?</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-roseNeon font-bold flex items-center gap-1.5"><i class="fa-solid fa-shield-halved"></i> 6. Security</div>
+                                <div class="text-[11px] text-slate-300 mt-1">ปลอดภัยจาก Scam & Cyber Threats หรือไม่?</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-3 rounded-xl border border-tealNeon/30 text-xs text-center text-tealNeon font-bold">
+                            ดังนั้น: การแจก Smartphone เพียงอย่างเดียว ไม่เท่ากับ การสร้างความเท่าเทียมทางดิจิทัล!
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 9: Availability vs Affordability",
+                chapter: "POLICY DILEMMA",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">POLICY ANALYSIS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Availability vs Affordability</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+                                <h3 class="font-bold text-amberNeon text-sm"><i class="fa-solid fa-tower-cell"></i> สถานการณ์สมมติ:</h3>
+                                <p class="text-slate-300">รัฐบาลสร้าง Internet ความเร็วสูงในหมู่บ้านชนบทห่างไกล แต่คิดค่าบริการเดือนละ 1,500 บาท</p>
+                                <div class="bg-slate-950 p-2.5 rounded border border-slate-800 text-[11px]">
+                                    <p class="text-slate-400">ถาม: ประชาชน “เข้าถึง Internet” แล้วหรือยัง?</p>
+                                    <p class="text-tealNeon font-bold mt-1">ทางเทคนิค: YES (Available) | ทางสังคม: NO (Not Affordable)</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-indigoNeon/30 flex flex-col justify-between">
+                                <h3 class="font-bold text-white text-sm"><i class="fa-solid fa-brain text-indigoNeon"></i> กิจกรรมคิดวิเคราะห์นโยบาย:</h3>
+                                <p class="text-xs text-slate-300">หากคุณเป็นผู้กำหนดนโยบาย (Policy Maker) คุณจะเลือกทางใด?</p>
+                                <div class="grid grid-cols-2 gap-2 mt-2">
+                                    <button onclick="alert('Option A Focuses on speed/infra but risks leaving low-income behind without subsidies.')" class="p-2 bg-slate-800 hover:bg-slate-700 rounded text-[11px] text-amberNeon border border-slate-700">
+                                        <strong>Option A:</strong> เน็ตเร็วมาก แต่ราคาแพง
+                                    </button>
+                                    <button onclick="alert('Option B Focuses on social equity & affordability for broader adoption.')" class="p-2 bg-slate-800 hover:bg-slate-700 rounded text-[11px] text-emeraldNeon border border-slate-700">
+                                        <strong>Option B:</strong> เน็ตปานกลาง แต่ราคาเข้าถึงได้
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigoNeon/10 border-l-4 border-indigoNeon p-3 rounded-r-xl text-xs text-slate-300">
+                            <strong>Key Takeaway:</strong> สัญญาณเน็ตที่จับได้ แต่เอไม่อาจจ่ายได้ = ความเท่าเทียมที่เกิดเพียงบนกระดาษ (Available ≠ Affordable)
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 10: Economic Dimension",
+                chapter: "ECONOMIC IMPACT",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">VICIOUS CYCLE</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Digital Divide ในมิติเศรษฐกิจ</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto items-center">
+                            <div class="lg:col-span-5 bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
+                                <div class="text-xs border-b border-slate-800 pb-2">
+                                    <span class="text-emeraldNeon font-bold"><i class="fa-solid fa-arrow-up"></i> กลุ่มรายได้สูง:</span>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Laptop หลายเครื่อง, Fiber Home Internet, Cloud, Paid Software, Online Courses, AI Tools</p>
+                                </div>
+                                <div class="text-xs">
+                                    <span class="text-roseNeon font-bold"><i class="fa-solid fa-arrow-down"></i> กลุ่มรายได้ต่ำ:</span>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Smartphone เครื่องเดียว (Shared Device), Limited Mobile Data, Free Wi-Fi, Limited Learning</p>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7 bg-slate-950 p-4 rounded-xl border border-roseNeon/30">
+                                <h3 class="text-xs font-bold text-roseNeon mb-3 text-center uppercase tracking-wider"><i class="fa-solid fa-rotate text-roseNeon mr-1"></i> วงจรความเหลื่อมล้ำทางเศรษฐกิจและเทคโนโลยี</h3>
+                                <div class="flex flex-col gap-1.5 text-xs text-center font-bold">
+                                    <div class="bg-slate-900 p-2 rounded text-slate-200 border border-slate-800">Income Inequality (ความเหลื่อมล้ำทางรายได้)</div>
+                                    <div class="text-roseNeon"><i class="fa-solid fa-arrow-down"></i></div>
+                                    <div class="bg-slate-900 p-2 rounded text-amberNeon border border-slate-800">Technology Inequality (ความเหลื่อมล้ำทางเทคโนโลยี)</div>
+                                    <div class="text-roseNeon"><i class="fa-solid fa-arrow-down"></i></div>
+                                    <div class="bg-slate-900 p-2 rounded text-indigoNeon border border-slate-800">Education Inequality (ความเหลื่อมล้ำทางการศึกษา)</div>
+                                    <div class="text-roseNeon"><i class="fa-solid fa-arrow-down"></i></div>
+                                    <div class="bg-slate-900 p-2 rounded text-roseNeon border border-slate-800">Job Opportunity Inequality (ความเหลื่อมล้ำทางโอกาสอาชีพ)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 11: Geographic & Spatial Divide",
+                chapter: "URBAN VS RURAL",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">GEOGRAPHIC DIVIDE</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Digital Divide กับพื้นที่ (Urban vs Rural)</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <!-- Urban -->
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-emeraldNeon/30 space-y-2">
+                                <div class="text-emeraldNeon font-bold text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-city"></i> Urban (เมืองใหญ่)
+                                </div>
+                                <ul class="text-xs text-slate-300 space-y-1.5">
+                                    <li>• Infrastructure โครงสร้างพื้นฐานสมบูรณ์</li>
+                                    <li>• ผู้ให้บริการแข่งขันสูง (ราคาถูกลง)</li>
+                                    <li>• Public Wi-Fi & Co-working spaces หลากหลาย</li>
+                                    <li>• บริการ Digital Services และโครงข่าย 5G ครอบคลุม</li>
+                                </ul>
+                            </div>
+
+                            <!-- Rural -->
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-roseNeon/30 space-y-2">
+                                <div class="text-roseNeon font-bold text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-mountain-sun"></i> Rural / Remote Areas (ชนบท/ห่างไกล)
+                                </div>
+                                <ul class="text-xs text-slate-300 space-y-1.5">
+                                    <li>• สัญญาณไม่ครอบคลุม อับสัญญาณในบางจุด</li>
+                                    <li>• คุณภาพ Internet และความเร็วต่ำ</li>
+                                    <li>• ค่าใช้จ่ายการเดินทางสูงขึ้นเพื่อเข้าถึงบริการ</li>
+                                    <li>• อุปกรณ์มีจำกัด & บุคลากร IT ในพื้นที่น้อย</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300">
+                            <strong>ITU Note:</strong> ช่องว่างระหว่าง Urban และ Rural ยังคงมีอยู่ทั่วโลก แม้บางประเทศจะเริ่มลดช่องว่างลงด้วยนโยบายอุดหนุนรัฐบาล
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 12: Thailand Case - Net Pracharat",
+                chapter: "CASE STUDY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">THAILAND INITIATIVE</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">ตัวอย่างประเทศไทย: โครงการเน็ตประชารัฐ (Net Pracharat)</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-center">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2.5">
+                                <h3 class="text-xs sm:text-sm font-bold text-tealNeon">ขยายโครงสร้างพื้นฐาน Internet สู่หมู่บ้านชนบท</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    การติดตั้งเคเบิลใยแก้วนำแสงและ Free Wi-Fi จุดบริการประจำหมู่บ้าน เพื่อให้ประชาชนในพื้นที่ห่างไกลสามารถเข้าถึง Broadband Internet ได้
+                                </p>
+                                <div class="p-2.5 bg-slate-950 rounded border border-slate-800 text-xs text-emeraldNeon font-semibold">
+                                    <i class="fa-solid fa-lightbulb mr-1"></i> สะท้อนว่า: Digital Inclusion ต้องเริ่มตั้งแต่ Infrastructure ไม่ใช่รอให้ประชาชน "ปรับตัวเอง" ฝ่ายเดียว
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-5 bg-amberNeon/10 border border-amberNeon/30 p-4 rounded-xl space-y-2">
+                                <h4 class="text-xs font-bold text-amberNeon flex items-center gap-1.5"><i class="fa-solid fa-comments"></i> ประเด็นอภิปรายถกเถียง:</h4>
+                                <p class="text-xs text-slate-200 italic leading-relaxed">
+                                    “หากรัฐบอกว่า ประชาชนทุกคนสามารถใช้บริการภาครัฐ Online ได้ แต่บางพื้นที่ไม่มี Internet ที่มีคุณภาพ ใครควรเป็นผู้รับผิดชอบ?”
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 13: Elderly & Cognitive Barrier",
+                chapter: "ELDERLY DIVIDE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">DEMOGRAPHIC DIVIDE</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Digital Divide กับผู้สูงอายุ</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto items-center">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+                                <h3 class="font-bold text-roseNeon text-sm"><i class="fa-solid fa-person-cane"></i> Barriers สำหรับผู้สูงอายุ:</h3>
+                                <ul class="space-y-1.5 text-slate-300">
+                                    <li>• ไม่คุ้นเคยกับ UI / ตัวอักษรเล็กเกินไป</li>
+                                    <li>• ปุ่มซับซ้อน / Password จำยาก</li>
+                                    <li>• กลัว Scam & Cyber Crime</li>
+                                    <li>• ไม่เข้าใจคำศัพท์ภาษาอังกฤษเทคนิค</li>
+                                </ul>
+                            </div>
+
+                            <div class="lg:col-span-6 bg-slate-950 p-4 rounded-xl border border-indigoNeon/30 space-y-2">
+                                <h3 class="font-bold text-indigoNeon text-sm"><i class="fa-solid fa-mobile-screen-button"></i> ตัวอย่าง App ธนาคาร:</h3>
+                                <p class="text-xs text-slate-300">
+                                    OTP / PIN / Biometrics / 2FA / QR Payment — สำหรับคนรุ่นใหม่อาจสะดวก แต่สำหรับผู้สูงอายุสิ่งนี้คือ <strong class="text-roseNeon">Cognitive Barrier</strong>
+                                </p>
+                                <div class="p-2 bg-indigoNeon/10 rounded border border-indigoNeon/20 text-[11px] text-slate-300 font-bold text-center">
+                                    Technology ที่ “ใช้งานได้” ≠ Technology ที่ “ทุกคนใช้งานได้ง่าย”
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 14: Persons with Disabilities & WCAG",
+                chapter: "DISABILITY & WCAG",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">ACCESSIBILITY REQUIREMENTS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Digital Divide กับคนพิการ</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto text-xs">
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-tealNeon font-bold mb-1"><i class="fa-solid fa-eye-slash"></i> ทางสายตา</div>
+                                <p class="text-[11px] text-slate-300">Screen Reader, Alt Text, Semantic HTML, Keyboard Nav</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-amberNeon font-bold mb-1"><i class="fa-solid fa-ear-deaf"></i> ทางการได้ยิน</div>
+                                <p class="text-[11px] text-slate-300">Captions, Transcripts, Visual Alerts, Sign Language</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-indigoNeon font-bold mb-1"><i class="fa-solid fa-wheelchair"></i> ทางการเคลื่อนไหว</div>
+                                <p class="text-[11px] text-slate-300">Keyboard Access, Voice Control, Large Click Targets</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-emeraldNeon font-bold mb-1"><i class="fa-solid fa-brain"></i> ทางการเรียนรู้</div>
+                                <p class="text-[11px] text-slate-300">Plain Language, Clear Layout, Low Cognitive Load</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-3 rounded-xl border border-borderSlate text-xs text-slate-300">
+                            <strong>DGA & Standard Reference:</strong> DGA ประเทศไทยกำหนดมาตรฐานเว็บไซต์ภาครัฐโดยอ้างอิง WCAG (POUR) เพื่อให้คนพิการเข้าถึงข้อมูลสาธารณะได้อย่างเป็นธรรม
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 15: Right to Information",
+                chapter: "HUMAN RIGHTS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">RIGHT TO INFORMATION</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">สิทธิในการเข้าถึงข้อมูล (Right to Information)</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-center">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+                                <p class="text-slate-200 leading-relaxed">ในสังคมดิจิทัล “ข้อมูล” มีความสำคัญต่อการศึกษา การทำธุรกรรม และการตรวจสอบภาครัฐ</p>
+                                <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                                    <div class="bg-slate-950 p-2 rounded"><i class="fa-solid fa-check text-tealNeon mr-1"></i> การศึกษา & อาชีพ</div>
+                                    <div class="bg-slate-950 p-2 rounded"><i class="fa-solid fa-check text-tealNeon mr-1"></i> สิทธิรับบริการภาครัฐ</div>
+                                    <div class="bg-slate-950 p-2 rounded"><i class="fa-solid fa-check text-tealNeon mr-1"></i> การตัดสินใจในชีวิต</div>
+                                    <div class="bg-slate-950 p-2 rounded"><i class="fa-solid fa-check text-tealNeon mr-1"></i> การมีส่วนร่วมทางสังคม</div>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-5 bg-roseNeon/10 border border-roseNeon/30 p-4 rounded-xl text-center">
+                                <div class="text-roseNeon font-bold text-sm mb-1">WARNING PARADOX</div>
+                                <div class="text-base font-bold text-white font-tech">Information Exists ≠ Information Is Accessible</div>
+                                <p class="text-xs text-slate-300 mt-2">แม้ข้อมูลมีอยู่บนเว็บไซต์ แต่ถ้าประชาชนไม่สามารถเข้าถึงหรืออ่านได้จริง สิทธินั้นก็ไม่เกิดขึ้นจริง</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 16: Scanned PDF Barrier & UN CRPD",
+                chapter: "ACCESSIBILITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">ACCESSIBILITY CASE STUDY</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Access to Information และ Accessibility</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-roseNeon/40 space-y-2 text-xs">
+                                <div class="text-roseNeon font-bold text-sm"><i class="fa-solid fa-file-pdf"></i> ตัวอย่าง: เอกสารราชการแบบ PDF Scan Image</div>
+                                <ul class="space-y-1.5 text-slate-300">
+                                    <li>• PDF ที่สแกนจากกระดาษเป็นไฟล์ภาพ</li>
+                                    <li>• ไม่มี Text Layer / Heading Structure</li>
+                                    <li>• คนทั่วไปอ่านได้ แต่ Screen Reader อ่านเป็นภาพว่างเปล่า!</li>
+                                </ul>
+                                <div class="p-2 bg-roseNeon/10 rounded text-roseNeon font-bold text-center">
+                                    ข้อมูลถูกเผยแพร่แล้ว แต่ ข้อมูลยังไม่ Accessible!
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-indigoNeon/40 space-y-2 text-xs">
+                                <div class="text-indigoNeon font-bold text-sm"><i class="fa-solid fa-scale-balanced"></i> UN CRPD Article 21</div>
+                                <p class="text-slate-300 leading-relaxed">
+                                    อนุสัญญาว่าด้วยสิทธิของคนพิการ (UN CRPD Article 21) ให้ความสำคัญกับการที่คนพิการสามารถแสวงหา รับ และส่งข้อมูลได้อย่างเท่าเทียม ในรูปแบบและเทคโนโลยีที่เข้าถึงได้โดยไม่เสียค่าใช้จ่ายเพิ่มเติม
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 17: Right to Information vs Privacy",
+                chapter: "ETHICS & LAWS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">LEGAL & ETHICAL BALANCE</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">สิทธิในการเข้าถึงข้อมูล ≠ สิทธิที่จะเข้าถึงทุกอย่าง</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-center">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+                                <h3 class="font-bold text-amberNeon text-sm"><i class="fa-solid fa-scale-unbalanced"></i> สรุปหลักคิดสมดุล:</h3>
+                                <p class="text-slate-300">
+                                    “ทุกคนควรมีสิทธิเข้าถึงข้อมูล” ไม่ได้แปลว่า “เปิดดูข้อมูลได้ทุกประเภท” ผู้พัฒนาและนักกฎหมายไอทีต้องสร้างสมดุลระหว่าง:
+                                </p>
+                                <div class="grid grid-cols-2 gap-2 font-bold text-center">
+                                    <div class="bg-tealNeon/10 border border-tealNeon/30 p-2 rounded text-tealNeon">Right to Information</div>
+                                    <div class="bg-roseNeon/10 border border-roseNeon/30 p-2 rounded text-roseNeon">Privacy & Security</div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-2">
+                                <div class="text-slate-200 font-bold"><i class="fa-solid fa-lock text-roseNeon"></i> ข้อมูลที่มีข้อจำกัด (Confidential):</div>
+                                <ul class="text-slate-400 space-y-1">
+                                    <li>• Personal Data (ข้อมูลส่วนบุคคล)</li>
+                                    <li>• Medical Records (ประวัติสุขภาพ)</li>
+                                    <li>• National Security Information</li>
+                                    <li>• Confidential Business Trade Secrets</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 18: Activity - Data Governance Matrix",
+                chapter: "ACTIVITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">INTERACTIVE MATRIX</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">กิจกรรม: “เปิดข้อมูล หรือ ปกป้องข้อมูล?”</h2>
+                            <p class="text-xs text-slate-400">เลือกประเภทการจัดเก็บ/เปิดเผยข้อมูลที่เหมาะสมสำหรับแต่ละรายการ:</p>
+                        </div>
+                        
+                        <div class="overflow-x-auto my-auto text-xs">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-900 text-tealNeon border-b border-slate-800">
+                                        <th class="p-2.5">รายการข้อมูล</th>
+                                        <th class="p-2.5 text-center">Open (สาธารณะ)</th>
+                                        <th class="p-2.5 text-center">Restricted (จำกัดสิทธิ์)</th>
+                                        <th class="p-2.5 text-center">Confidential (ลับเฉพาะ)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800 text-slate-300">
+                                    <tr>
+                                        <td class="p-2">1. งบประมาณโครงการรัฐ</td>
+                                        <td class="text-center"><input type="radio" name="dg1" onclick="checkDataGov('q1','Open')" class="accent-tealNeon"></td>
+                                        <td class="text-center"><input type="radio" name="dg1" onclick="checkDataGov('q1','Restricted')" class="accent-tealNeon"></td>
+                                        <td class="text-center"><input type="radio" name="dg1" onclick="checkDataGov('q1','Confidential')" class="accent-tealNeon"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">2. เลขบัตรประชาชนประชาชน</td>
+                                        <td class="text-center"><input type="radio" name="dg2" onclick="checkDataGov('q3','Open')" class="accent-tealNeon"></td>
+                                        <td class="text-center"><input type="radio" name="dg2" onclick="checkDataGov('q3','Restricted')" class="accent-tealNeon"></td>
+                                        <td class="text-center"><input type="radio" name="dg2" onclick="checkDataGov('q3','Confidential')" class="accent-tealNeon"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">3. ผลตรวจสุขภาพผู้ป่วย</td>
+                                        <td class="text-center"><input type="radio" name="dg3" onclick="checkDataGov('q5','Open')" class="accent-tealNeon"></td>
+                                        <td class="text-center"><input type="radio" name="dg3" onclick="checkDataGov('q5','Restricted')" class="accent-tealNeon"></td>
+                                        <td class="text-center"><input type="radio" name="dg3" onclick="checkDataGov('q5','Confidential')" class="accent-tealNeon"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">4. พิกัด GPS แบบ Real-time ของบุคคล</td>
+                                        <td class="text-center"><input type="radio" name="dg4" onclick="checkDataGov('q7','Open')" class="accent-tealNeon"></td>
+                                        <td class="text-center"><input type="radio" name="dg4" onclick="checkDataGov('q7','Restricted')" class="accent-tealNeon"></td>
+                                        <td class="text-center"><input type="radio" name="dg4" onclick="checkDataGov('q7','Confidential')" class="accent-tealNeon"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="datagov-feedback" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-xs text-amberNeon text-center font-semibold">
+                            เลือกลองคลิกประเมินระดับชั้นข้อมูลเพื่อดูข้อสรุปทางจริยธรรม
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 19: Universal Design Concept",
+                chapter: "UNIVERSAL DESIGN",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">DESIGN PHILOSOPHY</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Universal Design คืออะไร?</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-tealNeon/40 space-y-2 text-xs">
+                                <h3 class="font-bold text-tealNeon text-sm"><i class="fa-solid fa-pen-ruler"></i> Core Concept:</h3>
+                                <p class="text-slate-300 leading-relaxed">
+                                    การออกแบบผลิตภัณฑ์ บริการ หรือระบบ ให้สามารถใช้งานได้โดยคนจำนวนมากที่สุด <strong>ตั้งแต่ต้น (Design for diversity from the beginning)</strong>
+                                </p>
+                                <div class="p-2 bg-roseNeon/10 border border-roseNeon/20 rounded text-roseNeon font-bold">
+                                    ไม่ใช่: Design for average user → แล้วมาแก้ไขย้อนหลัง (Fix accessibility later)
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-indigoNeon/40 space-y-2 text-xs">
+                                <h3 class="font-bold text-indigoNeon text-sm"><i class="fa-solid fa-globe"></i> ITU Standard Alignment:</h3>
+                                <p class="text-slate-300 leading-relaxed">
+                                    ITU ระบุว่า Digital Accessibility ควรถูกนำมาคิดตั้งแต่ต้นในทุกระดับ ทั้งในด้าน policy, regulation, technology development และการส่งมอบบริการดิจิทัล
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 20: Universal Design in Real Life",
+                chapter: "UNIVERSAL DESIGN",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">REAL WORLD EXAMPLES</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Universal Design ในชีวิตประจำวัน</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto text-xs">
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+                                <div class="text-tealNeon font-bold text-sm mb-1"><i class="fa-solid fa-wheelchair text-tealNeon mr-1"></i> Ramp (ทางลาด)</div>
+                                <p class="text-slate-300">สร้างขึ้นเพื่อ Wheelchair แต่มีประโยชน์กับ ผู้สูงอายุ, เด็กเล็ก, คนลากกระเป๋าเดินทาง, พนักงานขนสินค้า</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+                                <div class="text-amberNeon font-bold text-sm mb-1"><i class="fa-solid fa-door-open text-amberNeon mr-1"></i> Automatic Door</div>
+                                <p class="text-slate-300">ช่วยผู้พิการ และช่วยคนที่ถือของสองมือ, ผู้สูงอายุ, ผู้ปกครองที่เข็นรถเด็ก</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+                                <div class="text-emeraldNeon font-bold text-sm mb-1"><i class="fa-solid fa-closed-captioning text-emeraldNeon mr-1"></i> Captions (คำบรรยาย)</div>
+                                <p class="text-slate-300">ช่วยคนหูหนวก และช่วยคนที่อยู่ในที่เสียงดัง, คนเปิดดูคลิปโดยไม่เปิดเสียง, ผู้เรียนภาษา</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigoNeon/10 border-l-4 border-indigoNeon p-3 rounded-r-xl text-xs text-slate-300">
+                            <strong>Key Concept:</strong> Universal Design เป็นแนวคิดที่ “ทุกคนได้รับประโยชน์ร่วมกัน” ไม่ใช่สร้างขึ้นเพื่อคนกลุ่มน้อยเท่านั้น
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 21: Universal Design in Digital World",
+                chapter: "DIGITAL ACCESSIBILITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">DIGITAL IMPLEMENTATION</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Universal Design ในโลกดิจิทัล</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto text-xs">
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                                <h3 class="font-bold text-tealNeon text-sm"><i class="fa-solid fa-laptop-code"></i> Website</h3>
+                                <ul class="text-slate-300 space-y-1">
+                                    <li>• Responsive Design</li>
+                                    <li>• Keyboard Navigation</li>
+                                    <li>• Alt Text & Contrast</li>
+                                    <li>• Clear Headings</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                                <h3 class="font-bold text-indigoNeon text-sm"><i class="fa-solid fa-mobile-screen"></i> Mobile App</h3>
+                                <ul class="text-slate-300 space-y-1">
+                                    <li>• Large Touch Target</li>
+                                    <li>• Voice Control Support</li>
+                                    <li>• Adjustable Text Size</li>
+                                    <li>• Simple Screen Layout</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                                <h3 class="font-bold text-emeraldNeon text-sm"><i class="fa-solid fa-video"></i> Video Media</h3>
+                                <ul class="text-slate-300 space-y-1">
+                                    <li>• Captions & Subtitles</li>
+                                    <li>• Complete Transcripts</li>
+                                    <li>• Audio Descriptions</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300">
+                            <strong>W3C Standard:</strong> Web Content Accessibility Guidelines (WCAG) เป็นมาตรฐานสากลที่ใช้ประเมินเว็บและแอปทั่วโลก
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 22: WCAG POUR Principles",
+                chapter: "WCAG STANDARDS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">W3C STANDARD FRAMEWORK</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">WCAG: POUR Framework</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto text-xs">
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-tealNeon/40">
+                                <div class="text-2xl font-bold text-tealNeon font-tech">P</div>
+                                <h3 class="font-bold text-white mt-1">Perceivable</h3>
+                                <p class="text-[11px] text-slate-300 mt-1">รับรู้ได้: มี Alt Text, Captions, Color Contrast เพียงพอ</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-indigoNeon/40">
+                                <div class="text-2xl font-bold text-indigoNeon font-tech">O</div>
+                                <h3 class="font-bold text-white mt-1">Operable</h3>
+                                <p class="text-[11px] text-slate-300 mt-1">สั่งงานได้: คุมด้วย Keyboard ได้ ไม่บังคับใช้เมาส์</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-amberNeon/40">
+                                <div class="text-2xl font-bold text-amberNeon font-tech">U</div>
+                                <h3 class="font-bold text-white mt-1">Understandable</h3>
+                                <p class="text-[11px] text-slate-300 mt-1">เข้าใจได้: ภาษาง่าย, Error Message ชัดเจน</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-emeraldNeon/40">
+                                <div class="text-2xl font-bold text-emeraldNeon font-tech">R</div>
+                                <h3 class="font-bold text-white mt-1">Robust</h3>
+                                <p class="text-[11px] text-slate-300 mt-1">คงทน: รองรับ Assistive Tech & Screen Readers</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-xs text-slate-300 text-center">
+                            หลักการ POUR ถูกนำมาใช้เป็นแนวทางมาตรฐาน Accessibility เว็บไซต์ภาครัฐไทยโดย DGA
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 23: Accessibility Audit Checklist",
+                chapter: "AUDIT TOOL",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">INTERACTIVE AUDIT TOOL</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">กิจกรรม: Accessibility Audit Checklist</h2>
+                            <p class="text-xs text-slate-400">ทดลองประเมินเว็บไซต์ตัวอย่าง (เลือกคะแนน 0 = ไม่ผ่าน | 1 = บางส่วน | 2 = ผ่านดี):</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 my-auto text-xs">
+                            <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800 flex justify-between items-center">
+                                <span>1. Text: อ่านง่าย ปรับขนาดได้</span>
+                                <select onchange="updateAuditScore('t1', this.value)" class="bg-slate-950 text-tealNeon border border-slate-700 rounded px-2 py-1">
+                                    <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                                </select>
+                            </div>
+                            <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800 flex justify-between items-center">
+                                <span>2. Color Contrast: สีตัดกันชัดเจน</span>
+                                <select onchange="updateAuditScore('t2', this.value)" class="bg-slate-950 text-tealNeon border border-slate-700 rounded px-2 py-1">
+                                    <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                                </select>
+                            </div>
+                            <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800 flex justify-between items-center">
+                                <span>3. Image: มี Alt Text สำหรับ Screen Reader</span>
+                                <select onchange="updateAuditScore('t3', this.value)" class="bg-slate-950 text-tealNeon border border-slate-700 rounded px-2 py-1">
+                                    <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                                </select>
+                            </div>
+                            <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800 flex justify-between items-center">
+                                <span>4. Keyboard: กด Tab ท่องเว็บได้สมบูรณ์</span>
+                                <select onchange="updateAuditScore('t4', this.value)" class="bg-slate-950 text-tealNeon border border-slate-700 rounded px-2 py-1">
+                                    <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                                </select>
+                            </div>
+                            <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800 flex justify-between items-center">
+                                <span>5. Form: มี Label ชัดเจน</span>
+                                <select onchange="updateAuditScore('t5', this.value)" class="bg-slate-950 text-tealNeon border border-slate-700 rounded px-2 py-1">
+                                    <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                                </select>
+                            </div>
+                            <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800 flex justify-between items-center">
+                                <span>6. Video: มี Captions & Subtitles</span>
+                                <select onchange="updateAuditScore('t6', this.value)" class="bg-slate-950 text-tealNeon border border-slate-700 rounded px-2 py-1">
+                                    <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-3 rounded-xl border border-tealNeon/40 flex justify-between items-center">
+                            <span class="text-xs text-slate-300 font-bold">ผลคะแนนรวม Accessibility Audit:</span>
+                            <span id="audit-total" class="text-base font-tech text-emeraldNeon font-bold">0 / 12 คะแนน</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 24: Technology for Society",
+                chapter: "SOCIAL TECH",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">ETHICAL QUESTIONING</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Technology for Society (เทคโนโลยีเพื่อสังคม)</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <div class="bg-roseNeon/10 border border-roseNeon/30 p-4 rounded-xl space-y-2">
+                                <div class="text-roseNeon font-bold text-xs font-tech">DON'T ASK JUST:</div>
+                                <div class="text-lg font-bold text-white">“ทำอย่างไรให้ Technology ทำงานได้?”</div>
+                                <p class="text-xs text-slate-300">โฟกัสแค่ Functional & Technical Specification</p>
+                            </div>
+
+                            <div class="bg-emeraldNeon/10 border border-emeraldNeon/30 p-4 rounded-xl space-y-2">
+                                <div class="text-emeraldNeon font-bold text-xs font-tech">MUST ALWAYS ASK:</div>
+                                <div class="text-lg font-bold text-white">“Technology ทำให้ชีวิตของใครดีขึ้น?”</div>
+                                <div class="text-lg font-bold text-amberNeon">“และทำให้ใครถูกทิ้งไว้ข้างหลัง?”</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300 text-center">
+                            นักพัฒนา IT ที่มีจริยธรรมต้องประเมินผลกระทบทางสังคม (Social Impact) ควบคู่กับประสิทธิภาพเสมอ
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 25: Tech for Social Good Examples",
+                chapter: "SOCIAL GOOD",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">POSITIVE IMPACT EXAMPLES</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">ตัวอย่าง Technology เพื่อสังคม</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-auto text-xs">
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-tealNeon font-bold mb-1"><i class="fa-solid fa-user-doctor"></i> Telemedicine</div>
+                                <p class="text-[11px] text-slate-300">ช่วยประชาชนพื้นที่ห่างไกลปรึกษาแพทย์โดยไม่ต้องเดินทาง</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-indigoNeon font-bold mb-1"><i class="fa-solid fa-graduation-cap"></i> Online Education</div>
+                                <p class="text-[11px] text-slate-300">กระจายโอกาสการเรียนรู้สู่พื้นที่ขาดแคลน</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-emeraldNeon font-bold mb-1"><i class="fa-solid fa-hands-holding-child"></i> Assistive Tech</div>
+                                <p class="text-[11px] text-slate-300">ช่วยผู้พิการสื่อสารและดำรงชีวิตอิสระ</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-amberNeon font-bold mb-1"><i class="fa-solid fa-building-columns"></i> Digital Gov</div>
+                                <p class="text-[11px] text-slate-300">ลดเวลาและค่าใช้จ่ายในการติดต่อราชการ</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-skyNeon font-bold mb-1"><i class="fa-solid fa-wheat-awn"></i> Smart Agriculture</div>
+                                <p class="text-[11px] text-slate-300">ช่วยเกษตรกรใช้ข้อมูลดิน/ฟ้าอากาศตัดสินใจ</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-roseNeon font-bold mb-1"><i class="fa-solid fa-robot"></i> AI for Social Good</div>
+                                <p class="text-[11px] text-slate-300">เตือนภัยพิบัติ วิเคราะห์โรค และแปลภาษามือ</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 26: Digital Default vs Digital Exclusion",
+                chapter: "EXCLUSION RISKS",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs tracking-wider">UNINTENDED CONSEQUENCES</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">เมื่อ Technology เพื่อสังคมสร้างปัญหาใหม่</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-center">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+                                <h3 class="font-bold text-amberNeon text-sm"><i class="fa-solid fa-id-card"></i> Case: บริการภาครัฐ “Digital ID + Online Only”</h3>
+                                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                    <div class="bg-emeraldNeon/10 border border-emeraldNeon/30 p-2 rounded text-emeraldNeon">
+                                        <strong>ข้อดี:</strong> รวดเร็ว, ลดต้นทุนกระดาษ, โปร่งใส
+                                    </div>
+                                    <div class="bg-roseNeon/10 border border-roseNeon/30 p-2 rounded text-roseNeon">
+                                        <strong>ผลกระทบ:</strong> คนไม่มี Smartphone / สัญญาณเน็ต ถูกตัดสิทธิ์ทันที
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 bg-roseNeon/10 border border-roseNeon/40 p-4 rounded-xl text-center">
+                                <div class="text-roseNeon font-bold text-sm">POLICY WARNING</div>
+                                <div class="text-base font-bold text-white mt-1">Digital by Default</div>
+                                <p class="text-xs text-roseNeon font-bold mt-1">ต้องไม่กลายเป็น "Digital Only"</p>
+                                <p class="text-[11px] text-slate-300 mt-2">หากไม่เตรียมช่องทางสำรอง (Non-digital alternative) จะกลายเป็นการกีดกันทางสังคม</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 27: Case Study - Digital Gov for Everyone?",
+                chapter: "CASE STUDY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">GOVERNMENT SCENARIO</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Case Study: Digital Government for Everyone?</h2>
+                        </div>
+                        
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 my-auto text-xs space-y-2">
+                            <p class="text-slate-200">
+                                <strong>สถานการณ์:</strong> รัฐบาลประกาศเปลี่ยนการติดต่อราชการทั้งหมดเป็น App บนมือถือ 100% มี Digital ID, Online Payment และ AI Chatbot
+                            </p>
+                            <div class="bg-slate-950 p-3 rounded border border-slate-800 text-roseNeon font-semibold">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i> ปัญหาที่พบ: ผู้สูงอายุใช้ไม่เป็น, คนพิการใช้ Screen Reader ไม่ได้, ชนบทเน็ตหลุดบ่อย, ศัพท์เทคนิคซับซ้อน
+                            </div>
+                            <div class="flex justify-around text-center pt-2 font-bold">
+                                <span class="text-tealNeon">นี่คือ Digital Transformation?</span>
+                                <span class="text-slate-600">OR</span>
+                                <span class="text-roseNeon">Digital Exclusion?</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 28: Workshop - Digital Policy Designer",
+                chapter: "WORKSHOP",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-amberNeon text-xs tracking-wider">DESIGN CHALLENGE</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">กิจกรรม: นักศึกษาเป็น Digital Policy Designer</h2>
+                        </div>
+                        
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-indigoNeon/40 my-auto text-xs space-y-3">
+                            <h3 class="font-bold text-indigoNeon text-sm"><i class="fa-solid fa-lightbulb"></i> Scenario Challenge:</h3>
+                            <p class="text-slate-300">
+                                มหาวิทยาลัยจะเปลี่ยนระบบบริการนักศึกษาเป็น 100% Digital บน App เดียว จงเสนอแนวทางป้องกันนักศึกษา 6 กลุ่มไม่ให้ถูกทิ้งไว้ข้างหลัง:
+                            </p>
+                            
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                                <div class="bg-slate-950 p-2 rounded border border-slate-800">1. ไม่มี Laptop</div>
+                                <div class="bg-slate-950 p-2 rounded border border-slate-800">2. ใช้ Phone รุ่นเก่า</div>
+                                <div class="bg-slate-950 p-2 rounded border border-slate-800">3. นักศึกษาต่างชาติ</div>
+                                <div class="bg-slate-950 p-2 rounded border border-slate-800">4. มีความพิการ</div>
+                                <div class="bg-slate-950 p-2 rounded border border-slate-800">5. Internet จำกัด</div>
+                                <div class="bg-slate-950 p-2 rounded border border-slate-800">6. Digital Skills ต่ำ</div>
+                            </div>
+
+                            <button onclick="revealAnswer('policy-sol')" class="w-full py-2 bg-indigoNeon hover:bg-indigoNeon/80 text-white font-bold rounded-lg transition-all">
+                                คลิกเพื่อดูข้อเสนอแก้ปัญหาสามมิติ (Tech + Ethics + Accessibility)
+                            </button>
+
+                            <div id="policy-sol" class="hidden p-3 bg-slate-950 rounded border border-indigoNeon/50 text-[11px] text-slate-300 space-y-1">
+                                <div>• <strong>Tech Solution:</strong> มี Lite Version ของ App และจัดบริการ Lending Devices</div>
+                                <div>• <strong>Accessibility Solution:</strong> รองรับ Screen Reader, Multi-language และ WCAG</div>
+                                <div>• <strong>Ethical Solution:</strong> คงจุดบริการ On-site และ Helpdesk คอยช่วยเหลือ</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 29: IT Professional Checklist",
+                chapter: "ETHICS CHECKLIST",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">PROFESSIONAL RESPONSIBILITY</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">8 หลักคิดสำหรับ IT Professional</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-auto text-xs">
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-tealNeon font-bold font-tech">01</span>
+                                <p class="text-slate-200 font-bold mt-1">Who can use it?</p>
+                                <p class="text-[10px] text-slate-400">ใครใช้ระบบนี้ได้บ้าง?</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-roseNeon font-bold font-tech">02</span>
+                                <p class="text-slate-200 font-bold mt-1">Who cannot use it?</p>
+                                <p class="text-[10px] text-slate-400">ใครใช้งานไม่ได้?</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-amberNeon font-bold font-tech">03</span>
+                                <p class="text-slate-200 font-bold mt-1">Why?</p>
+                                <p class="text-[10px] text-slate-400">เพราะเหตุใดจึงใช้ไม่ได้?</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-emeraldNeon font-bold font-tech">04</span>
+                                <p class="text-slate-200 font-bold mt-1">Who benefits?</p>
+                                <p class="text-[10px] text-slate-400">ใครได้รับประโยชน์หลัก?</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-skyNeon font-bold font-tech">05</span>
+                                <p class="text-slate-200 font-bold mt-1">Who may be harmed?</p>
+                                <p class="text-[10px] text-slate-400">ใครอาจเสียประโยชน์?</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-indigoNeon font-bold font-tech">06</span>
+                                <p class="text-slate-200 font-bold mt-1">Is it accessible?</p>
+                                <p class="text-[10px] text-slate-400">เข้าถึงได้หลากหลายหรือไม่?</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-tealNeon font-bold font-tech">07</span>
+                                <p class="text-slate-200 font-bold mt-1">Is it affordable?</p>
+                                <p class="text-[10px] text-slate-400">ผู้ใช้จ่ายไหวหรือไม่?</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                                <span class="text-amberNeon font-bold font-tech">08</span>
+                                <p class="text-slate-200 font-bold mt-1">Is there alternative?</p>
+                                <p class="text-[10px] text-slate-400">มีช่องทางสำรองหรือไม่?</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 30: Key Lesson Summary",
+                chapter: "SUMMARY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">TAKEAWAY SUMMARY</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">สรุปบทเรียน (Lesson Summary)</h2>
+                        </div>
+                        
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-tealNeon/40 my-auto text-xs space-y-3">
+                            <div class="text-sm font-bold text-tealNeon text-center">
+                                Digital Equality ≠ Giving Everyone the Same Technology
+                            </div>
+                            
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">Access (เข้าถึง)</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">Affordability (จ่ายได้)</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">Accessibility (ใช้งานได้)</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">Skills (ใช้เป็น)</div>
+                            </div>
+
+                            <div class="p-3 bg-emeraldNeon/10 border border-emeraldNeon/30 rounded-lg text-emeraldNeon font-bold text-center">
+                                เป้าหมายสูงสุดของ Digital Inclusion คือทำให้ทุกคน “เข้าถึง ใช้งาน และสร้างประโยชน์” จากสังคมดิจิทัลได้อย่างเป็นธรรม
+                            </div>
+                        </div>
+                    </div>
+                `
+            },      
+
+            {
+                title: "Slide 31: Written Essay Questions",
+                chapter: "ESSAY EXAM",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs tracking-wider">ESSAY ASSESSMENT</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">แบบฝึกหัด</h2>
+                        </div>
+                        
+                        <div class="space-y-2 my-auto text-xs overflow-y-auto max-h-[320px] pr-2">
+                            <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                <span class="text-tealNeon font-bold">ข้อ 1 (10 คะแนน):</span> Digital Divide & Device Ownership Limits
+                                <p class="text-slate-300 mt-1">อธิบายความหมายของ Digital Divide และวิเคราะห์ว่าทำไมการมี Smartphone เพียงอย่างเดียวจึงไม่รับประกันโอกาสที่เท่าเทียม</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                <span class="text-indigoNeon font-bold">ข้อ 2 (10 คะแนน):</span> Equality vs Equity in Campus Regulations
+                                <p class="text-slate-300 mt-1">วิเคราะห์กติกาการส่งงานออนไลน์ 100% ว่าเป็นความเท่าเทียมที่แท้จริงหรือไม่ และเสนอแนวทางแก้ไข</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                <span class="text-emeraldNeon font-bold">ข้อ 3 (10 คะแนน):</span> Universal Design & WCAG Audit
+                                <p class="text-slate-300 mt-1">วิเคราะห์ App ที่ไม่รองรับ Screen Reader, ปุ่มเล็ก, ไม่มี Caption ตามแนวคิด POUR</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                <span class="text-amberNeon font-bold">ข้อ 4 (10 คะแนน):</span> Right to Information vs Privacy
+                                <p class="text-slate-300 mt-1">วิเคราะห์กรณีเว็บภาครัฐเปิดเผยชื่อ-เลขบัตร-รายได้ผู้รับสวัสดิการว่าขัดกฎหมาย/จริยธรรมหรือไม่</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                <span class="text-roseNeon font-bold">ข้อ 5 (15 คะแนน):</span> Digital Government Transformation Proposal
+                                <p class="text-slate-300 mt-1">จัดทำข้อเสนอ Inclusive Digital Gov รองรับกลุ่มเปราะบางครบ 7 มิติ</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            {
+                title: "Slide 32: Key Message & References",
+                chapter: "REFERENCES",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs tracking-wider">CLOSING REFLECTION & CITATIONS</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Key Message & แหล่งอ้างอิงหลัก</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 my-auto items-center">
+                            <div class="lg:col-span-6 bg-gradient-to-br from-indigoNeon/20 via-slate-900 to-slate-950 p-4 rounded-xl border border-indigoNeon/40 space-y-2 text-xs">
+                                <h3 class="font-bold text-amberNeon text-sm"><i class="fa-solid fa-quote-left"></i> Key Message สำหรับปิดคลาส:</h3>
+                                <p class="text-slate-200 italic leading-relaxed">
+                                    “ถ้าเทคโนโลยีถูกสร้างขึ้นเพื่อทุกคน แต่มีบางคนไม่สามารถใช้มันได้... เราควรเรียกสิ่งนั้นว่า <strong class="text-tealNeon">Digital Innovation</strong> หรือ <strong class="text-roseNeon">Digital Inequality</strong>?”
+                                </p>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800 text-emeraldNeon font-bold">
+                                    “ในฐานะ IT Professional ฉันจะออกแบบเทคโนโลยีอย่างไร เพื่อไม่ให้ใครถูกทิ้งไว้ข้างหลัง?”
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-[11px] text-slate-300 space-y-1">
+                                <h4 class="font-bold text-tealNeon mb-1"><i class="fa-solid fa-book-bookmark"></i> References:</h4>
+                                <div>• <strong>ITU (2025):</strong> Measuring Digital Development & Global Connectivity Report</div>
+                                <div>• <strong>United Nations:</strong> CRPD Articles 9 & 21 (Access to Info)</div>
+                                <div>• <strong>W3C:</strong> Web Content Accessibility Guidelines (WCAG)</div>
+                                <div>• <strong>DGA Thailand:</strong> แนวทางการพัฒนาเว็บไซต์ภาครัฐไทย</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        function renderSidebar() {
+            const listContainer = document.getElementById("sidebar-list");
+            listContainer.innerHTML = "";
+            slides.forEach((slide, index) => {
+                const btn = document.createElement("button");
+                btn.className = `text-left text-xs p-2.5 rounded-xl border transition-all flex justify-between items-center w-full ${
+                    index === currentSlideIndex 
+                        ? "bg-tealNeon/10 border-tealNeon text-tealNeon font-bold" 
+                        : "bg-slate-900 border-borderSlate hover:border-slate-500 text-slate-400"
+                }`;
+                btn.onclick = () => {
+                    goToSlide(index);
+                    if (window.innerWidth < 640) toggleSidebar();
+                };
+                
+                const titleText = slide.title.length > 26 ? slide.title.substring(0, 26) + "..." : slide.title;
+                btn.innerHTML = `
+                    <span>${titleText}</span>
+                    <span class="font-tech text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400">${slide.chapter}</span>
+                `;
+                listContainer.appendChild(btn);
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("translate-x-full");
+        }
+
+        function renderSlide() {
+            const currentSlide = slides[currentSlideIndex];
+            const slideContainer = document.getElementById("slide-content");
+            
+            const numText = (currentSlideIndex + 1).toString().padStart(2, '0');
+            const totalText = slides.length.toString().padStart(2, '0');
+            document.getElementById("slide-number-display").innerText = `SLIDE ${numText} / ${totalText}`;
+            
+            slideContainer.innerHTML = currentSlide.html;
+
+            // Re-trigger active tab state for slide 7 if visible
+            if (currentSlideIndex === 6) {
+                showPersona('A');
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slides.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+                renderSidebar();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+                renderSidebar();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderSlide();
+            renderSidebar();
+        }
+
+        function revealAnswer(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.classList.toggle("hidden");
+            }
+        }
+
+        // Slide 7 Persona Selector Interaction
+        function showPersona(type) {
+            const detailBox = document.getElementById('persona-detail');
+            if (!detailBox) return;
+
+            const personas = {
+                'A': { title: "Person A: นักศึกษากรุงเทพฯ (High Access)", barrier: "ไม่มี Barrier หลัก (Access & Ability สูง)", impact: "สามารถสร้าง Outcome Divide ทางบวกได้มากที่สุด", solution: "ส่งเสริมให้คิดค้นนโยบายเพื่อสังคม" },
+                'B': { title: "Person B: นักศึกษาต่างจังหวัด (Limited Device)", barrier: "ไม่มี Laptop / สัญญาณเน็ตผันผวน", impact: "ส่งงานกราฟิกหรือพิมพ์รายงานยาวยากลำบาก", solution: "Device Lending Program & Offline Mode Support" },
+                'C': { title: "Person C: ผู้สูงอายุ (Low Digital Literacy)", barrier: "Cognitive Barrier / UI ซับซ้อน / กลัว Scam", impact: "ไม่กล้าใช้ App สวัสดิการหรือทำธุรกรรม", solution: "Universal UI Design & Digital Literacy Training" },
+                'D': { title: "Person D: ผู้พิการทางสายตา (Accessibility Barrier)", barrier: "App ไม่รองรับ Screen Reader / ไม่มี Alt Text", impact: "ถูกกีดกันออกจากบริการดิจิทัลสมบูรณ์แบบ", solution: "WCAG Compliance & Screen Reader Integration" }
+            };
+
+            const p = personas[type];
+            detailBox.innerHTML = `
+                <div class="text-xs font-bold text-tealNeon mb-1"><i class="fa-solid fa-user-gear"></i> ${p.title}</div>
+                <div class="text-[11px] text-slate-300"><strong>Barrier:</strong> ${p.barrier}</div>
+                <div class="text-[11px] text-amberNeon mt-0.5"><strong>Impact:</strong> ${p.impact}</div>
+                <div class="text-[11px] text-emeraldNeon mt-0.5"><strong>Developer Solution:</strong> ${p.solution}</div>
+            `;
+        }
+
+        // Slide 18 Data Governance Matrix Selector
+        function checkDataGov(qId, selectedOption) {
+            const feedback = document.getElementById('datagov-feedback');
+            if (!feedback) return;
+            
+            const explanations = {
+                'q1': "งบประมาณโครงการรัฐ = OPEN Data เพื่อความโปร่งใสและการตรวจสอบ",
+                'q3': "เลขบัตรประชาชน = CONFIDENTIAL ต้องปกป้องตาม PDPA",
+                'q5': "ผลตรวจสุขภาพ = CONFIDENTIAL ประวัติสุขภาพเป็นข้อมูล Sensitive Personal Data",
+                'q7': "พิกัด GPS บุคคล = CONFIDENTIAL / RESTRICTED สุ่มเสี่ยงต่อความปลอดภัยและ Privacy"
+            };
+
+            feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emeraldNeon mr-1"></i> ${explanations[qId] || "เลือกประเภทข้อมูลเรียบร้อย"}`;
+        }
+
+        // Slide 23 Audit Score Calculator
+        function updateAuditScore(itemId, scoreVal) {
+            auditScores[itemId] = parseInt(scoreVal) || 0;
+            let sum = 0;
+            for (let k in auditScores) {
+                sum += auditScores[k];
+            }
+            const display = document.getElementById('audit-total');
+            if (display) {
+                display.innerText = `${sum} / 12 คะแนน`;
+            }
+        }
+
+        // Keyboard Listener
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "ArrowRight") nextSlide();
+            if (event.key === "ArrowLeft") prevSlide();
+        });
+
+        // Touch Swipe Gesture
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, false);
+        
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            if (touchendX < touchstartX - 50) nextSlide();
+            if (touchendX > touchstartX + 50) prevSlide();
+        }, false);
+
+        window.onload = () => {
+            renderSlide();
+            renderSidebar();
+        };
+    </script>
+</body>
+</html>

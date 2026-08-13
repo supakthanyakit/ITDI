@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITD461 : Case Studies in IT Law and Ethics</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Thai & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        darkBg: '#0b0f19',
+                        cardDark: '#111827',
+                        borderDark: '#1f2937',
+                        accentBlue: '#38bdf8',
+                        accentPurple: '#a855f7',
+                        accentEmerald: '#10b981',
+                        accentRose: '#f43f5e',
+                        accentAmber: '#f59e0b'
+                    },
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Thai"', 'Inter', 'sans-serif'],
+                        mono: ['"Fira Code"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Pulse glow animation for key elements */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.15); }
+            50% { box-shadow: 0 0 30px rgba(56, 189, 248, 0.35); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+
+        /* Slide Transition Effect */
+        .slide-fade-enter {
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Toast notification */
+        #toast {
+            transition: all 0.3s ease;
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none bg-darkBg text-gray-100">
+
+    <header class="w-full bg-cardDark/90 backdrop-blur-md border-b border-borderDark px-4 sm:px-6 py-3 sticky top-0 z-40 flex items-center justify-between shadow-lg">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-br from-sky-500 to-indigo-600 p-2 rounded-xl text-white font-bold shadow-md shadow-sky-500/20 flex items-center justify-center w-10 h-10">
+                <i class="fa-solid fa-scale-balanced text-lg"></i>
+            </div>
+            <div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs font-mono font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 px-2 py-0.5 rounded-full">ITD461</span>
+                    <span class="text-xs text-gray-400 hidden sm:inline">Laws & Ethics for IT</span>
+                </div>
+                <h1 class="text-sm sm:text-base font-bold text-gray-100 tracking-tight">กรณีศึกษากฎหมายและจริยธรรมด้าน IT</h1>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-2 sm:space-x-3">
+            <!-- Modal Trigger: 5 Exercises -->
+            <button onclick="openModal('exercises-modal')" class="px-3 py-1.5 text-xs sm:text-sm font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-lg transition-all flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span class="hidden md:inline">แบบฝึกหัด 5 ข้อ</span>
+                <span class="md:hidden">แบบฝึกหัด</span>
+            </button>
+
+            <!-- Modal Trigger: Ethics Court Roleplay -->
+            <button onclick="openModal('court-modal')" class="px-3 py-1.5 text-xs sm:text-sm font-medium bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-lg transition-all flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-gavel"></i>
+                <span class="hidden md:inline">IT Ethics Court</span>
+                <span class="md:hidden">ศาลจริยธรรม</span>
+            </button>
+
+            <!-- Drawer Toggle button -->
+            <button onclick="toggleDrawer()" class="p-2 text-gray-300 hover:text-white bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg transition-all flex items-center gap-2">
+                <i class="fa-solid fa-bars-staggered"></i>
+                <span class="text-xs font-semibold hidden lg:inline">สารบัญ</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Top Progress Bar -->
+    <div class="w-full bg-gray-900 h-1.5 relative overflow-hidden">
+        <div id="progress-bar" class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 h-full w-0 transition-all duration-300"></div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 lg:p-8 flex flex-col justify-center items-center relative">
+        <!-- Presentation Slide Container -->
+        <div id="slide-viewport" class="w-full glass-panel rounded-2xl p-5 sm:p-8 lg:p-10 border border-borderDark shadow-2xl relative min-h-[580px] sm:min-h-[640px] flex flex-col justify-between slide-fade-enter overflow-hidden">
+            <!-- Background Watermark / Accent Graphic -->
+            <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-sky-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -top-20 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Slide Content Mount Point -->
+            <div id="slide-content" class="w-full flex-1 flex flex-col justify-between relative z-10">
+                <!-- Content dynamically populated by JS -->
+            </div>
+
+            <!-- Slide Footer Bar -->
+            <div class="mt-6 pt-4 border-t border-gray-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2 relative z-10">
+                <div class="flex items-center space-x-2">
+                    <span id="slide-part-tag" class="px-2.5 py-0.5 rounded-md font-mono bg-gray-800 text-sky-400 font-semibold border border-gray-700">PART 1</span>
+                    <span class="text-gray-600 hidden sm:inline">•</span>
+                    <span class="text-gray-400 font-medium hidden sm:inline">ITD461 : Laws and Ethics for IT</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="slide-counter" class="font-mono text-gray-300 font-semibold">Slide 1 / 41</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-cardDark/90 backdrop-blur-md border-t border-borderDark px-4 py-3 sticky bottom-0 z-30 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Left Info -->
+            <div class="text-xs text-gray-400 hidden sm:flex items-center space-x-2">
+                <kbd class="px-2 py-1 bg-gray-800 border border-gray-700 rounded text-gray-300 font-mono text-[10px]">←</kbd>
+                <kbd class="px-2 py-1 bg-gray-800 border border-gray-700 rounded text-gray-300 font-mono text-[10px]">→</kbd>
+                <span>ใช้ลูกศรคีย์บอร์ดเปลี่ยนสไลด์</span>
+            </div>
+
+            <!-- Center Navigation Controls -->
+            <div class="flex items-center space-x-2 sm:space-x-4 mx-auto sm:mx-0">
+                <button onclick="prevSlide()" id="btn-prev" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 disabled:opacity-30 disabled:cursor-not-allowed rounded-xl border border-gray-700 transition-all font-medium text-xs sm:text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>ก่อนหน้า</span>
+                </button>
+
+                <div class="flex items-center space-x-1.5 px-3 py-1.5 bg-gray-900/80 rounded-xl border border-gray-800 text-xs font-mono">
+                    <span id="current-slide-num" class="text-sky-400 font-bold">1</span>
+                    <span class="text-gray-500">/</span>
+                    <span id="total-slide-num" class="text-gray-400">41</span>
+                </div>
+
+                <button onclick="nextSlide()" id="btn-next" class="px-5 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl shadow-lg shadow-sky-600/20 transition-all font-medium text-xs sm:text-sm flex items-center gap-2">
+                    <span>ถัดไป</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Right Quick Tools -->
+            <div class="hidden sm:flex items-center space-x-2">
+                <button onclick="openModal('reflection-modal')" class="p-2 text-gray-400 hover:text-amber-400 hover:bg-gray-800 rounded-lg transition-all" title="Final Reflection">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </button>
+                <button onclick="toggleFullScreen()" class="p-2 text-gray-400 hover:text-sky-400 hover:bg-gray-800 rounded-lg transition-all" title="Full Screen">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="drawer-backdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <aside id="sidebar-drawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-cardDark border-l border-borderDark z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+        <div class="p-4 border-b border-borderDark flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-list-ul text-sky-400"></i>
+                <h2 class="font-bold text-gray-100">สารบัญสไลด์ (41 สไลด์)</h2>
+            </div>
+            <button onclick="toggleDrawer()" class="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-gray-800">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="p-3 border-b border-borderDark">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-500 text-xs"></i>
+                <input type="text" id="toc-search" oninput="filterTOC()" placeholder="ค้นหาหัวข้อสไลด์..." class="w-full bg-gray-900 text-xs text-gray-200 pl-8 pr-3 py-2 rounded-lg border border-gray-800 focus:outline-none focus:border-sky-500">
+            </div>
+        </div>
+
+        <div id="toc-list" class="flex-1 overflow-y-auto p-3 space-y-1">
+            <!-- Populated dynamically via JS -->
+        </div>
+    </aside>
+
+    <div id="exercises-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-cardDark border border-borderDark w-full max-w-4xl max-h-[90vh] rounded-2xl flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-borderDark flex items-center justify-between bg-gray-900/50">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">
+                        <i class="fa-solid fa-file-pen text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-gray-100">แบบฝึกหัดวิเคราะห์กรณีศึกษา 5 ข้อ (Analytical Exercises)</h3>
+                    </div>
+                </div>
+                <button onclick="closeModal('exercises-modal')" class="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-gray-800">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex overflow-x-auto border-b border-borderDark bg-gray-900/30 px-4 text-xs font-medium space-x-1">
+                <button onclick="switchExerciseTab(1)" id="ex-tab-1" class="px-4 py-3 border-b-2 border-emerald-500 text-emerald-400 font-bold whitespace-nowrap">ข้อ 1: Data Breach</button>
+                <button onclick="switchExerciseTab(2)" id="ex-tab-2" class="px-4 py-3 border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">ข้อ 2: Copyright</button>
+                <button onclick="switchExerciseTab(3)" id="ex-tab-3" class="px-4 py-3 border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">ข้อ 3: Data Misuse</button>
+                <button onclick="switchExerciseTab(4)" id="ex-tab-4" class="px-4 py-3 border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">ข้อ 4: Privacy</button>
+                <button onclick="switchExerciseTab(5)" id="ex-tab-5" class="px-4 py-3 border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap">ข้อ 5: Integrated Case</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto flex-1 text-sm text-gray-300 space-y-4" id="exercise-tab-content">
+                <!-- Content populated via JS -->
+            </div>
+
+            <div class="p-4 border-t border-borderDark bg-gray-900/50 flex justify-between items-center text-xs text-gray-400">
+                <span><i class="fa-solid fa-circle-info text-sky-400 mr-1"></i> นักศึกษาควรวิเคราะห์ทั้งมิติ Technical, Legal, Ethical และ Organizational</span>
+                <button onclick="closeModal('exercises-modal')" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 rounded-lg font-medium">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="court-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-cardDark border border-borderDark w-full max-w-4xl max-h-[90vh] rounded-2xl flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-borderDark flex items-center justify-between bg-gray-900/50">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-amber-500/10 text-amber-400 rounded-lg border border-amber-500/20">
+                        <i class="fa-solid fa-gavel text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-gray-100">กิจกรรมในห้องเรียน: "IT Ethics Court" (ศาลจริยธรรม IT)</h3>
+                        <p class="text-xs text-gray-400">จำลองการถกเถียงและโต้แย้งในห้องเรียน แบ่ง 4 ฝ่ายเพื่อตัดสินคดีจริยธรรม</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('court-modal')" class="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-gray-800">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto flex-1 space-y-5 text-sm">
+                <!-- Case Description -->
+                <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-xl text-amber-200">
+                    <h4 class="font-bold text-amber-400 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-scale-balanced"></i> กรณีศึกษาศาลจริยธรรม:
+                    </h4>
+                    <p class="text-xs sm:text-sm leading-relaxed">
+                        บริษัทสร้าง Application ฟรี แต่มีการเก็บ Location, Contacts, Browsing History, วิเคราะห์พฤติกรรมผู้ใช้ด้วย AI Personalization และส่งข้อมูลบางส่วนให้บริษัท Partner<br>
+                        <strong>คำถามต่อศาล:</strong> <span class="text-white font-semibold">“บริษัทกำลังสร้างนวัตกรรม หรือกำลังใช้ข้อมูลของผู้ใช้เกินขอบเขต?”</span>
+                    </p>
+                </div>
+
+                <!-- 4 Roles Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-2">
+                        <div class="flex items-center space-x-2 text-sky-400 font-bold text-sm">
+                            <span class="w-6 h-6 rounded-full bg-sky-500/20 flex items-center justify-center text-xs">A</span>
+                            <span>ฝ่าย A — Company (บริษัท)</span>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            <strong>เป้าหมาย:</strong> ปกป้องการตัดสินใจขององค์กร อธิบายว่าการเก็บข้อมูลเป็นสิ่งจำเป็นในการเสนอบริการฟรี พัฒนาระบบ Personalization และหล่อเลี้ยงนวัตกรรม
+                        </p>
+                    </div>
+
+                    <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-2">
+                        <div class="flex items-center space-x-2 text-rose-400 font-bold text-sm">
+                            <span class="w-6 h-6 rounded-full bg-rose-500/20 flex items-center justify-center text-xs">B</span>
+                            <span>ฝ่าย B — User (ผู้บริโภค / ผู้ใช้)</span>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            <strong>เป้าหมาย:</strong> นำเสนอผลกระทบต่อผู้ใช้ ความเสี่ยง Privacy Paradox Consent ที่ไม่ชัดเจน และการถูกละเมิดสิทธิส่วนบุคคลโดยไม่ยินยอมจริง
+                        </p>
+                    </div>
+
+                    <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-2">
+                        <div class="flex items-center space-x-2 text-emerald-400 font-bold text-sm">
+                            <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center text-xs">C</span>
+                            <span>ฝ่าย C — IT Professional (ผู้เชี่ยวชาญ IT)</span>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            <strong>เป้าหมาย:</strong> วิเคราะห์ด้าน Technology, Security, Access Control และโครงสร้างระบบว่ามีการคุ้มครองข้อมูลรัดกุมตามมาตรฐานหรือไม่อย่างไร
+                        </p>
+                    </div>
+
+                    <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-800 space-y-2">
+                        <div class="flex items-center space-x-2 text-purple-400 font-bold text-sm">
+                            <span class="w-6 h-6 rounded-full bg-purple-500/20 flex items-center justify-center text-xs">D</span>
+                            <span>ฝ่าย D — Ethics / Regulator (ผู้กำกับดูแล/ศาล)</span>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            <strong>เป้าหมาย:</strong> พิจารณาความเหมาะสม ความรับผิดชอบ ความเป็นธรรม และชี้ขาดตามหลัก Legal + Ethical Framework
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Activity Rules & Timeline -->
+                <div class="bg-gray-900 p-4 rounded-xl border border-gray-800 text-xs space-y-2">
+                    <h5 class="font-bold text-gray-200">⏱️ กำหนดเวลาดำเนินกิจกรรม:</h5>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                        <div class="p-2 bg-gray-800 rounded"><strong>5 นาที</strong><br><span class="text-gray-400">เตรียมตัว</span></div>
+                        <div class="p-2 bg-gray-800 rounded"><strong>3 นาที</strong><br><span class="text-gray-400">นำเสนอ</span></div>
+                        <div class="p-2 bg-gray-800 rounded"><strong>2 นาที</strong><br><span class="text-gray-400">โต้แย้ง</span></div>
+                        <div class="p-2 bg-gray-800 rounded"><strong>5 นาที</strong><br><span class="text-gray-400">ศาลตัดสิน</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-borderDark bg-gray-900/50 flex justify-end">
+                <button onclick="closeModal('court-modal')" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 rounded-lg font-medium text-xs">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reflection-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-cardDark border border-borderDark w-full max-w-xl rounded-2xl flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-borderDark flex items-center justify-between bg-gray-900/50">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-sky-500/10 text-sky-400 rounded-lg border border-sky-500/20">
+                        <i class="fa-solid fa-lightbulb text-lg"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-gray-100">Final Reflection (1-Minute Essay)</h3>
+                </div>
+                <button onclick="closeModal('reflection-modal')" class="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-gray-800">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 text-sm">
+                <p class="text-gray-300 text-xs">ให้นักศึกษาเติมคำในช่องว่างเพื่อสรุปปณิธานการทำงานสาย IT ในอนาคต:</p>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-sky-400 mb-1">"ฉันจะไม่ใช้เทคโนโลยีเพียงเพราะมันทำได้ แต่ฉันจะ..."</label>
+                        <input type="text" id="reflect-1" placeholder="คำตอบของคุณ..." class="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-xs text-gray-100 focus:outline-none focus:border-sky-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-emerald-400 mb-1">"สิ่งที่ฉันคิดว่าสำคัญที่สุดในการสร้างระบบ IT ที่รับผิดชอบคือ..."</label>
+                        <input type="text" id="reflect-2" placeholder="ระบุสิ่งที่สำคัญที่สุด..." class="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-xs text-gray-100 focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-purple-400 mb-1">"...เพราะอะไร?"</label>
+                        <textarea id="reflect-3" rows="2" placeholder="อธิบายเหตุผลของคุณ..." class="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-xs text-gray-100 focus:outline-none focus:border-purple-500"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-borderDark bg-gray-900/50 flex justify-between items-center">
+                <span class="text-[11px] text-gray-500">ITD461 Case Studies Reflection</span>
+                <button onclick="saveReflection()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-medium shadow-md">บันทึกข้อคิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Element -->
+    <div id="toast" class="fixed bottom-20 right-6 bg-gray-800 border border-gray-700 text-gray-200 px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center space-x-3 text-xs">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-message">แจ้งเตือนสำเร็จ</span>
+    </div>
+
+    <script>
+        // Slides Data Structure (41 Slides Total)
+        const slideDeck = [
+            // Slide 1
+            {
+                part: "INTRO",
+                title: "กรณีศึกษากฎหมายและจริยธรรมด้าน IT",
+                subtitle: "Case Studies in IT Law and Ethics",
+                render: () => `
+                    <div class="flex flex-col justify-between h-full space-y-6">
+                        <div class="flex items-center space-x-2 text-xs font-mono text-sky-400">
+                            <span class="bg-sky-500/10 border border-sky-500/20 px-3 py-1 rounded-full">ITD461 : Laws and Ethics for IT and Digital Innovation</span>
+                        </div>
+                        <div class="space-y-4">
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 leading-tight">
+                                กรณีศึกษากฎหมายและจริยธรรมด้าน IT
+                            </h1>
+                            <p class="text-lg sm:text-xl text-gray-300 font-medium">Case Studies in IT Law and Ethics</p>
+                        </div>
+
+                        <!-- Key Question Box -->
+                        <div class="p-5 sm:p-6 bg-gradient-to-r from-sky-950/60 via-indigo-950/40 to-gray-900 rounded-2xl border-l-4 border-sky-400 shadow-xl my-2">
+                            <span class="text-xs font-mono font-bold text-sky-400 uppercase tracking-widest block mb-1">Key Question</span>
+                            <p class="text-xl sm:text-2xl font-semibold text-white italic">
+                                “เมื่อเทคโนโลยีทำสิ่งที่ทำได้ แล้วสิ่งนั้นคือสิ่งที่ <span class="text-sky-300 underline decoration-sky-400 decoration-2">ควรทำ</span> หรือไม่?”
+                            </p>
+                        </div>
+
+                        <!-- 4 Symbols Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                            <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex flex-col items-center justify-center space-y-1 hover:border-sky-500/40 transition-all">
+                                <i class="fa-solid fa-user-shield text-2xl text-sky-400"></i>
+                                <span class="text-xs font-bold text-gray-200">Privacy</span>
+                            </div>
+                            <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex flex-col items-center justify-center space-y-1 hover:border-purple-500/40 transition-all">
+                                <i class="fa-solid fa-copyright text-2xl text-purple-400"></i>
+                                <span class="text-xs font-bold text-gray-200">Copyright</span>
+                            </div>
+                            <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex flex-col items-center justify-center space-y-1 hover:border-emerald-500/40 transition-all">
+                                <i class="fa-solid fa-shield-halved text-2xl text-emerald-400"></i>
+                                <span class="text-xs font-bold text-gray-200">Security</span>
+                            </div>
+                            <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex flex-col items-center justify-center space-y-1 hover:border-amber-500/40 transition-all">
+                                <i class="fa-solid fa-scale-balanced text-2xl text-amber-400"></i>
+                                <span class="text-xs font-bold text-gray-200">Ethics</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 2
+            {
+                part: "INTRO",
+                title: "Learning Objectives (วัตถุประสงค์การเรียนรู้)",
+                subtitle: "เมื่อเรียนจบบทนี้ นักศึกษาสามารถ...",
+                render: () => `
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                                <div class="p-2 bg-sky-500/10 text-sky-400 rounded-lg mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                <div><strong class="text-white">อธิบายลักษณะของปัญหา</strong>ด้านกฎหมายและจริยธรรมใน IT ได้</div>
+                            </div>
+                            <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                                <div class="p-2 bg-rose-500/10 text-rose-400 rounded-lg mt-0.5"><i class="fa-solid fa-shield-virus"></i></div>
+                                <div><strong class="text-white">วิเคราะห์กรณี Data Breach</strong> และผลกระทบต่อระบบได้</div>
+                            </div>
+                            <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                                <div class="p-2 bg-purple-500/10 text-purple-400 rounded-lg mt-0.5"><i class="fa-solid fa-copyright"></i></div>
+                                <div><strong class="text-white">วิเคราะห์การละเมิดลิขสิทธิ์</strong> ในโลกดิจิทัลและซอฟต์แวร์ได้</div>
+                            </div>
+                            <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                                <div class="p-2 bg-amber-500/10 text-amber-400 rounded-lg mt-0.5"><i class="fa-solid fa-database"></i></div>
+                                <div><strong class="text-white">วิเคราะห์การใช้ข้อมูลโดยมิชอบ</strong> (Data Misuse) ได้</div>
+                            </div>
+                            <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                                <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg mt-0.5"><i class="fa-solid fa-lock"></i></div>
+                                <div><strong class="text-white">อธิบายประเด็นเรื่อง Privacy</strong> และ Personal Data ตาม PDPA</div>
+                            </div>
+                            <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                                <div class="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg mt-0.5"><i class="fa-solid fa-scale-unbalanced"></i></div>
+                                <div><strong class="text-white">แยกแยะระหว่าง</strong> Legal / Illegal / Ethical / Unethical</div>
+                            </div>
+                        </div>
+
+                        <!-- Big Idea Card -->
+                        <div class="p-5 bg-gradient-to-r from-emerald-950/60 to-gray-900 rounded-2xl border border-emerald-500/30 text-center shadow-lg">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest block mb-1"><i class="fa-solid fa-star mr-1"></i> Big Idea</span>
+                            <p class="text-base sm:text-lg font-bold text-white">
+                                “นัก IT ที่ดีไม่ได้ถามเพียงว่า <span class="text-rose-400 font-mono">‘ทำได้หรือไม่?’</span> แต่ต้องถามด้วยว่า <span class="text-emerald-400 font-mono">‘ควรทำหรือไม่?’</span>”
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 3
+            {
+                part: "INTRO",
+                title: "ทำไมกรณีศึกษาจึงสำคัญ?",
+                subtitle: "ความจริงในโลกการปฏิบัติงานจริงของนักพัฒนาและบุคลากร IT",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 text-xs sm:text-sm text-gray-300 space-y-2">
+                            <p class="font-semibold text-sky-400">การเรียนกฎหมายและจริยธรรมไม่ควรท่องจำเฉพาะมาตรา เพราะสถานการณ์จริง:</p>
+                            <ul class="list-disc list-inside space-y-1.5 pl-2 text-gray-300">
+                                <li><strong>กฎหมายไม่ได้ตอบทุกคำถาม:</strong> บางประเด็นไม่มีตัวบทเขียนไว้ชัดเจน</li>
+                                <li><strong>Technology เปลี่ยนเร็วกว่ากฎหมาย:</strong> AI, Web3, Big Data มาไวกว่ามาตรากฎหมาย</li>
+                                <li><strong>ถูกกฎหมาย ≠ เป็นธรรม:</strong> สิ่งที่บริษัททำอาจไม่ผิดกฎหมาย แต่เอาเปรียบสังคม</li>
+                                <li><strong>ผู้ใช้อาจไม่เข้าใจ:</strong> Consent Form ยาวเหยียดทำให้คนกดยอมรับโดยไม่รู้ตัว</li>
+                                <li><strong>Developer ทำตามสั่ง:</strong> แต่ระบบที่เขียนส่งผลกระทบต่อคนหลักล้าน</li>
+                            </ul>
+                        </div>
+
+                        <!-- Real Scenario Card -->
+                        <div class="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs sm:text-sm">
+                            <span class="font-bold text-amber-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-location-dot"></i> ตัวอย่าง:</span>
+                            <p class="text-gray-200">บริษัทสามารถเก็บข้อมูล Location ของลูกค้าได้เพราะผู้ใช้กด Consent... <br>
+                            <strong class="text-amber-300 underline">แต่คำถามคือ:</strong> “บริษัท <span class="text-amber-400 font-bold">ควร</span> เก็บ Location ของลูกค้าตลอดเวลา 24 ชั่วโมงหรือไม่?”</p>
+                        </div>
+
+                        <!-- Mini Discussion Widget -->
+                        <div class="p-3 bg-gray-900 border border-gray-800 rounded-xl text-xs flex items-center justify-between">
+                            <span class="text-gray-300 font-medium"><i class="fa-solid fa-comments text-sky-400 mr-2"></i> <strong>Mini Discussion:</strong> ให้นักศึกษายกตัวอย่าง 1 เรื่องที่ “Tech ทำได้ แต่ไม่แน่ใจว่าควรทำ”</span>
+                            <button onclick="showToast('ร่วมแสดงความคิดเห็นในชั้นเรียน!')" class="px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded-lg font-semibold shrink-0 ml-2">แชร์ความคิด</button>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 4
+            {
+                part: "INTRO",
+                title: "Legal vs Ethical (กฎหมาย vs จริยธรรม)",
+                subtitle: "กฎหมาย ≠ จริยธรรม : ความแตกต่างที่นัก IT ต้องแยกแยะ",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="overflow-x-auto rounded-xl border border-gray-800 shadow-md">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-gray-900 text-gray-200 font-bold border-b border-gray-800">
+                                    <tr>
+                                        <th class="p-3 text-sky-400">ประเด็น</th>
+                                        <th class="p-3 text-indigo-400"><i class="fa-solid fa-gavel mr-1"></i> กฎหมาย (Legal)</th>
+                                        <th class="p-3 text-emerald-400"><i class="fa-solid fa-heart-pulse mr-1"></i> จริยธรรม (Ethical)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="bg-gray-900/40">
+                                        <td class="p-3 font-semibold text-gray-200">จุดเน้น</td>
+                                        <td class="p-3">สิ่งที่กฎหมายกำหนด (Must / Must Not)</td>
+                                        <td class="p-3">สิ่งที่ควรทำ (Should / Should Not)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-semibold text-gray-200">ผู้กำกับ</td>
+                                        <td class="p-3">รัฐ / หน่วยงานกำกับดูแล</td>
+                                        <td class="p-3">บุคคล / องค์กร / สมาคมวิชาชีพ / สังคม</td>
+                                    </tr>
+                                    <tr class="bg-gray-900/40">
+                                        <td class="p-3 font-semibold text-gray-200">บทลงโทษ</td>
+                                        <td class="p-3 text-rose-400 font-medium">ปรับ / จำคุก / โทษอาญา-แพ่ง</td>
+                                        <td class="p-3 text-amber-400 font-medium">สูญเสียความน่าเชื่อถือ / ถูกประณาม</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-semibold text-gray-200">ขอบเขต</td>
+                                        <td class="p-3">มีข้อกำหนดและมาตราชัดเจน</td>
+                                        <td class="p-3">อาจไม่มีคำตอบเดียว ขึ้นกับบริบท</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 text-xs space-y-1">
+                            <span class="font-bold text-sky-400 block mb-1">💡 ตัวอย่างกรณีศึกษา Marketing Email:</span>
+                            <p class="text-gray-300">บริษัทได้รับ Consent ให้ส่ง Marketing Email แล้ว...</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <div class="p-2 bg-indigo-950/40 border border-indigo-800/40 rounded text-indigo-200">
+                                    <strong>Legal Question:</strong> ได้รับความยินยอมถูกต้องตามกฎหมายหรือไม่?
+                                </div>
+                                <div class="p-2 bg-emerald-950/40 border border-emerald-800/40 rounded text-emerald-200">
+                                    <strong>Ethical Question:</strong> ผู้ใช้เข้าใจจริงหรือไม่ว่า Consent ครอบคลุมอะไรบ้าง?
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 5
+            {
+                part: "INTRO",
+                title: "Framework สำหรับวิเคราะห์ Case Study",
+                subtitle: "ให้นักศึกษาใช้ 6 Questions Framework ในการวิเคราะห์ทุกสถานการณ์",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-t-4 border-sky-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="text-xs font-mono font-bold text-sky-400">01. EVENT</span>
+                            <h4 class="font-bold text-gray-100 text-sm">What happened?</h4>
+                            <p class="text-xs text-gray-400">เกิดอะไรขึ้นบ้างในเหตุการณ์นี้?</p>
+                        </div>
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-t-4 border-indigo-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="text-xs font-mono font-bold text-indigo-400">02. STAKEHOLDERS</span>
+                            <h4 class="font-bold text-gray-100 text-sm">Who is affected?</h4>
+                            <p class="text-xs text-gray-400">ใครได้รับผลกระทบทางตรง/อ้อม?</p>
+                        </div>
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-t-4 border-purple-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="text-xs font-mono font-bold text-purple-400">03. ASSETS</span>
+                            <h4 class="font-bold text-gray-100 text-sm">What data / asset?</h4>
+                            <p class="text-xs text-gray-400">ข้อมูลหรือทรัพย์สินอะไรเกี่ยวข้อง?</p>
+                        </div>
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-t-4 border-rose-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="text-xs font-mono font-bold text-rose-400">04. LEGAL</span>
+                            <h4 class="font-bold text-gray-100 text-sm">What law applies?</h4>
+                            <p class="text-xs text-gray-400">กฎหมายใดเกี่ยวข้อง (PDPA, ลิขสิทธิ์)?</p>
+                        </div>
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-t-4 border-amber-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="text-xs font-mono font-bold text-amber-400">05. ETHICS</span>
+                            <h4 class="font-bold text-gray-100 text-sm">What ethical principles?</h4>
+                            <p class="text-xs text-gray-400">หลักจริยธรรมใดสั่นคลอน?</p>
+                        </div>
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-t-4 border-emerald-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="text-xs font-mono font-bold text-emerald-400">06. ACTION</span>
+                            <h4 class="font-bold text-gray-100 text-sm">What should we do?</h4>
+                            <p class="text-xs text-gray-400">ควรป้องกันและแก้ไขอย่างไร?</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 6
+            {
+                part: "INTRO",
+                title: "Case Map: 4 ปัญหาหลักของบทเรียน",
+                subtitle: "ผังเชื่อมโยงประเด็นกฎหมายและจริยธรรมดิจิทัล",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-5 bg-gray-900/90 rounded-2xl border border-gray-800 text-center relative overflow-hidden">
+                            <span class="text-xs font-mono font-bold text-sky-400 uppercase tracking-widest block mb-4">IT LAW & ETHICS CORE PROBLEMS</span>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs sm:text-sm font-bold">
+                                <div class="p-4 bg-rose-950/40 border border-rose-500/30 rounded-xl text-rose-300 flex flex-col items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-virus text-xl"></i>
+                                    <span>Data Breach</span>
+                                    <span class="text-[10px] text-gray-400 font-normal">ข้อมูลรั่วไหล</span>
+                                </div>
+                                <div class="p-4 bg-purple-950/40 border border-purple-500/30 rounded-xl text-purple-300 flex flex-col items-center gap-1.5">
+                                    <i class="fa-solid fa-copyright text-xl"></i>
+                                    <span>Copyright</span>
+                                    <span class="text-[10px] text-gray-400 font-normal">ละเมิดลิขสิทธิ์</span>
+                                </div>
+                                <div class="p-4 bg-amber-950/40 border border-amber-500/30 rounded-xl text-amber-300 flex flex-col items-center gap-1.5">
+                                    <i class="fa-solid fa-database text-xl"></i>
+                                    <span>Data Misuse</span>
+                                    <span class="text-[10px] text-gray-400 font-normal">ใช้ข้อมูลมิชอบ</span>
+                                </div>
+                                <div class="p-4 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-300 flex flex-col items-center gap-1.5">
+                                    <i class="fa-solid fa-user-lock text-xl"></i>
+                                    <span>Privacy Violation</span>
+                                    <span class="text-[10px] text-gray-400 font-normal">ละเมิดสิทธิส่วนบุคคล</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-gray-800 text-xs text-sky-300 font-medium">
+                                <i class="fa-solid fa-arrow-down text-sky-400 mr-1"></i> นำไปสู่ <strong>Legal + Ethical Response</strong>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-gray-900 border border-gray-800 rounded-xl text-xs space-y-1">
+                            <p class="font-bold text-amber-400">❓ คำถาม: เหตุการณ์หนึ่งเหตุการณ์สามารถอยู่ในหลายประเภทพร้อมกันได้หรือไม่?</p>
+                            <p class="text-gray-300"><strong>คำตอบ: ได้!</strong> ตัวอย่างเช่น การนำข้อมูลผู้ใช้ออกไปขาย เกี่ยวข้องกับทั้ง Data Misuse, Privacy, Data Security, Consumer Protection และ Professional Ethics</p>
+                        </div>
+                    </div>
+                `
+            },
+            // PART 1: DATA BREACH (Slides 7 - 12)
+            // Slide 7
+            {
+                part: "PART 1",
+                title: "PART 1: Data Breach คืออะไร?",
+                subtitle: "การรั่วไหลและการละเมิดความมั่นคงปลอดภัยของข้อมูล",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-rose-950/30 border border-rose-500/30 rounded-xl text-xs sm:text-sm">
+                            <span class="font-bold text-rose-400 text-sm block mb-1">นิยามของ Data Breach:</span>
+                            <p class="text-gray-200">คือเหตุการณ์ที่ข้อมูลถูก <strong>เข้าถึง / เปิดเผย / สูญหาย / ถูกขโมย / ถูกเปลี่ยนแปลง / หรือถูกทำให้ไม่สามารถใช้งานได้</strong> โดยไม่ได้รับอนุญาต</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                            <div class="p-3 bg-gray-900 rounded-xl border border-gray-800 space-y-1">
+                                <span class="font-bold text-rose-400 block"><i class="fa-solid fa-user-ninja mr-1"></i> External Attack</span>
+                                <p class="text-gray-400">Hacker, Ransomware, Phishing, Malware แฮกเข้ามา</p>
+                            </div>
+                            <div class="p-3 bg-gray-900 rounded-xl border border-gray-800 space-y-1">
+                                <span class="font-bold text-amber-400 block"><i class="fa-solid fa-user-slash mr-1"></i> Internal Incident</span>
+                                <p class="text-gray-400">พนักงานแอบนำข้อมูลบริษัทออกไปภายนอก</p>
+                            </div>
+                            <div class="p-3 bg-gray-900 rounded-xl border border-gray-800 space-y-1">
+                                <span class="font-bold text-sky-400 block"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Human Error</span>
+                                <p class="text-gray-400">ส่ง Email ผิดคน, ตั้ง Permission ผิด, Upload DB ขึ้น Public Cloud</p>
+                            </div>
+                            <div class="p-3 bg-gray-900 rounded-xl border border-gray-800 space-y-1">
+                                <span class="font-bold text-purple-400 block"><i class="fa-solid fa-bug mr-1"></i> Technical Failure</span>
+                                <p class="text-gray-400">System Configuration ผิดพลาด, Security Control ไม่รัดกุม</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 8
+            {
+                part: "PART 1",
+                title: "ข้อมูลที่รั่วไหลอาจมีอะไรบ้าง?",
+                subtitle: "Data Breaches ไม่ได้มีแค่การหลุดของ Password เท่านั้น",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <div class="flex items-center space-x-2 text-sky-400 font-bold">
+                                <i class="fa-solid fa-id-card"></i>
+                                <span>Personal Data</span>
+                            </div>
+                            <p class="text-gray-300">ชื่อ, ที่อยู่, Email, เบอร์โทร, วันเกิด, เลขบัตรประชาชน, Customer ID</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <div class="flex items-center space-x-2 text-emerald-400 font-bold">
+                                <i class="fa-solid fa-credit-card"></i>
+                                <span>Financial Data</span>
+                            </div>
+                            <p class="text-gray-300">Bank Account, Credit Card Number, Transaction History, ข้อมูลภาษี</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <div class="flex items-center space-x-2 text-rose-400 font-bold">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                <span>Sensitive Data</span>
+                            </div>
+                            <p class="text-gray-300">Health Information, Biometric Data, พันธุกรรม, ข้อมูลความเชื่ออ่อนไหว</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <div class="flex items-center space-x-2 text-amber-400 font-bold">
+                                <i class="fa-solid fa-building-user"></i>
+                                <span>Business Data</span>
+                            </div>
+                            <p class="text-gray-300">Source Code, Customer Database, Financial Report, Trade Secret, กลยุทธ์ธุรกิจ</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 9
+            {
+                part: "PART 1",
+                title: "กรณีศึกษา: Database ถูกเปิด Public",
+                subtitle: "Cloud Misconfiguration Case Study",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 text-xs sm:text-sm space-y-2">
+                            <span class="text-xs font-mono font-bold text-amber-400 uppercase">Scenario</span>
+                            <p class="text-gray-200">
+                                บริษัทแห่งหนึ่งสร้างระบบ Customer Management โดย Developer ตั้งค่า Cloud Database ผิดพลาด จากเดิม 🔒 <strong class="text-emerald-400">Private Database</strong> กลายเป็น 🌐 <strong class="text-rose-400">Publicly Accessible Database</strong> ทำให้มีข้อมูลลูกค้า 500,000 รายสามารถเข้าถึงได้จากอินเทอร์เน็ต
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900 rounded-xl border border-gray-800 space-y-3">
+                            <h4 class="font-bold text-sky-400 text-xs sm:text-sm">❓ คำถาม: ใครควรรับผิดชอบในเหตุการณ์นี้?</h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                                <div class="p-2 bg-gray-800 rounded text-center">Developer?</div>
+                                <div class="p-2 bg-gray-800 rounded text-center">System Admin?</div>
+                                <div class="p-2 bg-gray-800 rounded text-center">Security Team?</div>
+                                <div class="p-2 bg-gray-800 rounded text-center">IT Manager?</div>
+                                <div class="p-2 bg-gray-800 rounded text-center">Management?</div>
+                                <div class="p-2 bg-gray-800 rounded text-center font-bold text-sky-400">ทั้งองค์กร?</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-sky-950/30 border border-sky-500/30 rounded-xl text-xs text-sky-300">
+                            <strong>📌 ประเด็นสำคัญ:</strong> Security เป็นความรับผิดชอบของคนๆ เดียว หรือเป็นความรับผิดชอบเชิงโครงสร้างของทั้งองค์กร?
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 10
+            {
+                part: "PART 1",
+                title: "วิเคราะห์ Data Breach 4 ระดับ",
+                subtitle: "4 Levels of Data Breach Analysis Framework",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-l-4 border-sky-500 border-x border-b border-gray-800">
+                            <span class="text-xs font-mono font-bold text-sky-400 block mb-1">Level 1 — Technical</span>
+                            <h4 class="font-bold text-gray-100">เกิดจากอะไรในทางเทคนิค?</h4>
+                            <p class="text-xs text-gray-400 mt-1">Weak Password, Misconfiguration, Vulnerability, Malware, Lack of Encryption</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-l-4 border-amber-500 border-x border-b border-gray-800">
+                            <span class="text-xs font-mono font-bold text-amber-400 block mb-1">Level 2 — Human</span>
+                            <h4 class="font-bold text-gray-100">ใครตัดสินใจผิดพลาด?</h4>
+                            <p class="text-xs text-gray-400 mt-1">ความประมาท, ขาดความรู้, Phishing Victim, สับเพร่าในการตั้งค่า</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-l-4 border-purple-500 border-x border-b border-gray-800">
+                            <span class="text-xs font-mono font-bold text-purple-400 block mb-1">Level 3 — Organizational</span>
+                            <h4 class="font-bold text-gray-100">องค์กรมีมาตรการเพียงพอหรือไม่?</h4>
+                            <p class="text-xs text-gray-400 mt-1">Policy? Training? Security Audit? Incident Response Plan?</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border-l-4 border-emerald-500 border-x border-b border-gray-800">
+                            <span class="text-xs font-mono font-bold text-emerald-400 block mb-1">Level 4 — Ethical</span>
+                            <h4 class="font-bold text-gray-100">องค์กรซื่อสัตย์และรับผิดชอบหรือไม่?</h4>
+                            <p class="text-xs text-gray-400 mt-1">การปกปิดข่าว? การแจ้งเตือนเยียวยาผู้ได้รับผลกระทบด้วยความจริงใจ?</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 11
+            {
+                part: "PART 1",
+                title: "Data Breach กับ PDPA (ประเทศไทย)",
+                subtitle: "พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 และ Incident Response",
+                render: () => `
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-sky-400">หลักสำคัญ PDPA ที่นักพัฒนา IT ต้องเข้าใจ:</span>
+                            <p class="text-gray-300">การมีข้อมูลลูกค้าอยู่ในระบบไม่ได้หมายความว่าองค์กรสามารถนำไปใช้ได้ทุกอย่าง ต้องพิจารณา:</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-gray-300 mt-2">
+                                <div class="p-1.5 bg-gray-800 rounded">• วัตถุประสงค์ในการเก็บ</div>
+                                <div class="p-1.5 bg-gray-800 rounded">• ฐานทางกฎหมาย (Lawful Basis)</div>
+                                <div class="p-1.5 bg-gray-800 rounded">• ความจำเป็น (Minimization)</div>
+                                <div class="p-1.5 bg-gray-800 rounded">• ความมั่นคงปลอดภัย</div>
+                                <div class="p-1.5 bg-gray-800 rounded">• ระยะเวลาจัดเก็บ</div>
+                                <div class="p-1.5 bg-gray-800 rounded">• สิทธิของเจ้าของข้อมูล</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-indigo-950/40 border border-indigo-500/30 rounded-xl space-y-2">
+                            <span class="font-bold text-indigo-300">Data Breach Response Workflow:</span>
+                            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                                <span class="bg-indigo-900/80 text-indigo-200 px-2 py-1 rounded">Detect</span> →
+                                <span class="bg-indigo-900/80 text-indigo-200 px-2 py-1 rounded">Contain</span> →
+                                <span class="bg-indigo-900/80 text-indigo-200 px-2 py-1 rounded">Investigate</span> →
+                                <span class="bg-indigo-900/80 text-indigo-200 px-2 py-1 rounded">Assess Risk</span> →
+                                <span class="bg-indigo-900/80 text-indigo-200 px-2 py-1 rounded">Notify</span> →
+                                <span class="bg-indigo-900/80 text-indigo-200 px-2 py-1 rounded">Remediate</span> →
+                                <span class="bg-indigo-900/80 text-indigo-200 px-2 py-1 rounded">Prevent</span>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">📌 หมายเหตุ: การแจ้งเหตุละเมิดต้องพิจารณาเงื่อนไขความเสี่ยงต่อสิทธิเสรีภาพตามที่กฎหมายกำหนด</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 12
+            {
+                part: "PART 1",
+                title: "Activity: คุณเป็น IT Manager",
+                subtitle: "สถานการณ์จำลองวิกฤต Data Breach ตอนเช้าวันจันทร์",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-xs space-y-1 font-mono">
+                            <p><span class="text-rose-400 font-bold">09:00 น.</span> Security Team พบว่า Database ลูกค้าถูกเข้าถึงผิดปกติ</p>
+                            <p><span class="text-amber-400 font-bold">09:30 น.</span> ยังไม่รู้แน่ชัดว่าข้อมูลถูก Download ออกไปหรือไม่</p>
+                            <p><span class="text-sky-400 font-bold">10:00 น.</span> CEO ถามว่า: <strong class="text-white font-sans">“เราต้องบอกลูกค้าหรือยัง?”</strong></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <button onclick="recordVote('A')" id="opt-A" class="p-3 bg-gray-900 hover:bg-gray-800 border border-gray-800 rounded-xl text-left transition-all">
+                                <strong class="text-sky-400">A.</strong> ปิดระบบทันทีเพื่อหยุดการรั่วไหล
+                            </button>
+                            <button onclick="recordVote('B')" id="opt-B" class="p-3 bg-gray-900 hover:bg-gray-800 border border-gray-800 rounded-xl text-left transition-all">
+                                <strong class="text-amber-400">B.</strong> ตรวจสอบประเมินความเสียหายก่อน
+                            </button>
+                            <button onclick="recordVote('C')" id="opt-C" class="p-3 bg-gray-900 hover:bg-gray-800 border border-gray-800 rounded-xl text-left transition-all">
+                                <strong class="text-purple-400">C.</strong> รายงาน Management และ Legal Team
+                            </button>
+                            <button onclick="recordVote('D')" id="opt-D" class="p-3 bg-gray-900 hover:bg-gray-800 border border-gray-800 rounded-xl text-left transition-all">
+                                <strong class="text-emerald-400">D.</strong> แจ้งผู้เกี่ยวข้องเมื่อเข้าเงื่อนไขกฎหมาย
+                            </button>
+                            <button onclick="recordVote('E')" id="opt-E" class="p-3 bg-rose-950/40 hover:bg-rose-900/40 border border-rose-800/40 rounded-xl text-left col-span-1 sm:col-span-2 transition-all">
+                                <strong class="text-rose-400">E.</strong> ปิดข่าวเงียบเพื่อป้องกันชื่อเสียงองค์กรเสียหาย
+                            </button>
+                        </div>
+
+                        <div id="vote-result" class="p-3 bg-gray-950 border border-gray-800 rounded-xl text-xs text-center text-gray-400">
+                            คลิกเลือกตัวเลือกเพื่อประเมินแนวทางแก้ไขที่เหมาะสมที่สุด
+                        </div>
+                    </div>
+                `
+            },
+            // PART 2: COPYRIGHT INFRINGEMENT (Slides 13 - 18)
+            // Slide 13
+            {
+                part: "PART 2",
+                title: "PART 2: Digital Copyright (ลิขสิทธิ์ดิจิทัล)",
+                subtitle: "กฎหมายและสิทธิในผลงานสร้างสรรค์ทางเทคโนโลยี",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-purple-400 text-xs sm:text-sm">สิ่งที่มีลิขสิทธิ์ในโลกดิจิทัล:</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-gray-300">
+                                <div class="p-2 bg-gray-800 rounded">• Software & Source Code</div>
+                                <div class="p-2 bg-gray-800 rounded">• Website Design</div>
+                                <div class="p-2 bg-gray-800 rounded">• Photograph & Graphic</div>
+                                <div class="p-2 bg-gray-800 rounded">• Video & Audio</div>
+                                <div class="p-2 bg-gray-800 rounded">• Illustration & Vector</div>
+                                <div class="p-2 bg-gray-800 rounded">• E-book & Article</div>
+                                <div class="p-2 bg-gray-800 rounded">• Presentation Deck</div>
+                                <div class="p-2 bg-gray-800 rounded">• Database Structure</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-purple-950/30 border border-purple-500/30 rounded-xl text-xs text-purple-200">
+                            <strong>⚖️ อ้างอิงกฎหมายไทย:</strong> พระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 และที่แก้ไขเพิ่มเติม (ถึงฉบับที่ 5 พ.ศ. 2565) เผยแพร่โดยกรมทรัพย์สินทางปัญญา (Department of Intellectual Property - DIP)
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 14
+            {
+                part: "PART 2",
+                title: "ตัวอย่างการละเมิดลิขสิทธิ์ในโลก IT",
+                subtitle: "5 กรณีพฤติกรรมที่พบได้บ่อยในงานเทคโนโลยีสารสนเทศ",
+                render: () => `
+                    <div class="space-y-2.5 text-xs sm:text-sm">
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                            <span class="px-2 py-0.5 bg-rose-500/20 text-rose-400 font-mono font-bold rounded">Case 1</span>
+                            <div><strong class="text-white">Software Piracy:</strong> ติดตั้งซอฟต์แวร์สายเถื่อน หรือละเมิด License ใช้งานในองค์กร</div>
+                        </div>
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                            <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 font-mono font-bold rounded">Case 2</span>
+                            <div><strong class="text-white">Copy Source Code:</strong> นำ Source Code ลิขสิทธิ์ของบริษัทเดิมไปใช้ในบริษัทใหม่</div>
+                        </div>
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                            <span class="px-2 py-0.5 bg-sky-500/20 text-sky-400 font-mono font-bold rounded">Case 3</span>
+                            <div><strong class="text-white">Presentation Plagiarism:</strong> ก๊อปปี้สไลด์นำเสนอจากอินเทอร์เน็ตทั้งชุดโดยไม่อ้างอิง</div>
+                        </div>
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                            <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 font-mono font-bold rounded">Case 4</span>
+                            <div><strong class="text-white">Commercial Image Misuse:</strong> ดึงรูปจาก Google Search ไปใช้บนเว็บพาณิชย์</div>
+                        </div>
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-start space-x-3">
+                            <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 font-mono font-bold rounded">Case 5</span>
+                            <div><strong class="text-white">Video Re-upload:</strong> ตัด Logo คลิปวิดีโอผู้อื่นออก แล้ว Upload ใหม่สร้างรายได้</div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 15
+            {
+                part: "PART 2",
+                title: "“อยู่บน Internet” ≠ “ใช้ฟรี”",
+                subtitle: "ความเข้าใจผิดยอดฮิตเกี่ยวกับผลงานบนโลกออนไลน์",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 bg-rose-950/30 border border-rose-500/30 rounded-2xl space-y-2">
+                            <span class="text-xs font-mono font-bold text-rose-400 uppercase"><i class="fa-solid fa-xmark mr-1"></i> ความเข้าใจผิด</span>
+                            <h4 class="font-bold text-base text-rose-200">“ถ้าค้นเจอใน Google Search ก็เอามาใช้ได้เลย”</h4>
+                            <p class="text-xs text-gray-300">หลายคนคิดว่าการปรากฏขึ้นบน Search Engine แปลว่าเป็น Public Domain ที่ไม่มีเจ้าของ</p>
+                        </div>
+
+                        <div class="p-5 bg-emerald-950/30 border border-emerald-500/30 rounded-2xl space-y-2">
+                            <span class="text-xs font-mono font-bold text-emerald-400 uppercase"><i class="fa-solid fa-check mr-1"></i> ความเป็นจริง</span>
+                            <h4 class="font-bold text-base text-emerald-200">Google เป็นเพียง Search Engine ค้นหา</h4>
+                            <p class="text-xs text-gray-300">ผลการค้นหาไม่ใช่ Public Domain ต้องตรวจสอบสิทธิ์ก่อนใช้งานเสมอ</p>
+                        </div>
+
+                        <div class="col-span-1 sm:col-span-2 p-4 bg-gray-900/90 rounded-xl border border-gray-800 text-xs">
+                            <span class="font-bold text-sky-400 block mb-2">📋 Checklists สิ่งที่ต้องพิจารณาก่อนนำ Digital Asset มาใช้:</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-gray-300">
+                                <div>1. ใครเป็นเจ้าของ?</div>
+                                <div>2. มี License ใดกำกับ?</div>
+                                <div>3. ใช้เพื่อวัตถุประสงค์ใด?</div>
+                                <div>4. อนุญาตให้ดัดแปลงไหม?</div>
+                                <div>5. ใช้เชิงพาณิชย์ได้ไหม?</div>
+                                <div>6. ต้องระบุ Attribution ไหม?</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 16
+            {
+                part: "PART 2",
+                title: "Case: Student Project & Google Images",
+                subtitle: "กรณีศึกษาการนำรูปภาพจาก Google มาใช้ในโปรเจกต์นักศึกษา",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 text-xs sm:text-sm space-y-2">
+                            <span class="text-xs font-mono font-bold text-purple-400 uppercase">Scenario</span>
+                            <p class="text-gray-200">
+                                นักศึกษาทำ Website ร้านอาหาร แล้วนำภาพอาหารจากเว็บอื่นมาใช้ เมื่ออาจารย์ถามว่า <em>“ขออนุญาตเจ้าของภาพหรือยัง?”</em> นักศึกษาตอบว่า <em>“ยังครับ แต่ผมหาเจอใน Google”</em>
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900 rounded-xl border border-gray-800 space-y-3 text-xs">
+                            <h4 class="font-bold text-sky-400">ให้นักศึกษาตัดสิน: การกระทำนี้ข้อใดถูกต้องที่สุด?</h4>
+                            <div class="space-y-2">
+                                <div onclick="checkCopyrightAnswer('A')" class="p-2.5 bg-gray-800 hover:bg-gray-700 rounded-lg cursor-pointer transition-all flex justify-between">
+                                    <span>A. ถูกต้องแน่นอน ใช้ได้เลย</span>
+                                    <span id="cp-A" class="font-mono text-gray-500"></span>
+                                </div>
+                                <div onclick="checkCopyrightAnswer('B')" class="p-2.5 bg-gray-800 hover:bg-gray-700 rounded-lg cursor-pointer transition-all flex justify-between">
+                                    <span>B. ผิดแน่นอนทุกกรณี ห้ามใช้เด็ดขาด</span>
+                                    <span id="cp-B" class="font-mono text-gray-500"></span>
+                                </div>
+                                <div onclick="checkCopyrightAnswer('C')" class="p-2.5 bg-gray-800 hover:bg-gray-700 border border-sky-500/40 rounded-lg cursor-pointer transition-all flex justify-between font-semibold text-sky-300">
+                                    <span>C. ต้องพิจารณาสิทธิและเงื่อนไขการใช้งานของภาพนั้นๆ</span>
+                                    <span id="cp-C" class="font-mono text-emerald-400">✓ ถูกต้อง</span>
+                                </div>
+                                <div onclick="checkCopyrightAnswer('D')" class="p-2.5 bg-gray-800 hover:bg-gray-700 rounded-lg cursor-pointer transition-all flex justify-between">
+                                    <span>D. ใช้ได้ถ้าไม่ได้ทำเพื่อหารายได้</span>
+                                    <span id="cp-D" class="font-mono text-gray-500"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 17
+            {
+                part: "PART 2",
+                title: "Copyright + Software Development",
+                subtitle: "ข้อระวังสำคัญของ Developer และการจัดการ Open Source License",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <div class="flex items-center space-x-2 text-rose-400 font-bold">
+                                <i class="fa-mono fa-code"></i>
+                                <span>1. Source Code</span>
+                            </div>
+                            <p class="text-gray-300">ห้ามคิดว่า <em>“Copy แล้วเปลี่ยนชื่อ Variable = กลายเป็น Code ใหม่”</em> เพราะโครงสร้าง Logic และ Architecture ยังมีลิขสิทธิ์</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <div class="flex items-center space-x-2 text-sky-400 font-bold">
+                                <i class="fa-solid fa-code-branch"></i>
+                                <span>2. Open Source</span>
+                            </div>
+                            <p class="text-gray-300">Open Source ไม่ได้แปลว่าไม่มี License! ต้องอ่านเงื่อนไข เช่น MIT, Apache, GPL, LGPL, BSD</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <div class="flex items-center space-x-2 text-purple-400 font-bold">
+                                <i class="fa-solid fa-robot"></i>
+                                <span>3. AI-Generated Code</span>
+                            </div>
+                            <p class="text-gray-300">ต้องตั้งคำถามว่า Code มาจากไหน? ติด License ของผู้อื่นหรือไม่? และมี Security Vulnerability ไหม?</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 18
+            {
+                part: "PART 2",
+                title: "Activity: Copyright Detective",
+                subtitle: "กิจกรรมฝึกสำรวจ License ของ Digital Asset 5 ชิ้น",
+                render: () => `
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800 text-gray-300">
+                            <strong>🎯 เป้าหมายกิจกรรม:</strong> แบ่งกลุ่มละ 3-4 คน เลือก Digital Asset 5 ชิ้น (เช่น รูปภาพ, เพลง, Font, Icon, Source Code) แล้วสร้างตารางตรวจสอบสิทธิ์ก่อนใช้งานจริง
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-gray-800">
+                            <table class="w-full text-left">
+                                <thead class="bg-gray-900 text-sky-400 font-bold">
+                                    <tr>
+                                        <th class="p-2.5">Asset Name</th>
+                                        <th class="p-2.5">Owner</th>
+                                        <th class="p-2.5">License</th>
+                                        <th class="p-2.5">Commercial Use?</th>
+                                        <th class="p-2.5">Attribution?</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr>
+                                        <td class="p-2.5 font-mono">Inter Font</td>
+                                        <td class="p-2.5">Rasmus Andersson</td>
+                                        <td class="p-2.5">OFL (Open Font)</td>
+                                        <td class="p-2.5 text-emerald-400">Yes</td>
+                                        <td class="p-2.5 text-amber-400">Optional</td>
+                                    </tr>
+                                    <tr class="bg-gray-900/30">
+                                        <td class="p-2.5 font-mono">Tailwind CSS</td>
+                                        <td class="p-2.5">Tailwind Labs</td>
+                                        <td class="p-2.5">MIT License</td>
+                                        <td class="p-2.5 text-emerald-400">Yes</td>
+                                        <td class="p-2.5 text-emerald-400">No Need</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-mono">GPL Library</td>
+                                        <td class="p-2.5">Open Community</td>
+                                        <td class="p-2.5">GNU GPL v3</td>
+                                        <td class="p-2.5 text-amber-400">Conditional</td>
+                                        <td class="p-2.5 text-rose-400">Required</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            // PART 3: MISUSE OF DATA (Slides 19 - 23)
+            // Slide 19
+            {
+                part: "PART 3",
+                title: "PART 3: Data Misuse คืออะไร?",
+                subtitle: "การนำข้อมูลไปใช้ในลักษณะที่ไม่เหมาะสมหรือเกินขอบเขต",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-amber-950/30 border border-amber-500/30 rounded-xl text-xs sm:text-sm">
+                            <span class="font-bold text-amber-400 text-sm block mb-1">ความหมายของ Data Misuse:</span>
+                            <p class="text-gray-200">การนำข้อมูลที่จัดเก็บไว้ไปใช้ในลักษณะที่ไม่เหมาะสม เกินขอบเขตวัตถุประสงค์ที่ตกลงไว้ หรือนำไปใช้ในทางที่เจ้าของข้อมูลไม่ได้คาดคิด</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 text-xs sm:text-sm space-y-2">
+                            <span class="font-bold text-sky-400">🏥 ตัวอย่างง่ายๆ:</span>
+                            <p class="text-gray-300">โรงพยาบาลเก็บเบอร์โทรศัพท์เพื่อ <em>“ติดต่อการรักษาผู้ป่วย”</em> แต่พนักงานนำเบอร์โทรไปใช้ขายประกันหรือสินค้าสุขภาพแก่ผู้ป่วยรายนั้น</p>
+                            <div class="flex items-center space-x-4 text-amber-400 font-semibold pt-2 border-t border-gray-800">
+                                <span>ข้อมูลเป็นของใคร?</span>
+                                <span>•</span>
+                                <span>องค์กรมีสิทธิใช้ข้ามวัตถุประสงค์หรือไม่?</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 20
+            {
+                part: "PART 3",
+                title: "Case Study: Employee Misuse",
+                subtitle: "Access Permission ≠ Unlimited Permission to Use",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 text-xs sm:text-sm space-y-2">
+                            <span class="text-xs font-mono font-bold text-amber-400 uppercase">Scenario</span>
+                            <p class="text-gray-200">
+                                พนักงาน IT มีสิทธิ์เข้าถึง Customer Database ตามหน้าที่ ต่อมาพบว่าลูกค้ารายหนึ่งมีรายได้สูง จึงนำข้อมูลไปให้เพื่อนที่เป็น Sales เพื่อเสนอขายสินค้าราคาแพงนอกระบบ
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900 rounded-xl border border-gray-800 text-xs space-y-2">
+                            <span class="font-bold text-sky-400">วิเคราะห์ประเด็น:</span>
+                            <p class="text-gray-300">ทางเทคนิค: พนักงานมี Access Permission ใน DB จริง... <strong class="text-rose-400">แต่ไม่มีสิทธิ์นำข้อมูลไปใช้เพื่อวัตถุประสงค์อื่น</strong></p>
+                            <div class="p-3 bg-amber-950/40 border border-amber-500/30 rounded-lg text-amber-200 font-bold mt-2">
+                                🔑 Key Principle: การสิทธิ์เข้าถึงได้ (Access Permission) ไม่ได้แปลว่ามีสิทธิ์ใช้ข้อมูลได้ทุกวัตถุประสงค์ (Unlimited Permission)
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 21
+            {
+                part: "PART 3",
+                title: "Case Study: Cambridge Analytica",
+                subtitle: "กรณีศึกษาประวัติศาสตร์: Facebook – Cambridge Analytica",
+                render: () => `
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-indigo-400">ความเชื่อมโยง 4 ขั้นตอน:</span>
+                            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                                <span class="bg-gray-800 px-2.5 py-1 rounded text-sky-400">Data Collection</span> →
+                                <span class="bg-gray-800 px-2.5 py-1 rounded text-purple-400">Data Access</span> →
+                                <span class="bg-gray-800 px-2.5 py-1 rounded text-amber-400">Data Use</span> →
+                                <span class="bg-gray-800 px-2.5 py-1 rounded text-rose-400">Data Influence</span>
+                            </div>
+                            <p class="text-gray-300 mt-2">การที่ข้อมูลสามารถเข้าถึงได้ทางเทคนิค ไม่ได้หมายความว่าการนำข้อมูลไปใช้สร้าง AI วิเคราะห์พฤติกรรมเพื่อชี้นำการเมืองจะเป็นสิ่งที่เหมาะสม</p>
+                        </div>
+
+                        <div class="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs space-y-1">
+                            <span class="font-bold text-amber-400">❓ คำถามชวนคิด:</span>
+                            <p class="text-gray-200">หาก App ขอ Permission: <em>“เพื่อปรับปรุงประสบการณ์การใช้งาน”</em> แต่ภายหลังนำไปโปรไฟล์พฤติกรรมเชิงลึก ผู้ใช้ได้รับข้อมูลเพียงพอในการตัดสินใจหรือไม่?</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 22
+            {
+                part: "PART 3",
+                title: "Activity: “Would You Use This Data?”",
+                subtitle: "ให้นักศึกษาโหวตตัดสินใจ YES / NO / DEPENDS ใน 4 สถานการณ์",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-sky-400 block">Scenario A — มหาวิทยาลัย</span>
+                            <p class="text-gray-300">นำข้อมูลการเข้าเรียนวิเคราะห์นักศึกษาที่มีความเสี่ยง Dropout ได้หรือไม่?</p>
+                            <div class="flex gap-2 font-mono">
+                                <button onclick="showToast('A: YES — เป็นประโยชน์ต่อผู้เรียน')" class="px-2 py-1 bg-emerald-950 border border-emerald-800 text-emerald-300 rounded">YES</button>
+                                <button onclick="showToast('A: DEPENDS — ต้องโปร่งใส')" class="px-2 py-1 bg-amber-950 border border-amber-800 text-amber-300 rounded">DEPENDS</button>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-rose-400 block">Scenario B — E-Commerce</span>
+                            <p class="text-gray-300">นำประวัติการซื้อขายของลูกค้าไปขายให้บริษัทอื่นได้หรือไม่?</p>
+                            <div class="flex gap-2 font-mono">
+                                <button onclick="showToast('B: NO — ผิด Purpose Limitation')" class="px-2 py-1 bg-rose-950 border border-rose-800 text-rose-300 rounded">NO</button>
+                                <button onclick="showToast('B: DEPENDS — ถ้ามี explicit consent')" class="px-2 py-1 bg-amber-950 border border-amber-800 text-amber-300 rounded">DEPENDS</button>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-purple-400 block">Scenario C — บริษัทเอกชน</span>
+                            <p class="text-gray-300">ติดตาม Location พนักงานผ่านมือถือตลอด 24 ชั่วโมงได้หรือไม่?</p>
+                            <div class="flex gap-2 font-mono">
+                                <button onclick="showToast('C: NO — เกินความจำเป็น')" class="px-2 py-1 bg-rose-950 border border-rose-800 text-rose-300 rounded">NO</button>
+                                <button onclick="showToast('C: DEPENDS — ตามเวลางานเท่านั้น')" class="px-2 py-1 bg-amber-950 border border-amber-800 text-amber-300 rounded">DEPENDS</button>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-amber-400 block">Scenario D — AI HR</span>
+                            <p class="text-gray-300">นำข้อมูลประวัติพนักงานให้ AI ตัดสินใจเลื่อนตำแหน่งอัตโนมัติได้หรือไม่?</p>
+                            <div class="flex gap-2 font-mono">
+                                <button onclick="showToast('D: DEPENDS — ต้องมี Human Oversight')" class="px-2 py-1 bg-amber-950 border border-amber-800 text-amber-300 rounded">DEPENDS</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 23
+            {
+                part: "PART 3",
+                title: "หลักคิดก่อนใช้ข้อมูล: 5P Framework",
+                subtitle: "กรอบประเมินการนำข้อมูลไปใช้งานของนักนวัตกรรม",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-sky-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-sky-400">1. Purpose</span>
+                            <p class="text-gray-300">เก็บไปเพื่อวัตถุประสงค์อะไร?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-indigo-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-indigo-400">2. Permission</span>
+                            <p class="text-gray-300">มีสิทธิ์และฐานความยินยอมหรือไม่?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-purple-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-purple-400">3. Proportionality</span>
+                            <p class="text-gray-300">มากเกินความจำเป็นหรือไม่?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-emerald-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-emerald-400">4. Protection</span>
+                            <p class="text-gray-300">ป้องกันความปลอดภัยอย่างไร?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-amber-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-amber-400">5. People Impact</span>
+                            <p class="text-gray-300">ส่งผลกระทบต่อมนุษย์อย่างไร?</p>
+                        </div>
+                    </div>
+                `
+            },
+            // PART 4: PRIVACY VIOLATION (Slides 24 - 28)
+            // Slide 24
+            {
+                part: "PART 4",
+                title: "PART 4: Privacy คืออะไร?",
+                subtitle: "ความเป็นส่วนตัวและการควบคุมข้อมูลของบุคคล",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-emerald-950/30 border border-emerald-500/30 rounded-xl text-xs sm:text-sm">
+                            <span class="font-bold text-emerald-400 text-sm block mb-1">ความหมายที่ถูกต้องของ Privacy:</span>
+                            <p class="text-gray-200">
+                                Privacy ไม่ได้หมายถึง <em>“ไม่มีใครรู้ข้อมูลของเราเลย”</em> แต่หมายถึง <strong>บุคคลควรมีสิทธิและความสามารถในการควบคุม</strong> ว่าข้อมูลของตนถูกเก็บ ใช้ เปิดเผย และจัดการอย่างไร
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 text-xs">
+                            <span class="font-bold text-sky-400 block mb-2">👁️ ตัวอย่างจุดเสี่ยง Privacy ในโลก IT:</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-gray-300">
+                                <div class="p-2 bg-gray-800 rounded">Location Tracking</div>
+                                <div class="p-2 bg-gray-800 rounded">Facial Recognition</div>
+                                <div class="p-2 bg-gray-800 rounded">Cookies & Ad Tracking</div>
+                                <div class="p-2 bg-gray-800 rounded">Browsing History</div>
+                                <div class="p-2 bg-gray-800 rounded">Biometric Data</div>
+                                <div class="p-2 bg-gray-800 rounded">AI Behavioral Profiling</div>
+                                <div class="p-2 bg-gray-800 rounded">Smart Cam / IoT</div>
+                                <div class="p-2 bg-gray-800 rounded">Health Monitoring</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 25
+            {
+                part: "PART 4",
+                title: "Privacy vs Security",
+                subtitle: "ความแตกต่างและจุดเชื่อมโยงระหว่างสองมิติ",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 bg-gray-900/80 rounded-2xl border-t-4 border-sky-500 border-x border-b border-gray-800 space-y-2">
+                            <span class="text-xs font-mono font-bold text-sky-400 uppercase">SECURITY</span>
+                            <h4 class="font-bold text-base text-gray-100">“ป้องกันข้อมูลจากผู้ไม่มีสิทธิ์อย่างไร?”</h4>
+                            <p class="text-xs text-gray-300">เน้นการเข้ารหัส, Firewall, Access Control, Cyber Defense</p>
+                        </div>
+
+                        <div class="p-5 bg-gray-900/80 rounded-2xl border-t-4 border-emerald-500 border-x border-b border-gray-800 space-y-2">
+                            <span class="text-xs font-mono font-bold text-emerald-400 uppercase">PRIVACY</span>
+                            <h4 class="font-bold text-base text-gray-100">“ควรเก็บข้อมูลอะไร และใช้เพื่ออะไร?”</h4>
+                            <p class="text-xs text-gray-300">เน้นสิทธิผู้ใช้, Purpose Limitation, Consent, Transparency</p>
+                        </div>
+
+                        <div class="col-span-1 sm:col-span-2 p-4 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-xs text-emerald-200">
+                            <strong>📌 Key Message:</strong> ข้อมูลปลอดภัย (Security ดี)ไม่ได้แปลว่าการใช้ข้อมูลนั้นเหมาะสม (Privacy ดีเสมอไป)!
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 26
+            {
+                part: "PART 4",
+                title: "Case Study: Facial Recognition in Mall",
+                subtitle: "การสแกนใบหน้าลูกค้าในห้างสรรพสินค้าด้วย AI",
+                render: () => `
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 space-y-2">
+                            <span class="text-xs font-mono font-bold text-emerald-400 uppercase">Scenario</span>
+                            <p class="text-gray-200">ห้างสรรพสินค้าติดตั้งกล้อง AI วิเคราะห์ใบหน้าลูกค้า เพื่อนับจำนวน วิเคราะห์อายุ เพศ พฤติกรรม และจดจำบุคคล</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-sky-400">ให้นักศึกษาวิเคราะห์ผ่าน 7 ประเด็น:</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-gray-300">
+                                <div class="p-2 bg-gray-800 rounded">1. Transparency</div>
+                                <div class="p-2 bg-gray-800 rounded">2. Consent / Basis</div>
+                                <div class="p-2 bg-gray-800 rounded">3. Necessity</div>
+                                <div class="p-2 bg-gray-800 rounded">4. Security</div>
+                                <div class="p-2 bg-gray-800 rounded">5. Retention</div>
+                                <div class="p-2 bg-gray-800 rounded">6. Secondary Use</div>
+                                <div class="p-2 bg-gray-800 rounded col-span-2">7. Human Impact</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 27
+            {
+                part: "PART 4",
+                title: "Privacy Paradox: “บอกว่า Privacy สำคัญ แต่...”",
+                subtitle: "พฤติกรรมย้อนศรของผู้ใช้ในชีวิตประจำวัน",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 text-xs sm:text-sm space-y-2">
+                            <span class="font-bold text-amber-400">พฤติกรรมสุ่มเสี่ยงที่พบบ่อย:</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-gray-300 text-xs">
+                                <div class="p-2 bg-gray-800 rounded">• กดยอมรับ Terms โดยไม่อ่าน</div>
+                                <div class="p-2 bg-gray-800 rounded">• ใช้ Password เดิมหลายเว็บ</div>
+                                <div class="p-2 bg-gray-800 rounded">• แชร์ Location ตลอดเวลา</div>
+                                <div class="p-2 bg-gray-800 rounded">• Upload รูปส่วนตัวอ่อนไหว</div>
+                                <div class="p-2 bg-gray-800 rounded">• เปิด Permission ทุกอย่าง</div>
+                                <div class="p-2 bg-gray-800 rounded">• ใช้ Free App โดยไม่สน Data</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs space-y-1">
+                            <span class="font-bold text-amber-400">💬 “ของฟรีอาจไม่ได้ฟรีจริงๆ”</span>
+                            <p class="text-gray-200">เพราะผู้ใช้บางครั้งจ่ายด้วย <strong>ข้อมูล (Data) + สมาธิ (Attention) + พฤติกรรม (Behavior)</strong></p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 28
+            {
+                part: "PART 4",
+                title: "Case Integration: AI Application",
+                subtitle: "หนึ่งเหตุการณ์อาจละเมิดกฎหมายและจริยธรรมหลายด้าน",
+                render: () => `
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 space-y-2">
+                            <span class="text-xs font-mono font-bold text-rose-400 uppercase">Integrated Scenario</span>
+                            <p class="text-gray-200">บริษัทสร้าง AI App เก็บ Face, Voice, Location, History เกินจำเป็น → วิเคราะห์พฤติกรรม → ส่ง Partner → DB ถูก Hack ข้อมูลหลุดสู่ภายนอก</p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-sky-400">องค์ประกอบความเสียหายที่เกิดขึ้น:</span>
+                            <div class="flex flex-wrap gap-2 font-mono text-xs">
+                                <span class="px-2.5 py-1 bg-rose-950 text-rose-300 rounded border border-rose-800">Privacy Violation</span>
+                                <span class="px-2.5 py-1 bg-amber-950 text-amber-300 rounded border border-amber-800">Data Misuse</span>
+                                <span class="px-2.5 py-1 bg-purple-950 text-purple-300 rounded border border-purple-800">Data Breach</span>
+                                <span class="px-2.5 py-1 bg-indigo-950 text-indigo-300 rounded border border-indigo-800">Security Failure</span>
+                                <span class="px-2.5 py-1 bg-emerald-950 text-emerald-300 rounded border border-emerald-800">Ethical Problem</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // PART 5: DISCUSSION & SOLUTIONS (Slides 29 - 37)
+            // Slide 29
+            {
+                part: "PART 5",
+                title: "PART 5: IT Law & Ethics Response Model",
+                subtitle: "กรอบการรับมือและแก้ไขปัญหาอย่างเป็นระบบ",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-sky-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-sky-400">1. PREVENT</span>
+                            <p class="text-gray-300">Policy, Access Control, Encryption, Training, Privacy by Design</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-indigo-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-indigo-400">2. DETECT</span>
+                            <p class="text-gray-300">Log, Monitoring, Audit, Alert, Anomaly Detection</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-rose-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-rose-400">3. RESPOND</span>
+                            <p class="text-gray-300">Contain, Investigate, Document, Communicate, Legal</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-amber-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-amber-400">4. RECOVER</span>
+                            <p class="text-gray-300">Restore, Notify, Support affected users, Remediate</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border-t-4 border-emerald-500 border-x border-b border-gray-800 space-y-1">
+                            <span class="font-mono font-bold text-emerald-400">5. LEARN</span>
+                            <p class="text-gray-300">Root Cause Analysis, Update Policy, Train Staff</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 30
+            {
+                part: "PART 5",
+                title: "Privacy by Design",
+                subtitle: "การออกแบบระบบที่ปกป้อง Privacy ตั้งแต่ก้าวแรก",
+                render: () => `
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div class="p-4 bg-emerald-950/30 border border-emerald-500/30 rounded-xl space-y-2">
+                            <span class="font-bold text-emerald-400">หลักการสำคัญของ Privacy by Design:</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-gray-300">
+                                <div class="p-2 bg-gray-800 rounded">• Data Minimization</div>
+                                <div class="p-2 bg-gray-800 rounded">• Purpose Limitation</div>
+                                <div class="p-2 bg-gray-800 rounded">• Security by Default</div>
+                                <div class="p-2 bg-gray-800 rounded">• Transparency</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-sky-400">❓ Golden Question ของระบบ:</span>
+                            <p class="text-gray-200 text-sm font-semibold">“ถ้าข้อมูลนี้ไม่จำเป็นต่อการทำงานของระบบ ทำไมเราต้องเก็บตั้งแต่แรก?”</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 31
+            {
+                part: "PART 5",
+                title: "Security by Design (SDLC Integration)",
+                subtitle: "ผนวกความปลอดภัยเข้ากับวงจรการพัฒนาซอฟต์แวร์",
+                render: () => `
+                    <div class="space-y-3 text-xs font-mono">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 bg-sky-900 text-sky-300 rounded font-bold">1. Requirements</span>
+                            <span class="text-gray-400">กำหนด Security Requirements ตั้งแต่วางสเปก</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 bg-indigo-900 text-indigo-300 rounded font-bold">2. Design</span>
+                            <span class="text-gray-400">ออกแบบ Authentication, Authorization & Encryption</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 bg-purple-900 text-purple-300 rounded font-bold">3. Development</span>
+                            <span class="text-gray-400">เขียน Code ปลอดภัย (Secure Coding Standards)</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 bg-rose-900 text-rose-300 rounded font-bold">4. Testing</span>
+                            <span class="text-gray-400">Security Testing, Pen-Test, Vulnerability Scan</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 bg-emerald-900 text-emerald-300 rounded font-bold">5. Deployment & Audit</span>
+                            <span class="text-gray-400">Secure Configuration & Continuous Monitoring</span>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 32
+            {
+                part: "PART 5",
+                title: "Copyright Management & Developer Checklist",
+                subtitle: "แนวทางจัดการลิขสิทธิ์และซอฟต์แวร์ในองค์กร",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2">
+                            <span class="font-bold text-purple-400">Digital Asset Policy:</span>
+                            <ul class="list-disc list-inside space-y-1 text-gray-300">
+                                <li>กำหนดแหล่งดึงภาพและเนื้อหาที่ได้รับอนุญาต</li>
+                                <li>มีระบบจัดเก็บหลักฐาน License Evidence</li>
+                                <li>แต่งตั้งอนุมัติ Content/Media ก่อน Publish</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-gray-900/80 rounded-xl border border-gray-800 space-y-2 font-mono">
+                            <span class="font-bold text-sky-400 font-sans">Developer Checklist:</span>
+                            <div class="text-xs text-gray-300 space-y-1">
+                                <div>1. Source Code Origin Check</div>
+                                <div>2. Open Source License Compatibility</div>
+                                <div>3. Security Vulnerability Scan</div>
+                                <div>4. Attribution Requirement Compliance</div>
+                                <div>5. Documentation & Dependency Records</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 33
+            {
+                part: "PART 5",
+                title: "Data Governance (การกำกับดูแลข้อมูล)",
+                subtitle: "โครงสร้างการบริหารจัดการข้อมูลครบวงจร",
+                render: () => `
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-sky-400 block">Data Owner</span>
+                            <p class="text-gray-400">ใครรับผิดชอบข้อมูลชุดนี้?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-indigo-400 block">Data Steward</span>
+                            <p class="text-gray-400">ใครดูแลและควบคุมคุณภาพ?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-purple-400 block">Classification</span>
+                            <p class="text-gray-400">ข้อมูลจัดอยู่ในระดับความลับใด?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-emerald-400 block">Access Control</span>
+                            <p class="text-gray-400">ใครสิทธิ์เข้าถึงอะไรได้บ้าง?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-amber-400 block">Retention</span>
+                            <p class="text-gray-400">จัดเก็บไว้นานเท่าใด?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-rose-400 block">Audit & Deletion</span>
+                            <p class="text-gray-400">ตรวจสอบและลบทำลายเมื่อใด?</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 34
+            {
+                part: "PART 5",
+                title: "Ethics Decision Matrix & Newspaper Test",
+                subtitle: "เครื่องมือช่วยตัดสินใจเมื่อเผชิญประเด็นทางจริยธรรม",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 text-xs">
+                            <span class="font-bold text-sky-400 block mb-2">6 คำถามตัดสินใจ (Ethics Matrix):</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-gray-300">
+                                <div class="p-2 bg-gray-800 rounded">1. ถูกกฎหมายหรือไม่?</div>
+                                <div class="p-2 bg-gray-800 rounded">2. มีสิทธิ์ทำหรือไม่?</div>
+                                <div class="p-2 bg-gray-800 rounded">3. โปร่งใสหรือไม่?</div>
+                                <div class="p-2 bg-gray-800 rounded">4. เป็นธรรมต่อผู้ใช้หรือไม่?</div>
+                                <div class="p-2 bg-gray-800 rounded">5. มีความจำเป็นหรือไม่?</div>
+                                <div class="p-2 bg-gray-800 rounded font-bold text-amber-300">6. ออกข่าวแล้วรับได้ไหม?</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-amber-950/30 border border-amber-500/30 rounded-xl text-xs sm:text-sm">
+                            <span class="font-bold text-amber-400 block mb-1">📰 The Newspaper Test:</span>
+                            <p class="text-gray-200">
+                                <em>“ถ้าการตัดสินใจระบบของคุณถูกตีพิมพ์ลงหน้า 1 ของหนังสือพิมพ์ ทีมผู้บริหารและ Developer ยังกล้าอธิบายความบริสุทธิ์ใจต่อหน้าสาธารณชนหรือไม่?”</em> ถ้าคำตอบคือ <strong class="text-rose-400">“ไม่”</strong> ควรหยุดและทบทวนทันที!
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 35
+            {
+                part: "PART 5",
+                title: "Activity: Ethics Board Roleplay",
+                subtitle: "จำลองคณะกรรมการจริยธรรม IT 5 บทบาท",
+                render: () => `
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 bg-gray-900 border border-gray-800 rounded-xl text-gray-300">
+                            <strong>Case:</strong> บริษัทต้องการใช้ AI วิเคราะห์พฤติกรรมลูกค้าเพื่อเพิ่มยอดขาย โดยขอเก็บข้อมูลจำนวนมหาศาล
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-semibold">
+                            <div class="p-2.5 bg-sky-950/50 border border-sky-800 text-sky-300 rounded-lg">1. Developer</div>
+                            <div class="p-2.5 bg-indigo-950/50 border border-indigo-800 text-indigo-300 rounded-lg">2. Management</div>
+                            <div class="p-2.5 bg-purple-950/50 border border-purple-800 text-purple-300 rounded-lg">3. Customer</div>
+                            <div class="p-2.5 bg-emerald-950/50 border border-emerald-800 text-emerald-300 rounded-lg">4. Privacy Officer</div>
+                            <div class="p-2.5 bg-amber-950/50 border border-amber-800 text-amber-300 rounded-lg col-span-2 sm:col-span-1">5. Regulator</div>
+                        </div>
+
+                        <div class="p-3 bg-gray-950 border border-gray-800 rounded-xl text-gray-400 text-center">
+                            คลิกปุ่ม <strong class="text-amber-400">“IT Ethics Court”</strong> ด้านบนขวาของเมนูเพื่อทำกิจกรรมกลุ่มจำลองศาลจริยธรรม
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 36
+            {
+                part: "PART 5",
+                title: "Real-World Case Comparison",
+                subtitle: "เปรียบเทียบปัญหา กฎหมาย จริยธรรม และผลกระทบ",
+                render: () => `
+                    <div class="overflow-x-auto rounded-xl border border-gray-800 text-xs">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-900 text-sky-400 font-bold">
+                                <tr>
+                                    <th class="p-3">Case</th>
+                                    <th class="p-3">Main Problem</th>
+                                    <th class="p-3">Law Involved</th>
+                                    <th class="p-3">Ethics Axis</th>
+                                    <th class="p-3">Impacted</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800 text-gray-300">
+                                <tr>
+                                    <td class="p-3 font-semibold text-rose-400">Data Breach</td>
+                                    <td class="p-3">ข้อมูลรั่วไหล</td>
+                                    <td class="p-3">Data Protection / Cyber Law</td>
+                                    <td class="p-3">Responsibility</td>
+                                    <td class="p-3">Users / Org</td>
+                                </tr>
+                                <tr class="bg-gray-900/40">
+                                    <td class="p-3 font-semibold text-purple-400">Copyright</td>
+                                    <td class="p-3">ละเมิดผลงานผู้อื่น</td>
+                                    <td class="p-3">Copyright Act / DIP</td>
+                                    <td class="p-3">Fairness</td>
+                                    <td class="p-3">Creators</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-amber-400">Data Misuse</td>
+                                    <td class="p-3">ใช้ผิดวัตถุประสงค์</td>
+                                    <td class="p-3">PDPA Purpose Limitation</td>
+                                    <td class="p-3">Trust / Integrity</td>
+                                    <td class="p-3">Consumers</td>
+                                </tr>
+                                <tr class="bg-gray-900/40">
+                                    <td class="p-3 font-semibold text-emerald-400">Privacy</td>
+                                    <td class="p-3">สอดส่องละเมิดสิทธิ</td>
+                                    <td class="p-3">Privacy Rights</td>
+                                    <td class="p-3">Autonomy / Consent</td>
+                                    <td class="p-3">Individuals</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            // Slide 37
+            {
+                part: "PART 5",
+                title: "10 Rules for Responsible IT Professional",
+                subtitle: "กฎเหล็ก 10 ประการเพื่อการปฏิบัติงาน IT อย่างมีความรับผิดชอบ",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">1. อย่าเข้าถึงข้อมูลที่ไม่มีสิทธิ์</div>
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">2. อย่าใช้ข้อมูลเกินวัตถุประสงค์ที่ขอ</div>
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">3. อย่าคิดว่า “อยู่บน Internet = ฟรี”</div>
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">4. อ่าน License ก่อนใช้ Code/Content</div>
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">5. ปกป้องข้อมูลตั้งแต่การออกแบบ</div>
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">6. เก็บข้อมูลเท่าที่จำเป็นจริงๆ</div>
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">7. ตรวจสอบ Permission สม่ำเสมอ</div>
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">8. เมื่อเกิด Incident อย่าซ่อนปัญหา</div>
+                        <div class="p-2.5 bg-gray-900 rounded-lg border border-gray-800">9. Document การตัดสินใจสำคัญ</div>
+                        <div class="p-2.5 bg-sky-950 border border-sky-800 text-sky-300 font-bold col-span-1 sm:col-span-2 text-center">
+                            10. ถามเสมอว่า: “ถ้าเป็นข้อมูลของตัวเราเอง เราจะยอมให้คนอื่นทำแบบนี้หรือไม่?”
+                        </div>
+                    </div>
+                `
+            },
+            // FINAL CHALLENGE & SUMMARY (Slides 38 - 41)
+            // Slide 38
+            {
+                part: "SUMMARY",
+                title: "Final Case Challenge: “The Smart University”",
+                subtitle: "กรณีศึกษาท้าทายระบบ Smart Campus และ AI Prediction",
+                render: () => `
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div class="p-4 bg-gray-900/90 rounded-xl border border-gray-800 space-y-2">
+                            <span class="text-xs font-mono font-bold text-sky-400 uppercase">System Overview</span>
+                            <p class="text-gray-200">
+                                มหาวิทยาลัยพัฒนา Smart Campus ประกอบด้วย CCTV, Facial Recognition, Wi-Fi Tracking, Attendance และ AI Prediction เพื่อทำนายว่า <strong class="text-amber-400">“นักศึกษาคนใดมีความเสี่ยง Dropout”</strong>
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-gray-900 rounded-xl border border-gray-800 space-y-2 text-xs">
+                            <span class="font-bold text-rose-400">ประเด็นท้าทาย:</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-gray-300">
+                                <div>• เก็บข้อมูลนานเท่าไร?</div>
+                                <div>• ใครสิทธิ์เข้าถึงข้อมูล?</div>
+                                <div>• นักศึกษาต้องยินยอมไหม?</div>
+                                <div>• นำไปใช้อื่นๆ ได้หรือไม่?</div>
+                                <div>• AI ตัดสินแทนอาจารย์?</div>
+                                <div>• นักศึกษาคัดค้านได้ไหม?</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 39
+            {
+                part: "SUMMARY",
+                title: "Group Challenge: Design an Ethical Smart Campus",
+                subtitle: "โจทย์ออกแบบระบบมหาวิทยาลัยอัจฉริยะอย่างมีความรับผิดชอบ",
+                render: () => `
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-sky-400 block">Data</span>
+                            <p class="text-gray-400">เก็บข้อมูลอะไรบ้าง?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-indigo-400 block">Purpose</span>
+                            <p class="text-gray-400">เก็บเพื่ออะไร?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-purple-400 block">Permission</span>
+                            <p class="text-gray-400">ใครเข้าถึงได้?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-emerald-400 block">Security</span>
+                            <p class="text-gray-400">ป้องกันอย่างไร?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-amber-400 block">Privacy</span>
+                            <p class="text-gray-400">ผู้ใช้ควบคุมอย่างไร?</p>
+                        </div>
+                        <div class="p-3 bg-gray-900 rounded-xl border border-gray-800">
+                            <span class="font-bold text-rose-400 block">Accountability</span>
+                            <p class="text-gray-400">หาก AI ผิด ใครรับผิดชอบ?</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 40
+            {
+                part: "SUMMARY",
+                title: "สรุปบทเรียน 4 ประเด็นที่ต้องจดจำ",
+                subtitle: "Summary of Core Course Themes",
+                render: () => `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-4 bg-rose-950/30 border border-rose-500/30 rounded-xl space-y-1">
+                            <span class="font-bold text-rose-400 text-sm">1. Data Breach</span>
+                            <p class="text-gray-300">ไม่ใช่แค่ปัญหา IT แต่เป็นเรื่องกฎหมายและความรับผิดชอบองค์กร</p>
+                        </div>
+                        <div class="p-4 bg-purple-950/30 border border-purple-500/30 rounded-xl space-y-1">
+                            <span class="font-bold text-purple-400 text-sm">2. Copyright</span>
+                            <p class="text-gray-300">Digital Content มีเจ้าของและมีสิทธิ์ที่ต้องเคารพเสมอ</p>
+                        </div>
+                        <div class="p-4 bg-amber-950/30 border border-amber-500/30 rounded-xl space-y-1">
+                            <span class="font-bold text-amber-400 text-sm">3. Data Misuse</span>
+                            <p class="text-gray-300">สิทธิ์เข้าถึงข้อมูล ≠ สิทธิ์นำข้อมูลไปใช้ทุกอย่าง</p>
+                        </div>
+                        <div class="p-4 bg-emerald-950/30 border border-emerald-500/30 rounded-xl space-y-1">
+                            <span class="font-bold text-emerald-400 text-sm">4. Privacy</span>
+                            <p class="text-gray-300">การปกป้อง Privacy ต้องเริ่มตั้งแต่ก้าวแรกของการออกแบบระบบ</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 41
+            {
+                part: "SUMMARY",
+                title: "The Golden Question & References",
+                subtitle: "ก่อนสร้างระบบ IT ให้ถาม 5 คำถามเสมอ",
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs font-bold">
+                            <div class="p-3 bg-gray-900 border border-gray-800 rounded-xl text-sky-400">WHY?<br><span class="text-[10px] text-gray-400 font-normal">ทำไปเพื่ออะไร?</span></div>
+                            <div class="p-3 bg-gray-900 border border-gray-800 rounded-xl text-indigo-400">WHAT?<br><span class="text-[10px] text-gray-400 font-normal">ต้องใช้ข้อมูลอะไร?</span></div>
+                            <div class="p-3 bg-gray-900 border border-gray-800 rounded-xl text-purple-400">WHO?<br><span class="text-[10px] text-gray-400 font-normal">ใครกระทบ?</span></div>
+                            <div class="p-3 bg-gray-900 border border-gray-800 rounded-xl text-emerald-400">HOW?<br><span class="text-[10px] text-gray-400 font-normal">ป้องกันอย่างไร?</span></div>
+                            <div class="p-3 bg-amber-950 border border-amber-800 rounded-xl text-amber-300 col-span-2 sm:col-span-1">SHOULD?<br><span class="text-[10px] text-amber-200 font-normal">ควรทำหรือไม่?</span></div>
+                        </div>
+
+                        <!-- Core Quote -->
+                        <div class="p-4 bg-gradient-to-r from-sky-950/80 via-indigo-950/60 to-purple-950/80 rounded-2xl border border-sky-500/40 text-center space-y-2">
+                            <p class="text-base sm:text-lg font-bold text-white">
+                                “Technology gives us power. Law gives us boundaries. <br>
+                                Ethics gives us direction. Responsibility gives us trust.”
+                            </p>
+                            <p class="text-xs text-sky-300">
+                                เทคโนโลยีทำให้เรามีพลัง • กฎหมายกำหนดขอบเขต • จริยธรรมช่วยบอกทิศทาง • ความรับผิดชอบสร้างความไว้วางใจ
+                            </p>
+                        </div>
+
+                        <!-- References -->
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 text-[11px] text-gray-400 space-y-1">
+                            <span class="font-bold text-gray-300 block">📚 แหล่งอ้างอิงทางการ:</span>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1">
+                                <span>• กรมทรัพย์สินทางปัญญา (DIP) — Copyright Act B.E. 2537 / 2565</span>
+                                <span>• พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // State Management
+        let currentSlideIndex = 0;
+        let isDrawerOpen = false;
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSlide();
+            buildTOC();
+            setupKeyboardNav();
+            setupTouchSwipe();
+        });
+
+        // Render Active Slide
+        function renderSlide() {
+            const slide = slideDeck[currentSlideIndex];
+            const contentMount = document.getElementById('slide-content');
+            
+            // Set Part Tag & Counter
+            document.getElementById('slide-part-tag').innerText = slide.part;
+            document.getElementById('slide-counter').innerText = `Slide ${currentSlideIndex + 1} / ${slideDeck.length}`;
+            document.getElementById('current-slide-num').innerText = currentSlideIndex + 1;
+            document.getElementById('total-slide-num').innerText = slideDeck.length;
+
+            // Update Progress Bar
+            const progress = ((currentSlideIndex + 1) / slideDeck.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            // Navigation Button States
+            document.getElementById('btn-prev').disabled = currentSlideIndex === 0;
+            document.getElementById('btn-next').disabled = currentSlideIndex === slideDeck.length - 1;
+
+            // Inject Content HTML
+            contentMount.innerHTML = `
+                <div class="space-y-2 mb-4">
+                    <span class="text-xs font-mono font-bold text-sky-400 tracking-wider uppercase">${slide.subtitle}</span>
+                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-gray-100 tracking-tight">${slide.title}</h2>
+                </div>
+                <div class="flex-1 flex flex-col justify-center">
+                    ${slide.render()}
+                </div>
+            `;
+
+            // Trigger Animation
+            const viewport = document.getElementById('slide-viewport');
+            viewport.classList.remove('slide-fade-enter');
+            void viewport.offsetWidth; // Trigger reflow
+            viewport.classList.add('slide-fade-enter');
+
+            // Active TOC Highlighting
+            highlightTOC();
+        }
+
+        // Slide Navigation
+        function nextSlide() {
+            if (currentSlideIndex < slideDeck.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < slideDeck.length) {
+                currentSlideIndex = index;
+                renderSlide();
+                if (isDrawerOpen) toggleDrawer();
+            }
+        }
+
+        // Table of Contents Drawer
+        function buildTOC() {
+            const list = document.getElementById('toc-list');
+            list.innerHTML = slideDeck.map((slide, idx) => `
+                <div onclick="goToSlide(${idx})" id="toc-item-${idx}" class="p-2.5 rounded-xl border border-transparent hover:bg-gray-800 hover:border-gray-700 cursor-pointer transition-all flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2.5 truncate">
+                        <span class="font-mono text-gray-500 font-bold w-6 text-right">${idx + 1}.</span>
+                        <span class="text-gray-200 truncate font-medium">${slide.title}</span>
+                    </div>
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 bg-gray-900 text-sky-400 rounded border border-gray-800 shrink-0 ml-2">${slide.part}</span>
+                </div>
+            `).join('');
+        }
+
+        function highlightTOC() {
+            slideDeck.forEach((_, idx) => {
+                const el = document.getElementById(`toc-item-${idx}`);
+                if (el) {
+                    if (idx === currentSlideIndex) {
+                        el.className = "p-2.5 rounded-xl border border-sky-500/50 bg-sky-500/10 text-sky-300 font-bold cursor-pointer transition-all flex items-center justify-between text-xs";
+                    } else {
+                        el.className = "p-2.5 rounded-xl border border-transparent hover:bg-gray-800 hover:border-gray-700 cursor-pointer transition-all flex items-center justify-between text-xs";
+                    }
+                }
+            });
+        }
+
+        function toggleDrawer() {
+            const drawer = document.getElementById('sidebar-drawer');
+            const backdrop = document.getElementById('drawer-backdrop');
+            isDrawerOpen = !isDrawerOpen;
+
+            if (isDrawerOpen) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function filterTOC() {
+            const query = document.getElementById('toc-search').value.toLowerCase();
+            slideDeck.forEach((slide, idx) => {
+                const el = document.getElementById(`toc-item-${idx}`);
+                if (el) {
+                    const match = slide.title.toLowerCase().includes(query) || slide.part.toLowerCase().includes(query);
+                    el.style.display = match ? 'flex' : 'none';
+                }
+            });
+        }
+
+        // Modal Controls
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            if (modalId === 'exercises-modal') switchExerciseTab(1);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Exercises Modal Tab Switching
+        function switchExerciseTab(tabKey) {
+            const tabs = ['1', '2', '3', '4', '5', 'rubric'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`ex-tab-${t}`);
+                if (btn) {
+                    if (t == tabKey) {
+                        btn.className = "px-4 py-3 border-b-2 border-emerald-500 text-emerald-400 font-bold whitespace-nowrap";
+                    } else {
+                        btn.className = "px-4 py-3 border-b-2 border-transparent text-gray-400 hover:text-gray-200 whitespace-nowrap";
+                    }
+                }
+            });
+
+            const content = document.getElementById('exercise-tab-content');
+            
+            if (tabKey === 'rubric') {
+                content.innerHTML = `
+                    <div class="space-y-4 text-xs">
+                        <div class="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-200">
+                            <h4 class="font-bold text-amber-400 mb-1">📊 Rubric สำหรับการประเมินแบบฝึกหัดข้อเขียน (คะแนนรวม 10 คะแนนต่อข้อ):</h4>
+                            <p>ใช้ Rubric เดียวกันในการประเมินข้อเขียนทั้ง 5 ข้อ โดยประเมินตามเกณฑ์ดังนี้</p>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-gray-800">
+                            <table class="w-full text-left">
+                                <thead class="bg-gray-900 text-amber-400 font-bold">
+                                    <tr>
+                                        <th class="p-3">เกณฑ์การประเมิน (Assessment Criteria)</th>
+                                        <th class="p-3 text-center">คะแนนเต็ม</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr><td class="p-3 font-semibold text-gray-200">1. ความเข้าใจสถานการณ์และบริบทไอที</td><td class="p-3 text-center font-bold text-emerald-400">2</td></tr>
+                                    <tr class="bg-gray-900/40"><td class="p-3 font-semibold text-gray-200">2. การวิเคราะห์ประเด็นทางกฎหมายอย่างถูกต้อง</td><td class="p-3 text-center font-bold text-emerald-400">2</td></tr>
+                                    <tr><td class="p-3 font-semibold text-gray-200">3. การวิเคราะห์ประเด็นทางจริยธรรมอย่างครอบคลุม</td><td class="p-3 text-center font-bold text-emerald-400">2</td></tr>
+                                    <tr class="bg-gray-900/40"><td class="p-3 font-semibold text-gray-200">4. การวิเคราะห์ผลกระทบต่อผู้มีส่วนได้เสีย (Impact Analysis)</td><td class="p-3 text-center font-bold text-emerald-400">2</td></tr>
+                                    <tr><td class="p-3 font-semibold text-gray-200">5. การเสนอแนวทางแก้ไขและป้องกันอย่างมีเหตุผล</td><td class="p-3 text-center font-bold text-emerald-400">2</td></tr>
+                                    <tr class="bg-emerald-950/40 font-bold"><td class="p-3 text-emerald-300">รวมคะแนนทั้งหมด</td><td class="p-3 text-center text-emerald-300 font-mono text-sm">10 คะแนน</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const exercisesData = {
+                1: {
+                    title: "ข้อ 1 — Data Breach (10 คะแนน)",
+                    desc: "บริษัทพบว่า Customer Database 100,000 รายถูกบุคคลภายนอกเข้าถึง จากการตั้งค่า Cloud Storage ผิดพลาด โดยมีข้อมูล ชื่อ ที่อยู่ Email และเบอร์โทรศัพท์",
+                    questions: [
+                        "1. สาเหตุของเหตุการณ์ (Technical & Human Error)",
+                        "2. ผู้มีส่วนได้เสีย (Stakeholders) ที่ได้รับผลกระทบ",
+                        "3. ความเสี่ยงที่เกิดขึ้นทางธุรกิจและสังคม",
+                        "4. ประเด็นด้านกฎหมาย (PDPA Thailand)",
+                        "5. ประเด็นด้านจริยธรรมและความรับผิดชอบ",
+                        "6. ขั้นตอนที่องค์กรควรดำเนินการทันที (Incident Response)",
+                        "7. แนวทางป้องกันไม่ให้เกิดซ้ำ"
+                    ],
+                    expectation: "คาดหวังให้นักศึกษาตอบเจาะลึก technical & management ไม่ใช่ตอบเพียง 'ต้องเพิ่ม Security'"
+                },
+                2: {
+                    title: "ข้อ 2 — Copyright (10 คะแนน)",
+                    desc: "นักศึกษาพัฒนา Website ร้านอาหาร โดยนำภาพจากเว็บอื่นมาใช้ และนำ Source Code จาก GitHub มาปรับแก้ใช้ในเชิงพาณิชย์โดยไม่ได้ตรวจ License",
+                    questions: [
+                        "1. การกระทำใดเกี่ยวข้องกับการละเมิด Copyright?",
+                        "2. การใช้ Source Code แตกต่างจากการใช้ภาพถ่ายอย่างไร?",
+                        "3. Open Source หมายถึงอะไร และ License มีความสำคัญอย่างไร?",
+                        "4. ควรตรวจสอบอะไรบ้างก่อนนำผลงานผู้อื่นมาใช้?",
+                        "5. เสนอแนวทางแก้ไขกรณีนี้ตาม พ.ร.บ. ลิขสิทธิ์ (กรมทรัพย์สินทางปัญญา)"
+                    ],
+                    expectation: "ต้องแยกแยะระหว่างภาพถ่ายและ Source Code พร้อมยกตัวอย่าง License เช่น MIT, GPL, Apache"
+                },
+                3: {
+                    title: "ข้อ 3 — Data Misuse (10 คะแนน)",
+                    desc: "บริษัท E-Commerce เก็บข้อมูลการซื้อสินค้าเพื่อ Recommendation ต่อมาฝ่าย Marketing ต้องการนำข้อมูลไปวิเคราะห์และส่งต่อให้ Partner เพื่อการตลาดสินค้าอื่น",
+                    questions: [
+                        "1. การใช้ข้อมูลมีวัตถุประสงค์เดียวกับตอนเก็บหรือไม่?",
+                        "2. มีประเด็นเรื่อง Purpose Limitation ตามกฎหมายหรือไม่?",
+                        "3. ลูกค้าควรได้รับข้อมูลหรือตัวเลือกใด?",
+                        "4. บริษัทควรประเมินอะไรก่อนนำข้อมูลไปใช้?",
+                        "5. หากคุณเป็น Data Manager จะอนุญาตหรือไม่ เพราะเหตุใด?"
+                    ],
+                    expectation: "วิเคราะห์ขอบเขต Consent และหลัก Purpose Limitation ตาม PDPA"
+                },
+                4: {
+                    title: "ข้อ 4 — Privacy (10 คะแนน)",
+                    desc: "มหาวิทยาลัยติดตั้ง Facial Recognition วิเคราะห์การเข้าเรียน และเก็บข้อมูลใบหน้าไว้เป็นเวลา 10 ปี โดยระบุเพียงช่วยเพิ่มความปลอดภัยแต่ไม่ให้รายละเอียดผู้ใช้",
+                    questions: [
+                        "1. ประเด็น Privacy ขัดต่อหลักการใดบ้าง?",
+                        "2. การเก็บข้อมูลนาน 10 ปีเหมาะสมหรือไม่?",
+                        "3. ใครควรมีสิทธิ์เข้าถึงข้อมูล?",
+                        "4. ควรมีมาตรการ Security อย่างไร?",
+                        "5. เสนอรูปแบบระบบ Smart Campus ที่มีความรับผิดชอบมากกว่าเดิม"
+                    ],
+                    expectation: "ประเมิน Data Minimization, Retention Period และสิทธิของนักศึกษา"
+                },
+                5: {
+                    title: "ข้อ 5 — Integrated Case: AI Recruitment System (10 คะแนน)",
+                    desc: "บริษัทพัฒนา AI คัดเลือกผู้สมัครงานจาก Resume, อายุ, ประวัติ, Social Media, Location ปรากฏว่าผู้สมัครบางกลุ่มถูก Reject ในอัตราสูงผิดปกติ",
+                    questions: [
+                        "1. ปัญหาทางกฎหมายและจริยธรรมที่เกิดขึ้น?",
+                        "2. AI Bias เกิดขึ้นได้อย่างไรในระบบนี้?",
+                        "3. ใครควรเป็นผู้รับผิดชอบหลัก?",
+                        "4. บริษัทควรหยุดระบบหรือไม่?",
+                        "5. เสนอแนวทางแก้ไขโดยใช้ Human Oversight"
+                    ],
+                    expectation: "วิเคราะห์ประเด็น AI Ethics, Historical Bias, Privacy และ Human-in-the-loop"
+                }
+            };
+
+            const ex = exercisesData[tabKey];
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="p-4 bg-gray-900 rounded-xl border border-gray-800">
+                        <h4 class="font-bold text-base text-emerald-400 mb-2">${ex.title}</h4>
+                        <p class="text-xs text-gray-200 leading-relaxed bg-gray-950 p-3 rounded-lg border border-gray-800">${ex.desc}</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="font-bold text-xs text-sky-400 uppercase tracking-wider block">📋 หัวข้อคำถามสำหรับวิเคราะห์:</span>
+                        <ul class="space-y-2 text-xs text-gray-300">
+                            ${ex.questions.map(q => `<li class="p-2 bg-gray-900/60 rounded-lg border border-gray-800/80">• ${q}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="p-3 bg-amber-950/30 border border-amber-500/30 rounded-xl text-xs text-amber-200">
+                        <strong>💡 สิ่งที่คาดหวังในคำตอบ:</strong> ${ex.expectation}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Quick Interactive Helpers
+        function checkCopyrightAnswer(ans) {
+            const toastMsg = ans === 'C' ? 'ถูกต้อง! ต้องพิจารณาเงื่อนไขสิทธิ์และ License ของภาพนั้นๆ' : 'ยังไม่ถูกต้อง ตัวเลือก C เป็นคำตอบที่ถูกต้องที่สุด';
+            showToast(toastMsg);
+        }
+
+        function recordVote(option) {
+            document.getElementById('vote-result').innerHTML = `
+                <span class="text-sky-400 font-bold">บันทึกตัวเลือก ${option} เรียบร้อยแล้ว!</span><br>
+                <span class="text-gray-300">ในทางปฏิบัติ ขั้นตอนที่ดีคือ <strong class="text-emerald-400">Contain & Assess Risk ก่อน แล้วดำเนินแจ้งเตือนตามเงื่อนไขกฎหมาย (B/C/D)</strong></span>
+            `;
+        }
+
+        function saveReflection() {
+            const r1 = document.getElementById('reflect-1').value;
+            const r2 = document.getElementById('reflect-2').value;
+            if (!r1 || !r2) {
+                showToast('กรุณากรอกข้อความเพื่อบันทึก');
+                return;
+            }
+            closeModal('reflection-modal');
+            showToast('บันทึกข้อคิดเรียบร้อยแล้ว!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Full Screen Toggle
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => console.log(err));
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+            }
+        }
+
+        // Keyboard Arrow Controls
+        function setupKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'Space') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                } else if (e.key === 'Escape') {
+                    if (isDrawerOpen) toggleDrawer();
+                    closeModal('exercises-modal');
+                    closeModal('court-modal');
+                    closeModal('reflection-modal');
+                }
+            });
+        }
+
+        // Mobile Touch Swipe Gestures
+        function setupTouchSwipe() {
+            let touchStartX = 0;
+            let touchEndX = 0;
+            const viewport = document.getElementById('slide-viewport');
+
+            viewport.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, false);
+
+            viewport.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, false);
+
+            function handleSwipe() {
+                const diff = touchEndX - touchStartX;
+                if (Math.abs(diff) > 50) {
+                    if (diff < 0) nextSlide();
+                    else prevSlide();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

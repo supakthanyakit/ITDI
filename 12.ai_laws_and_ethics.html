@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITD461: Laws and Ethics of AI & Digital Innovation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Thai, Kanit, Sarabun, Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepDark: '#030712',
+                        cardDark: '#0b1329',
+                        borderSlate: '#1e293b',
+                        emeraldNeon: '#10b981',
+                        tealNeon: '#14b8a6',
+                        cyanNeon: '#06b6d4',
+                        purpleNeon: '#8b5cf6',
+                        indigoNeon: '#6366f1',
+                        amberNeon: '#f59e0b',
+                        roseNeon: '#f43f5e',
+                        lawBlue: '#2563eb'
+                    },
+                    fontFamily: {
+                        thai: ['"IBM Plex Sans Thai"', 'Kanit', 'Sarabun', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Thai', 'Kanit', 'Sarabun', sans-serif;
+            background-color: #030712;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .slide-frame {
+            transition: all 0.3s ease-in-out;
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+        }
+        .text-glow-purple {
+            text-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+        }
+    </style>
+</head>
+<body class="text-slate-100 flex flex-col min-h-screen select-none">
+
+    <!-- Top Navigation Utility Bar -->
+    <header class="bg-cardDark border-b border-borderSlate px-4 sm:px-8 py-3.5 flex justify-between items-center z-50 shadow-md">
+        <div class="flex items-center gap-3">
+            <span class="font-tech text-cyanNeon font-bold tracking-wider text-base sm:text-lg md:text-xl">ITD461</span>
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full border border-slate-700 hidden sm:inline font-medium">AI LAWS & ETHICS</span>
+            <span class="text-xs text-slate-400 hidden lg:inline">กฎหมายและจริยธรรมเกี่ยวกับ AI และนวัตกรรมดิจิทัล</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-4">
+            <span class="text-xs sm:text-sm text-slate-300 hidden xl:inline"><i class="fa-solid fa-clock mr-2 text-cyanNeon"></i> คาบเรียนบรรยาย + กิจกรรม: 3-4 ชั่วโมง</span>
+            <button onclick="toggleSidebar()" class="text-slate-200 hover:text-cyanNeon transition-all text-xs sm:text-sm px-3.5 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg border border-borderSlate flex items-center gap-2 font-semibold">
+                <i class="fa-solid fa-list-ul text-cyanNeon"></i> <span>เมนูสไลด์ทั้งหมด (42)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow flex relative justify-center items-center py-4 sm:py-6 px-2 sm:px-4 md:px-8">
+        
+        <!-- Slide Sidebar Navigator Drawer -->
+        <aside id="sidebar" class="fixed right-0 top-[60px] bottom-0 w-full sm:w-80 bg-cardDark border-l border-borderSlate shadow-2xl transition-transform duration-300 transform translate-x-full z-40 overflow-y-auto p-4 flex flex-col">
+            <div class="flex justify-between items-center border-b border-borderSlate pb-3 mb-3">
+                <h3 class="font-tech text-cyanNeon text-base tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-compass"></i> SLIDE NAVIGATOR
+                </h3>
+                <button onclick="toggleSidebar()" class="text-slate-400 hover:text-roseNeon text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- Slide Search Filter -->
+            <div class="mb-3 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
+                <input type="text" onkeyup="filterSidebarSlides(this.value)" placeholder="ค้นหาชื่อสไลด์หรือเนื้อหา..." class="w-full bg-slate-900 border border-slate-700 text-xs rounded-lg pl-8 pr-3 py-2 text-slate-200 focus:outline-none focus:border-cyanNeon">
+            </div>
+
+            <div id="sidebar-list" class="flex flex-col gap-2 overflow-y-auto flex-grow">
+                <!-- Sidebar items dynamically rendered by JS -->
+            </div>
+        </aside>
+
+        <!-- Slide Frame Container (Responsive Aspect Ratio Box) -->
+        <div class="w-full max-w-7xl h-auto min-h-[80vh] lg:min-h-0 lg:aspect-[16/9] bg-cardDark rounded-2xl border-2 border-borderSlate shadow-2xl relative p-5 sm:p-8 md:p-10 flex flex-col justify-between overflow-y-auto slide-frame">
+            
+            <!-- Ambient Background Neon Glow Effects -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-cyanNeon/10 via-purpleNeon/5 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purpleNeon/10 via-cyanNeon/5 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+
+            <!-- Slide Content Window -->
+            <div id="slide-content" class="relative z-10 w-full h-full flex flex-col justify-between">
+                <!-- Slide content injected here by JavaScript -->
+            </div>
+
+            <!-- Slide Footer Progress Bar & Section Label -->
+            <div class="border-t border-borderSlate/60 pt-3.5 mt-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs sm:text-sm text-slate-400 relative z-10">
+                <div class="flex items-center gap-2 sm:gap-4 text-center sm:text-left">
+                    <span class="font-tech text-cyanNeon font-bold text-xs sm:text-sm" id="slide-section-tag">ส่วนที่ 1 : เปิดประเด็น</span>
+                    <span class="hidden sm:inline text-slate-600">|</span>
+                    <span class="hidden sm:inline text-slate-300 font-medium" id="slide-topic-tag">Laws and Ethics of AI and Digital Innovation</span>
+                </div>
+                <div class="font-tech text-cyanNeon font-bold text-sm sm:text-base" id="slide-number-display">
+                    SLIDE 01 / 42
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Controls Floating Dock -->
+    <div class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-cardDark/95 backdrop-blur-md border border-borderSlate px-4 py-2.5 sm:px-8 sm:py-3.5 rounded-xl sm:rounded-full flex gap-3 sm:gap-6 items-center shadow-2xl z-30 w-[92%] sm:w-auto justify-between sm:justify-start">
+        <button onclick="prevSlide()" class="hover:text-cyanNeon text-slate-300 transition-colors px-3 py-1 text-xl sm:text-2xl" title="สไลด์ก่อนหน้า">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <span class="text-xs text-slate-300 border-x border-slate-750 px-4 py-1 flex items-center gap-2 hidden sm:flex">
+            เลื่อนสไลด์ด้วยคีย์บอร์ด <kbd class="bg-slate-800 text-slate-200 px-2 py-0.5 rounded text-[10px] border border-slate-700">←</kbd> <kbd class="bg-slate-800 text-slate-200 px-2 py-0.5 rounded text-[10px] border border-slate-700">→</kbd>
+        </span>
+        <span class="text-xs text-slate-400 border-x border-slate-750 px-3 py-1 flex items-center gap-2 sm:hidden">
+            <i class="fa-solid fa-hand-pointer text-cyanNeon"></i> ปัดหน้าจอเพื่อเปลี่ยนสไลด์
+        </span>
+        <button onclick="nextSlide()" class="hover:text-cyanNeon text-slate-300 transition-colors px-3 py-1 text-xl sm:text-2xl" title="สไลด์ถัดไป">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Script Block for Slide Database & Interactive Logic -->
+    <script>
+        let pollVotes = { A: 14, B: 28, C: 42, D: 21, E: 65 };
+        let acceptVotes = { A: 6, B: 48, C: 32, D: 64 };
+        let interactiveAnswers = {};
+
+        // Slide Database Array (Slides 1 to 42)
+        const slides = [
+            // PART 1
+            {
+                title: "Slide 1: Title Slide & Interactive Poll",
+                section: "ส่วนที่ 1 : เปิดประเด็น — AI เก่งขึ้น แล้วใครต้องรับผิดชอบ?",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full py-1">
+                        <div class="lg:col-span-7 flex flex-col justify-center gap-3 sm:gap-4">
+                            <span class="font-tech text-cyanNeon text-xs tracking-widest font-bold uppercase bg-cyanNeon/10 border border-cyanNeon/20 px-3.5 py-1 rounded-full self-start">
+                                ITD461 : Laws and Ethics for IT & Digital Innovation
+                            </span>
+                            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight bg-gradient-to-r from-white via-slate-100 to-cyan-400 bg-clip-text text-transparent">
+                                กฎหมายและจริยธรรมเกี่ยวกับ AI และนวัตกรรมดิจิทัล
+                            </h1>
+                            <h2 class="text-lg sm:text-xl text-purpleNeon font-semibold -mt-1">
+                                Laws and Ethics of AI and Digital Innovation
+                            </h2>
+                            <div class="flex flex-wrap gap-2 text-xs pt-1">
+                                <span class="bg-slate-800 text-cyanNeon px-2.5 py-1 rounded-lg border border-slate-700"><i class="fa-solid fa-shield-halved mr-1"></i> AI Ethics</span>
+                                <span class="bg-slate-800 text-purpleNeon px-2.5 py-1 rounded-lg border border-slate-700"><i class="fa-solid fa-scale-unbalanced mr-1"></i> Bias & Fairness</span>
+                                <span class="bg-slate-800 text-emeraldNeon px-2.5 py-1 rounded-lg border border-slate-700"><i class="fa-solid fa-eye mr-1"></i> Transparency</span>
+                                <span class="bg-slate-800 text-roseNeon px-2.5 py-1 rounded-lg border border-slate-700"><i class="fa-solid fa-user-ninja mr-1"></i> Deepfake</span>
+                                <span class="bg-slate-800 text-amberNeon px-2.5 py-1 rounded-lg border border-slate-700"><i class="fa-solid fa-building-columns mr-1"></i> AI Governance</span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 flex flex-col gap-3">
+                            <div class="relative w-full aspect-[16/9] sm:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-2 border-borderSlate">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" 
+                                     alt="AI Ethics Concept" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://placehold.co/600x400/0b1329/06b6d4?text=AI+Ethics'"/>
+                                <div class="absolute inset-0 bg-gradient-to-t from-deepDark via-transparent to-transparent"></div>
+                                <span class="absolute bottom-2.5 left-3 text-[11px] text-slate-300 bg-slate-900/90 px-2.5 py-1 rounded-md border border-slate-700">Responsible AI & Human Values</span>
+                            </div>
+
+                            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-cyanNeon/30 text-xs sm:text-sm">
+                                <h3 class="font-bold text-cyanNeon flex items-center gap-2 mb-1.5">
+                                    <i class="fa-solid fa-square-poll-vertical text-cyanNeon"></i> คำถามเปิดบทเรียน & Vote:
+                                </h3>
+                                <p class="text-slate-200 mb-2 font-medium">“ถ้า AI คัดเลือกผู้สมัครงานผิดและทำให้คนหนึ่งเสียโอกาส ใครควรรับผิดชอบ?”</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs" id="openingPollContainer">
+                                    <button onclick="castVote('A')" class="p-2 rounded bg-slate-800 hover:bg-cyanNeon/20 border border-slate-700 text-cyanNeon font-bold text-left transition-all">A. AI</button>
+                                    <button onclick="castVote('B')" class="p-2 rounded bg-slate-800 hover:bg-cyanNeon/20 border border-slate-700 text-purpleNeon font-bold text-left transition-all">B. Programmer</button>
+                                    <button onclick="castVote('C')" class="p-2 rounded bg-slate-800 hover:bg-cyanNeon/20 border border-slate-700 text-amberNeon font-bold text-left transition-all">C. Company</button>
+                                    <button onclick="castVote('D')" class="p-2 rounded bg-slate-800 hover:bg-cyanNeon/20 border border-slate-700 text-roseNeon font-bold text-left transition-all">D. ผู้ใช้ (HR)</button>
+                                    <button onclick="castVote('E')" class="p-2 rounded bg-slate-800 hover:bg-cyanNeon/20 border border-slate-700 text-emeraldNeon font-bold text-left col-span-2 sm:col-span-1 transition-all">E. ทุกฝ่าย</button>
+                                </div>
+                                <div id="pollResultArea" class="mt-2 text-xs text-slate-300 hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 2: ทำไม AI จึงกลายเป็นประเด็นด้านกฎหมายและจริยธรรม?",
+                section: "ส่วนที่ 1 : เปิดประเด็น — AI เก่งขึ้น แล้วใครต้องรับผิดชอบ?",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider font-semibold">AI CAPABILITIES VS RISKS</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">ทำไม AI จึงกลายเป็นประเด็นด้านกฎหมายและจริยธรรม?</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto items-center">
+                            <div class="lg:col-span-7 grid grid-cols-1 gap-2.5 text-xs sm:text-sm">
+                                <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-800 border-l-4 border-l-cyanNeon">
+                                    <h3 class="font-bold text-cyanNeon text-xs sm:text-sm mb-1"><i class="fa-solid fa-bolt mr-1.5"></i> AI ทำงานเร็วและครอบคลุมมหาศาล:</h3>
+                                    <p class="text-slate-300 leading-relaxed text-xs">วิเคราะห์ข้อมูล • ทำนายพฤติกรรม • สร้างภาพ/เสียง/วิดีโอ • ตรวจจับใบหน้า • วินิจฉัยทางการแพทย์ • ประเมินสินเชื่อและคัดเลือกผู้สมัคร</p>
+                                </div>
+                                <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-800 border-l-4 border-l-roseNeon">
+                                    <h3 class="font-bold text-roseNeon text-xs sm:text-sm mb-1"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i> ปัญหาสำคัญ:</h3>
+                                    <p class="text-slate-300 leading-relaxed text-xs">AI ทำงานเร็วขึ้น ไม่ได้แปลว่า AI จะ <strong class="text-roseNeon font-bold">“ถูกต้อง เป็นธรรม หรือเหมาะสม”</strong> เสมอไป</p>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-center">
+                                    <span class="text-xs font-bold text-purpleNeon block mb-1">ตัวอย่าง: AI Recruitment Funnel</span>
+                                    <div class="flex items-center justify-center gap-1.5 text-xs text-slate-300 flex-wrap">
+                                        <span class="px-2 py-1 rounded bg-slate-800 border border-slate-700">ผู้สมัคร 10,000 คน</span>
+                                        <i class="fa-solid fa-chevron-right text-slate-500 text-[10px]"></i>
+                                        <span class="px-2 py-1 rounded bg-purpleNeon/20 text-purpleNeon border border-purpleNeon/40 font-semibold">AI คัดเหลือ 500 คน</span>
+                                        <i class="fa-solid fa-chevron-right text-slate-500 text-[10px]"></i>
+                                        <span class="px-2 py-1 rounded bg-slate-800 border border-slate-700">HR สัมภาษณ์</span>
+                                        <i class="fa-solid fa-chevron-right text-slate-500 text-[10px]"></i>
+                                        <span class="px-2 py-1 rounded bg-emeraldNeon/20 text-emeraldNeon font-semibold">รับ 50 คน</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-5 flex flex-col gap-2.5">
+                                <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" 
+                                         alt="AI Recruitment HR Screen" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x400/0b1329/f43f5e?text=AI+Recruitment'"/>
+                                </div>
+                                <div class="bg-amberNeon/10 border border-amberNeon/30 p-3 rounded-xl text-xs text-amberNeon font-medium">
+                                    <i class="fa-solid fa-circle-question mr-1"></i> คำถามชวนคิด: ถ้า AI ใช้ข้อมูลอดีตที่มีอคติ ระบบจะสร้าง “อคติแบบอัตโนมัติ” หรือไม่?
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 3: AI Ethics คืออะไร? & UNESCO Framework",
+                section: "ส่วนที่ 1 : เปิดประเด็น — AI เก่งขึ้น แล้วใครต้องรับผิดชอบ?",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">UNESCO ETHICAL FRAMEWORK</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI Ethics คืออะไร? (กรอบจริยธรรมสากล)</h2>
+                        </div>
+                        
+                        <div class="bg-slate-900/80 p-3.5 rounded-xl border border-cyanNeon/30 text-xs sm:text-sm text-slate-200">
+                            <strong class="text-cyanNeon">AI Ethics (จริยธรรม AI)</strong> คือ หลักคิดและหลักปฏิบัติที่ใช้พิจารณาว่า การออกแบบ พัฒนา และใช้งาน AI ควรทำอย่างไรจึงจะเคารพมนุษย์ สิทธิ ความเป็นธรรม ความปลอดภัย และประโยชน์ของสังคม
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">UNESCO Recommendations on AI Ethics (กรอบจริยธรรมสากล):</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                                <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-cyanNeon flex items-center gap-1.5"><i class="fa-solid fa-users text-cyanNeon"></i> Human Rights</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-purpleNeon flex items-center gap-1.5"><i class="fa-solid fa-scale-balanced text-purpleNeon"></i> Fairness</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-emeraldNeon flex items-center gap-1.5"><i class="fa-solid fa-eye text-emeraldNeon"></i> Transparency</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-amberNeon flex items-center gap-1.5"><i class="fa-solid fa-user-check text-amberNeon"></i> Human Oversight</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-roseNeon flex items-center gap-1.5"><i class="fa-solid fa-clipboard-user text-roseNeon"></i> Accountability</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-indigoNeon flex items-center gap-1.5"><i class="fa-solid fa-lock text-indigoNeon"></i> Privacy</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-tealNeon flex items-center gap-1.5"><i class="fa-solid fa-leaf text-tealNeon"></i> Sustainability</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-lawBlue flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-lawBlue"></i> AI Literacy</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-gradient-to-r from-purpleNeon/30 via-cyanNeon/20 to-emeraldNeon/30 border border-cyanNeon/40 text-center font-bold text-white text-xs sm:text-sm">
+                            Good AI <span class="text-roseNeon font-extrabold">≠</span> AI ที่ฉลาดที่สุด 
+                            <span class="text-cyanNeon font-normal">→ แต่ควรเป็น →</span> 
+                            <span class="text-emeraldNeon">ประโยชน์ + ปลอดภัย + เป็นธรรม + โปร่งใส + มีคนรับผิดชอบ</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 2
+            {
+                title: "Slide 4: Ethics vs Law: ทำได้ตามกฎหมาย ≠ ควรทำ",
+                section: "ส่วนที่ 2 : ประเด็นจริยธรรมของ AI",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">ETHICS VS LAW</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Ethics vs Law (จริยธรรม vs กฎหมาย)</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <div class="p-4 bg-slate-900/70 rounded-xl border border-cyanNeon/30 space-y-2">
+                                <h3 class="font-bold text-cyanNeon text-sm sm:text-base flex items-center gap-2"><i class="fa-solid fa-gavel text-cyanNeon"></i> Law (กฎหมาย)</h3>
+                                <div class="text-xs sm:text-sm font-semibold text-white">ถามว่า: “ทำได้ตามกฎหมายหรือไม่?”</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">กฎเกณฑ์ขั้นต่ำสุดที่สังคมบังคับใช้ หากฝ่าฝืนมีบทลงโทษชัดเจน (ปรับ, จำคุก, ดำเนินคดี)</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/70 rounded-xl border border-purpleNeon/30 space-y-2">
+                                <h3 class="font-bold text-purpleNeon text-sm sm:text-base flex items-center gap-2"><i class="fa-solid fa-heart-pulse text-purpleNeon"></i> Ethics (จริยธรรม)</h3>
+                                <div class="text-xs sm:text-sm font-semibold text-white">ถามว่า: “แม้กฎหมายอนุญาต แต่ควรทำหรือไม่?”</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">พิจารณาถึงความเหมาะสม ความเป็นธรรม ผลกระทบต่อคุณค่ามนุษย์ และความคาดหวังของสังคม</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900/90 rounded-xl border border-amberNeon/30 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-amberNeon">ตัวอย่าง:</strong> บริษัทเก็บข้อมูลพฤติกรรมลูกค้าได้ตามเงื่อนไข PDPA... แต่ถามต่อว่า <strong>“เราควรเก็บข้อมูลมากที่สุดเท่าที่ทำได้หรือไม่?”</strong> 
+                            คำตอบอาจเป็น <strong class="text-roseNeon">ไม่</strong> เพราะจริยธรรมเรียกร้องให้: เก็บเท่าที่จำเป็น + ใช้เหมาะสม + ไม่สร้างความเสียหาย + เคารพเจ้าของข้อมูล
+                        </div>
+                        <div class="text-center font-bold text-roseNeon text-xs sm:text-sm">Concept สำคัญ: Legal ≠ Ethical | ไม่ใช่แค่ Illegal เท่านั้นที่ผิด!</div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 5: 10 ประเด็นจริยธรรมสำคัญของ AI",
+                section: "ส่วนที่ 2 : ประเด็นจริยธรรมของ AI",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-2.5">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-cyanNeon"></i> 10 ประเด็นจริยธรรมสำคัญของ AI
+                            </h2>
+                            <span class="text-xs text-slate-400 font-tech">NIST AI RMF & UNESCO Aligned</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-cyanNeon">
+                                <span class="font-bold text-cyanNeon">1. Privacy</span><span class="text-slate-400">AI ใช้ข้อมูลส่วนบุคคลอย่างไร?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-purpleNeon">
+                                <span class="font-bold text-purpleNeon">2. Security</span><span class="text-slate-400">ถูกโจมตี/ใช้ผิดวิธีได้หรือไม่?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-emeraldNeon">
+                                <span class="font-bold text-emeraldNeon">3. Fairness</span><span class="text-slate-400">ปฏิบัติต่อคนอย่างเป็นธรรมหรือไม่?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-amberNeon">
+                                <span class="font-bold text-amberNeon">4. Transparency</span><span class="text-slate-400">ผู้ใช้รู้หรือไม่ว่า AI กำลังทำอะไร?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-roseNeon">
+                                <span class="font-bold text-roseNeon">5. Explainability</span><span class="text-slate-400">อธิบายเหตุผลของผลลัพธ์ได้หรือไม่?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-indigoNeon">
+                                <span class="font-bold text-indigoNeon">6. Accountability</span><span class="text-slate-400">ใครรับผิดชอบเมื่อเกิดความเสียหาย?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-tealNeon">
+                                <span class="font-bold text-tealNeon">7. Safety</span><span class="text-slate-400">AI อาจทำอันตรายหรือไม่?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-lawBlue">
+                                <span class="font-bold text-lawBlue">8. Human Oversight</span><span class="text-slate-400">มนุษย์ตรวจสอบ/แทรกแซงได้ไหม?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-emerald-400">
+                                <span class="font-bold text-emerald-400">9. Sustainability</span><span class="text-slate-400">ใช้ทรัพยากร/พลังงานเท่าใด?</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg flex justify-between items-center border-l-2 border-purple-400">
+                                <span class="font-bold text-purple-400">10. Human Dignity</span><span class="text-slate-400">เคารพศักดิ์ศรีความเป็นมนุษย์ไหม?</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 6: Privacy: AI รู้จักเรามากเกินไปหรือไม่?",
+                section: "ส่วนที่ 2 : ประเด็นจริยธรรมของ AI",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">PRIVACY & DATA PROTECTION</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Privacy: AI รู้จักเรามากเกินไปหรือไม่?</h2>
+                        </div>
+                        
+                        <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            ลองจินตนาการว่า AI รู้จักเรา: อยู่ที่ไหน • ซื้ออะไร • ชอบอะไร • ค้นหาอะไร • คุยกับใคร • ดูคลิปอะไร • รูปแบบพฤติกรรมชีวิต
+                            <div class="mt-1.5 text-amberNeon font-bold">“การที่เทคโนโลยีสามารถทำได้ หมายความว่าเราควรทำหรือไม่?”</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                            <div class="p-3 bg-slate-900 rounded-xl border-t-2 border-cyanNeon">
+                                <div class="font-bold text-cyanNeon text-xs">Data Minimization</div>
+                                <div class="text-[11px] text-slate-400 mt-1">เก็บข้อมูลเท่าที่จำเป็นจริง ๆ เท่านั้น</div>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border-t-2 border-purpleNeon">
+                                <div class="font-bold text-purpleNeon text-xs">Purpose Limitation</div>
+                                <div class="text-[11px] text-slate-400 mt-1">ใช้ตามวัตถุประสงค์ที่แจ้งไว้</div>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border-t-2 border-emeraldNeon">
+                                <div class="font-bold text-emeraldNeon text-xs">Transparency</div>
+                                <div class="text-[11px] text-slate-400 mt-1">แจ้งให้ผู้ใช้เข้าใจชัดเจน</div>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border-t-2 border-roseNeon">
+                                <div class="font-bold text-roseNeon text-xs">Security</div>
+                                <div class="text-[11px] text-slate-400 mt-1">ป้องกันข้อมูลรั่วไหลรัดกุม</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 7: AI Hallucination และความรับผิดชอบ",
+                section: "ส่วนที่ 2 : ประเด็นจริยธรรมของ AI",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">GENERATIVE AI ACCURACY</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI Hallucination และความรับผิดชอบ</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border border-purpleNeon/30 space-y-1.5">
+                                <div class="text-xs font-bold text-purpleNeon uppercase">ลักษณะของ AI Hallucination:</div>
+                                <ul class="text-xs text-slate-300 space-y-1 list-disc pl-4">
+                                    <li>ฟังดูน่าเชื่อถืออย่างมาก</li>
+                                    <li>มีโครงสร้างดี ภาษาไพเราะสละสลวย</li>
+                                    <li><strong class="text-roseNeon font-bold">แต่ข้อมูลอาจผิดหรือแต่งขึ้นเองทั้งหมด!</strong></li>
+                                </ul>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border border-roseNeon/30 space-y-1.5">
+                                <div class="text-xs font-bold text-roseNeon uppercase">ตัวอย่างในคลาสกฎหมาย:</div>
+                                <p class="text-xs text-slate-300">
+                                    นักศึกษาถาม AI: <em>“ค้นหาคำพิพากษาศาลฎีกาที่เกี่ยวข้องกับคดีนี้”</em><br>
+                                    AI ตอบพร้อมชื่อคดี เลขคำพิพากษา และปีระบุชัด... แต่เมื่อตรวจสอบจริง <strong>“ไม่มีคดีดังกล่าวในระบบ!”</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-900 rounded-xl border border-cyanNeon/30 text-xs sm:text-sm text-center">
+                            <div class="font-bold text-cyanNeon">หลักสำคัญสำหรับ ITD461:</div>
+                            <div class="text-slate-300">AI เป็นเครื่องมือช่วยคิด แต่ไม่ควรถูกมองว่าเป็นแหล่งความจริงโดยอัตโนมัติ (Verification required)</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 8: Human Oversight: บทบาทมนุษย์ที่ไม่ควรหายไป",
+                section: "ส่วนที่ 2 : ประเด็นจริยธรรมของ AI",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">HUMAN OVERSIGHT</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Human Oversight (การกำกับโดยมนุษย์)</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-emeraldNeon/30 text-xs sm:text-sm text-slate-200">
+                            <strong class="text-emeraldNeon">Human Oversight</strong> คือการให้มนุษย์ยังมีบทบาทในการ: <span class="text-cyanNeon">ตรวจสอบ • ประเมิน • อนุมัติ • แก้ไข • หยุดระบบ • รับผิดชอบผลลัพธ์</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-auto">
+                            <div class="p-3.5 bg-roseNeon/10 border border-roseNeon/30 rounded-xl text-xs">
+                                <span class="font-bold text-roseNeon block mb-1"><i class="fa-solid fa-xmark mr-1"></i> ไม่ควรเป็น:</span>
+                                <p class="text-slate-300">AI ตัดสินใจจ่ายยา หรือสั่งผ่าตัดผู้ป่วยโดยอัตโนมัติโดยไม่มีแพทย์ตรวจสอบ</p>
+                            </div>
+                            <div class="p-3.5 bg-emeraldNeon/10 border border-emeraldNeon/30 rounded-xl text-xs">
+                                <span class="font-bold text-emeraldNeon block mb-1"><i class="fa-solid fa-check mr-1"></i> ควรเป็น (Human-in-the-Loop):</span>
+                                <p class="text-slate-300">AI ประเมินความเสี่ยงโรค (87%) → แพทย์ตรวจสอบภาพสแกน → แพทย์ตัดสินใจสั่งรักษา</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-purpleNeon/20 border border-purpleNeon/40 text-xs text-purple-200">
+                            <i class="fa-solid fa-comments mr-2 text-purpleNeon"></i> <strong>คำถามอภิปราย:</strong> “งานประเภทใดไม่ควรให้ AI ตัดสินใจเพียงลำพัง?” (ให้นักศึกษายกตัวอย่าง 3 งาน)
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 9: Accountability: AI ทำผิด แล้วใครรับผิด?",
+                section: "ส่วนที่ 2 : ประเด็นจริยธรรมของ AI",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-2.5">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">ACCOUNTABILITY STRUCTURE</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Accountability: AI ทำผิด แล้วใครรับผิด?</h2>
+                        </div>
+                        
+                        <p class="text-xs text-slate-300">AI ไม่มีสถานะทางจริยธรรมหรือบุคคลตามกฎหมายแบบมนุษย์ ดังนั้นองค์กรควรกำหนดโครงสร้างความรับผิดชอบ:</p>
+
+                        <div class="space-y-1.5 text-xs">
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-purpleNeon flex justify-between items-center">
+                                <span class="font-bold text-purpleNeon">1. AI Provider</span><span class="text-slate-400">รับผิดชอบด้านระบบ/ผลิตภัณฑ์ตามบทบาท</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-cyanNeon flex justify-between items-center">
+                                <span class="font-bold text-cyanNeon">2. Developer</span><span class="text-slate-400">รับผิดชอบการออกแบบ พัฒนา และ Algorithm</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-amberNeon flex justify-between items-center">
+                                <span class="font-bold text-amberNeon">3. Organization</span><span class="text-slate-400">รับผิดชอบการกำหนดนโยบายและการนำไปใช้</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-emeraldNeon flex justify-between items-center">
+                                <span class="font-bold text-emeraldNeon">4. AI User / HR</span><span class="text-slate-400">รับผิดชอบการใช้งานตามบทบาทและข้อกำหนด</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-roseNeon flex justify-between items-center">
+                                <span class="font-bold text-roseNeon">5. Human Decision Maker</span><span class="text-slate-400">รับผิดชอบการตัดสินใจขั้นสุดท้าย</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-gradient-to-r from-roseNeon/30 to-purpleNeon/30 border border-roseNeon/30 text-center font-bold text-white text-xs sm:text-sm">
+                            “AI should assist responsibility, not erase responsibility.”
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 3
+            {
+                title: "Slide 10: Bias คืออะไร? และเกิดขึ้นได้อย่างไร?",
+                section: "ส่วนที่ 3 : Bias และ Fairness",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">AI BIAS SOURCES</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI Bias คืออะไร?</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-purpleNeon/30 text-xs sm:text-sm text-slate-200">
+                            <strong class="text-purpleNeon">AI Bias (อคติของ AI)</strong> คือแนวโน้มที่ระบบ AI ให้ผลลัพธ์ที่ไม่สมดุลหรือไม่เป็นธรรมต่อบุคคลหรือกลุ่มบางกลุ่ม
+                        </div>
+
+                        <div>
+                            <div class="text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">Bias เกิดขึ้นได้จาก 7 แหล่งสำคัญ:</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center">
+                                <div class="p-2.5 bg-slate-900 rounded-lg font-bold text-cyanNeon border border-slate-800">1. Data</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg font-bold text-purpleNeon border border-slate-800">2. Algorithm</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg font-bold text-emeraldNeon border border-slate-800">3. Model</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg font-bold text-amberNeon border border-slate-800">4. Human Decision</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg font-bold text-roseNeon border border-slate-800">5. Context</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg font-bold text-indigoNeon border border-slate-800">6. Deployment</div>
+                                <div class="p-2.5 bg-slate-900 rounded-lg font-bold text-tealNeon border border-slate-800 col-span-2">7. Feedback Loop</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 11: Bias ไม่ได้เกิดจาก Programmer อย่างเดียว (วงจร Bias)",
+                section: "ส่วนที่ 3 : Bias และ Fairness",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">BIAS CYCLE</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">วงจรสะท้อน Bias (Bias Cycle)</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs my-auto">
+                            <div class="p-3 bg-slate-900 rounded-xl border border-purpleNeon/30">
+                                <div class="text-purpleNeon font-bold">1. Historical Data</div>
+                                <div class="text-slate-400 mt-1">อคติที่มีอยู่แล้วในอดีต</div>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-cyanNeon/30">
+                                <div class="text-cyanNeon font-bold">2. Training Data</div>
+                                <div class="text-slate-400 mt-1">นำอคติไปเทรน AI</div>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-emeraldNeon/30">
+                                <div class="text-emeraldNeon font-bold">3. Prediction</div>
+                                <div class="text-slate-400 mt-1">AI ทำนายผลมี Bias</div>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-roseNeon/30">
+                                <div class="text-roseNeon font-bold">4. Reinforcement</div>
+                                <div class="text-slate-400 mt-1">กลายเป็นข้อมูลใหม่ตอกย้ำอคติ</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900/90 rounded-xl border border-amberNeon/30 text-xs text-slate-300">
+                            <strong class="text-amberNeon">ตัวอย่าง:</strong> บริษัทเคยรับผู้ชายมากกว่าผู้หญิง → AI เรียนรู้ประวัติพบว่าผู้ชายผ่านสูง → AI ลดคะแนนผู้สมัครหญิง → บริษัทรับผู้หญิงน้อยลง → ข้อมูลใหม่ยิ่งตอกย้ำรูปแบบเดิม!
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 12: Case Study: AI Recruitment Bias",
+                section: "ส่วนที่ 3 : Bias และ Fairness",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">CASE STUDY: RECRUITMENT BIAS</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Case Study: AI Recruitment Bias</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/70 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-300 space-y-1.5">
+                            <p>บริษัท Tech ชั้นนำใช้ AI คัดเลือกใบสมัครงาน โดยหวังว่าจะไร้อคติมนุษย์...</p>
+                            <p>ระบบพบว่า: ผู้สมัครที่มีประสบการณ์รูปแบบ X มีโอกาสสำเร็จสูง แต่ข้อมูลอดีตมีผู้ชายเป็นส่วนใหญ่ AI จึงเรียนรู้ pattern ที่เกี่ยวกับเพศโดยไม่ได้ตั้งใจ</p>
+                        </div>
+
+                        <div class="p-3.5 bg-roseNeon/10 border border-roseNeon/30 rounded-xl text-xs sm:text-sm space-y-2">
+                            <div class="font-bold text-roseNeon flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-question"></i> คำถามชวนคิด:
+                            </div>
+                            <p class="text-slate-200">ถ้าระบบไม่ได้มีคำสั่งว่า “Male = Better” แต่ผลลัพธ์กลับเลือกระบบผู้ชายมากกว่าอย่างมีนัยสำคัญ ถือว่า Bias หรือไม่?</p>
+                            <div class="p-2 bg-slate-950 rounded border border-slate-800 text-emeraldNeon font-medium text-xs">
+                                <i class="fa-solid fa-check mr-1"></i> คำตอบ: ถือว่ามี Bias (Disparate Impact) และต้องตรวจสอบผลลัพธ์อย่างเป็นระบบ
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 13: Fairness คืออะไร? (Equality vs Equity vs Fairness)",
+                section: "ส่วนที่ 3 : Bias และ Fairness",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">FAIRNESS DEFINITION</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Fairness คืออะไร?</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-auto">
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border-t-4 border-cyanNeon">
+                                <div class="font-bold text-cyanNeon text-xs sm:text-sm">Equality (ความเท่าเทียม)</div>
+                                <div class="text-xs text-slate-400 mt-1.5">ทุกคนได้รับสิ่งเดียวกัน 100% โดยไม่ดูบริบท</div>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border-t-4 border-purpleNeon">
+                                <div class="font-bold text-purpleNeon text-xs sm:text-sm">Equity (ความเสมอภาค)</div>
+                                <div class="text-xs text-slate-400 mt-1.5">ได้รับสิ่งเหมาะสมบริบทเพื่อโอกาสที่เป็นธรรม</div>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border-t-4 border-emeraldNeon">
+                                <div class="font-bold text-emeraldNeon text-xs sm:text-sm">Fairness (ความเป็นธรรม)</div>
+                                <div class="text-xs text-slate-400 mt-1.5">ออกแบบระบบไม่ให้เลือกปฏิบัติอย่างไม่เป็นธรรม</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 text-xs text-slate-300">
+                            <strong class="text-amberNeon">ตัวอย่าง AI ทุนการศึกษา:</strong> นักศึกษา A และ B มีคะแนนเท่ากัน แต่ B ขาดข้อมูลบางส่วนจากข้อจำกัดทางเศรษฐกิจ หาก AI ปฏิเสธ B ทันทีเพียงเพราะข้อมูลไม่ครบ ผลอาจดู neutral แต่ไม่ Fair!
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 14: Fairness ไม่ใช่เรื่องง่าย: AI Loan Approval Scenario",
+                section: "ส่วนที่ 3 : Bias และ Fairness",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">SCENARIO ANALYSIS</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Scenario: AI Loan Approval</h2>
+                        </div>
+                        
+                        <div class="overflow-x-auto my-auto">
+                            <table class="w-full text-xs text-left text-slate-300 border border-slate-800 rounded-lg">
+                                <thead class="bg-slate-900 text-cyanNeon border-b border-slate-800">
+                                    <tr>
+                                        <th class="p-2.5">ผู้สมัคร</th>
+                                        <th class="p-2.5">รายได้ (บาท)</th>
+                                        <th class="p-2.5">ประวัติชำระหนี้</th>
+                                        <th class="p-2.5">ผลอนุมัติ AI</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800 bg-slate-950/40">
+                                    <tr><td class="p-2.5 font-bold">คน A</td><td class="p-2.5">50,000</td><td class="p-2.5 text-emeraldNeon">ดี</td><td class="p-2.5 text-emeraldNeon font-bold">ผ่าน</td></tr>
+                                    <tr><td class="p-2.5 font-bold">คน B</td><td class="p-2.5">50,000</td><td class="p-2.5 text-emeraldNeon">ดี</td><td class="p-2.5 text-roseNeon font-bold">ไม่ผ่าน</td></tr>
+                                    <tr><td class="p-2.5 font-bold">คน C</td><td class="p-2.5">30,000</td><td class="p-2.5 text-emeraldNeon">ดี</td><td class="p-2.5 text-emeraldNeon font-bold">ผ่าน</td></tr>
+                                    <tr><td class="p-2.5 font-bold">คน D</td><td class="p-2.5">30,000</td><td class="p-2.5 text-emeraldNeon">ดี</td><td class="p-2.5 text-roseNeon font-bold">ไม่ผ่าน</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 text-xs text-slate-300">
+                            <span class="font-bold text-amberNeon">“AI ไม่ยุติธรรมเพราะผลต่างกันหรือไม่?”</span>
+                            <p class="mt-0.5">ไม่สามารถสรุปทันที! ต้องตรวจสอบ: ตัวแปรที่ใช้, ข้อมูลฝึก (Proxy variables), วิธีประเมิน, และผลกระทบจริง</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 15: กิจกรรม: AI Fairness Challenge & Investigation Plan",
+                section: "ส่วนที่ 3 : Bias และ Fairness",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">WORKSHOP</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">กิจกรรม: AI Fairness Challenge</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/70 rounded-xl border border-purpleNeon/30 text-xs text-slate-200">
+                            <strong class="text-purpleNeon">Scenario:</strong> มหาวิทยาลัยใช้ AI คัดเลือกนักศึกษาที่จะได้รับทุน โดยพิจารณา GPA, รายได้, กิจกรรม, Attendance, Portfolio... แต่พบว่า <span class="text-roseNeon font-bold">นักศึกษาต่างชาติผ่านการคัดเลือกน้อยกว่านักศึกษาไทยอย่างมีนัยสำคัญ!</span>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900/90 rounded-xl border border-cyanNeon/30 space-y-2">
+                            <div class="text-xs font-bold text-cyanNeon flex items-center gap-2">
+                                <i class="fa-solid fa-list-check"></i> ให้นักศึกษาสร้าง AI Fairness Investigation Plan (5 ขั้นตอน):
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800 text-cyanNeon">1. ตรวจสอบ Proxy Variables</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800 text-purpleNeon">2. ตรวจสัดส่วน Training Data</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800 text-emeraldNeon">3. ประเมิน Disparate Impact</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800 text-amberNeon">4. จัดให้มี Human Oversight</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800 text-roseNeon">5. เปิดช่องทางอุทธรณ์ผล</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 4
+            {
+                title: "Slide 16: AI Transparency คืออะไร?",
+                section: "ส่วนที่ 4 : Transparency และ Explainability",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">TRANSPARENCY DEFINITION</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI Transparency คืออะไร?</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-cyanNeon/30 text-xs sm:text-sm text-slate-200">
+                            <strong class="text-cyanNeon">Transparency</strong> หมายถึง ผู้ที่เกี่ยวข้องควรสามารถรู้ว่า: AI ถูกนำมาใช้หรือไม่ • ใช้เพื่ออะไร • ใช้ข้อมูลประเภทใด • ใครเป็นผู้รับผิดชอบ • มีข้อจำกัดอะไร • ผลลัพธ์ควรตีความอย่างไร • ผู้ใช้สามารถโต้แย้งได้อย่างไร
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-auto text-xs">
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border-l-4 border-roseNeon space-y-1">
+                                <div class="font-bold text-roseNeon"><i class="fa-solid fa-xmark mr-1"></i> สื่อสารแบบไม่โปร่งใส:</div>
+                                <p class="text-slate-300">“Application rejected.” (ไม่อธิบายเหตุผลใดๆ เพิ่มเติม)</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/70 rounded-xl border-l-4 border-emeraldNeon space-y-1">
+                                <div class="font-bold text-emeraldNeon"><i class="fa-solid fa-check mr-1"></i> สื่อสารแบบโปร่งใส:</div>
+                                <p class="text-slate-300">“ระบบ AI ถูกใช้เพื่อช่วยประเมิน โดยพิจารณาจากข้อมูล X, Y, Z การตัดสินใจขั้นสุดท้ายทำโดยเจ้าหน้าที่ และท่านสามารถขอให้ตรวจสอบผลได้”</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 17: Explainability ≠ เปิด Source Code ทั้งหมด",
+                section: "ส่วนที่ 4 : Transparency และ Explainability",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">EXPLAINABLE AI</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Explainability ≠ เปิด Source Code ทั้งหมด</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-purpleNeon/30 text-xs sm:text-sm text-slate-200">
+                            ความเข้าใจผิด: <em>“Transparency = ต้องเปิดเผย Source Code หรือ Weight ของ Neural Network ทั้งหมด”</em>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-auto text-xs">
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 space-y-1">
+                                <div class="font-bold text-roseNeon">สิ่งที่ผู้ใช้ไม่เข้าใจ:</div>
+                                <p class="text-slate-400 font-tech">“Neural Network Layer 27 Weight = 0.8421...”</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-emeraldNeon/30 space-y-1">
+                                <div class="font-bold text-emeraldNeon">สิ่งที่ควรแจ้งผู้ใช้ (Explainable AI):</div>
+                                <p class="text-slate-200">“ผลประเมินได้รับผลกระทบหลักจาก รายได้ ประวัติการชำระหนี้ และอัตราส่วนหนี้สิน”</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 18: Black Box Problem (ปัญหาปริศนากล่องดำ)",
+                section: "ส่วนที่ 4 : Transparency และ Explainability",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">BLACK BOX PROBLEM</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Black Box Problem (ปัญหากล่องดำ)</h2>
+                        </div>
+                        
+                        <div class="flex items-center justify-center gap-3 my-2 text-xs sm:text-sm">
+                            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700 text-cyanNeon font-bold">Input (ข้อมูล)</div>
+                            <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                            <div class="p-3.5 bg-slate-950 rounded-xl border-2 border-purpleNeon text-purpleNeon font-bold text-center animate-pulse">
+                                AI Model<br><span class="text-[10px] text-slate-500 font-normal">(Black Box ที่มนุษย์มองไม่เห็นตรรกะ)</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700 text-emeraldNeon font-bold">Output (ผลลัพธ์)</div>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900 rounded-xl border border-roseNeon/30 text-xs text-slate-200 space-y-1.5">
+                            <div class="font-bold text-roseNeon uppercase">ความเสี่ยงจาก Black Box:</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-slate-300">
+                                <div>• ตรวจสอบยาก</div>
+                                <div>• อุทธรณ์ยาก</div>
+                                <div>• หาความผิดพลาดยาก</div>
+                                <div>• ตรวจสอบ Bias ยาก</div>
+                                <div>• ระบุผู้รับผิดชอบยาก</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 19: Right to Question the AI (สิทธิในการตั้งคำถาม)",
+                section: "ส่วนที่ 4 : Transparency และ Explainability",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">HUMAN RIGHTS & AI</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Right to Question the AI</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-cyanNeon/30 text-xs sm:text-sm text-slate-200">
+                            แนวคิดสำคัญ: ถ้า AI มีผลต่อสิทธิ หรือโอกาสของมนุษย์ บุคคลควรมีช่องทางในการตั้งคำถามและขอการตรวจสอบ
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center">
+                            <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">ปฏิเสธสินเชื่อ</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">ไม่ผ่านงาน</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">ไม่ได้รับทุน</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">ถูกจัดกลุ่มเสี่ยง</div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-gradient-to-r from-purpleNeon/30 to-cyanNeon/30 border border-cyanNeon/30 text-center text-xs sm:text-sm font-bold text-white">
+                            AI Output ควรเป็น <span class="text-cyanNeon">Evidence / Recommendation</span> ไม่ใช่ <span class="text-roseNeon">Absolute Truth</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 20: กิจกรรม: คุณจะยอมรับคำตอบนี้หรือไม่? & Transparency Checklist",
+                section: "ส่วนที่ 4 : Transparency และ Explainability",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">WORKSHOP POLL</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">กิจกรรม: “คุณจะยอมรับคำตอบนี้หรือไม่?”</h2>
+                        </div>
+                        
+                        <div class="p-4 bg-slate-950 rounded-xl border-2 border-roseNeon text-center space-y-1">
+                            <div class="text-xs text-slate-400">ข้อความที่ปรากฏบนหน้าจอ:</div>
+                            <div class="text-lg sm:text-2xl font-bold text-roseNeon font-tech">AI Score: 32/100 → Application Rejected</div>
+                            <div class="text-[10px] text-slate-500">(ไม่มีข้อมูลอื่นชี้แจงเพิ่มเติม)</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                            <button onclick="castAcceptVote('A')" class="p-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">A. ยอมรับ</button>
+                            <button onclick="castAcceptVote('B')" class="p-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">B. ไม่ยอมรับ</button>
+                            <button onclick="castAcceptVote('C')" class="p-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">C. ยอมรับถ้ามนุษย์ตรวจ</button>
+                            <button onclick="castAcceptVote('D')" class="p-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">D. ขอคำอธิบายก่อน</button>
+                        </div>
+                        <div id="acceptVoteResult" class="text-xs text-cyanNeon font-medium"></div>
+                    </div>
+                `
+            },
+
+            // PART 5
+            {
+                title: "Slide 21: Deepfake คืออะไร? จุดอันตรายของภัยดิจิทัล",
+                section: "ส่วนที่ 5 : Deepfake",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">SYNTHETIC MEDIA THREATS</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Deepfake คืออะไร?</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-roseNeon/30 text-xs sm:text-sm text-slate-200">
+                            <strong class="text-roseNeon">Deepfake</strong> สื่อดิจิทัลที่ถูกสร้างหรือดัดแปลงด้วย AI/เทคนิคการเรียนรู้ของเครื่อง เพื่อให้ดูเหมือนบุคคล เหตุการณ์ เสียง หรือการกระทำที่อาจไม่ได้เกิดขึ้นจริง
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center">
+                            <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">Face Swap</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">Synthetic Voice</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">Lip Sync AI</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800">AI Video Impersonation</div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-roseNeon/20 border border-roseNeon/40 text-center text-xs sm:text-sm text-roseNeon font-bold">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> จุดอันตราย: “สิ่งที่เราเห็นและได้ยิน อาจไม่ใช่หลักฐานว่าเหตุการณ์นั้นเกิดขึ้นจริงอีกต่อไป!”
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 22: Deepfake สร้างได้อย่างไร? (กระบวนการและปัญหา)",
+                section: "ส่วนที่ 5 : Deepfake",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">DEEPFAKE PROCESS</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">กระบวนการเกิด Deepfake</h2>
+                        </div>
+                        
+                        <div class="flex items-center justify-between gap-2 text-xs text-center my-auto">
+                            <div class="p-2.5 bg-slate-900 rounded-xl flex-1 border border-cyanNeon/30">Real Media Input</div>
+                            <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                            <div class="p-2.5 bg-slate-900 rounded-xl flex-1 border border-purpleNeon/30">AI Model Training</div>
+                            <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                            <div class="p-2.5 bg-slate-900 rounded-xl flex-1 border border-roseNeon/30">Synthetic Content</div>
+                            <i class="fa-solid fa-arrow-right text-slate-500"></i>
+                            <div class="p-2.5 bg-slate-900 rounded-xl flex-1 border border-amberNeon/30">Viral Distribution</div>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900/90 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1">
+                            <div class="font-bold text-amberNeon">ความไม่สมดุลของภัยคุกคาม:</div>
+                            <div>• ต้นทุนในการสร้างสื่อปลอมลดลงรวดเร็ว</div>
+                            <div>• ความเร็วในการเผยแพร่ผ่าน Social Media เพิ่มขึ้นทวีคูณ</div>
+                            <div class="text-roseNeon font-semibold">• แต่ความสามารถในการตรวจสอบของมนุษย์ไม่ได้เพิ่มขึ้นในอัตราเดียวกัน!</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 23: 7 รูปแบบความเสียหายจาก Deepfake",
+                section: "ส่วนที่ 5 : Deepfake",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-2.5">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">IMPACT ANALYSIS</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">7 รูปแบบความเสียหายจาก Deepfake</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-roseNeon">
+                                <strong class="text-roseNeon">1. Impersonation:</strong> ปลอมเป็นผู้บริหาร “สั่งโอนเงินด่วน”
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-amberNeon">
+                                <strong class="text-amberNeon">2. Fraud:</strong> ปลอมเสียงญาติมิตรหลอกยืมเงิน
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-purpleNeon">
+                                <strong class="text-purpleNeon">3. Reputation Damage:</strong> สร้างคลิปเท็จทำลายชื่อเสียง
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-cyanNeon">
+                                <strong class="text-cyanNeon">4. Political Manipulation:</strong> ปลอมคลิปนักการเมืองประกาศนโยบายเท็จ
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-pink-500">
+                                <strong class="text-pink-400">5. Non-consensual Content:</strong> ตัดต่อภาพอนาจารโดยไม่ยินยอม
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-emeraldNeon">
+                                <strong class="text-emeraldNeon">6. Fake News:</strong> สร้างสถานการณ์ภัยพิบัติสงครามลวง
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-indigoNeon col-span-1 sm:col-span-2">
+                                <strong class="text-indigoNeon">7. Social Conflict:</strong> สร้างความขัดแย้งระหว่างกลุ่มคนในสังคม
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 24: Deepfake กับกฎหมายไทย (พ.ร.บ. คอมพิวเตอร์ มาตรา 16)",
+                section: "ส่วนที่ 5 : Deepfake",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">THAI COMPUTER CRIMES ACT SEC 16</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Deepfake กับกฎหมายไทย</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-cyanNeon/30 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <strong class="text-cyanNeon">พ.ร.บ. คอมพิวเตอร์ มาตรา 16:</strong> นำข้อมูลคอมพิวเตอร์ที่เป็นภาพของผู้อื่น ซึ่งเกิดจากการสร้าง ตัดต่อ เติม หรือดัดแปลง เข้าสู่ระบบที่ประชาชนเข้าถึงได้ โดยประการที่น่าจะทำให้ผู้อื่นเสียชื่อเสียง ถูกดูหมิ่น ถูกเกลียดชัง หรือได้รับความอับอาย... มีโทษจำคุกไม่เกิน 3 ปี และปรับไม่เกิน 200,000 บาท
+                        </div>
+
+                        <div class="p-3.5 bg-roseNeon/10 border border-roseNeon/30 rounded-xl text-xs space-y-1">
+                            <div class="font-bold text-roseNeon">หลักสำคัญ: อย่าคิดว่า “สร้างด้วย AI = ไม่ผิด เพราะ AI ทำ”!</div>
+                            <div class="text-slate-300">ต้องพิจารณาข้อเท็จจริง: ใครสั่ง? เจตนาอะไร? มีความเสียหายหรือไม่? มีความยินยอมหรือไม่?</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 25: Deepfake กับ EU AI Act (Article 50 Transparency)",
+                section: "ส่วนที่ 5 : Deepfake",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">EU AI ACT ARTICLE 50</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">EU AI Act & Deepfake Obligations</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-purpleNeon/30 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            เปลี่ยนจาก <strong>“AI Ethics”</strong> สู่ <strong>“Legal Obligation”</strong>:<br>
+                            ผู้ Deploy ระบบที่มี Deepfake ต้องเปิดเผยอย่างชัดเจนว่าสื่อนั้นสร้างจาก AI (บังคับใช้ 2 ส.ค. 2026) โดยมีข้อยกเว้นบางกรณี เช่น งานศิลปะ งานสร้างสรรค์ งานเสียดสี หรือเรื่องแต่งที่เข้าเงื่อนไข
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-cyanNeon/10 border border-cyanNeon/30 text-center text-xs sm:text-sm text-cyanNeon font-bold">
+                            แนวคิดหลัก: “มนุษย์มีสิทธิรู้ว่า สิ่งที่เห็นหรือได้ยินถูกสร้างหรือดัดแปลงด้วย AI หรือไม่”
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 26: AI-generated Content ควรติด Label หรือไม่?",
+                section: "ส่วนที่ 5 : Deepfake",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">AI CONTENT LABELING</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI-generated Content Labeling</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs my-auto">
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 space-y-1">
+                                <div class="font-bold text-cyanNeon">ภาพ AI โฆษณาสินค้าทั่วไป</div>
+                                <div class="text-slate-400">ไม่มีบุคคลจริง ไม่กระทบความมั่นคง → ความเสี่ยงต่ำ</div>
+                            </div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-roseNeon/30 space-y-1">
+                                <div class="font-bold text-roseNeon">ภาพข่าวผู้นำประกาศสงคราม</div>
+                                <div class="text-slate-300">กระทบความมั่นคงและชีวิตคน → ความจำเป็นติด Label สูงมาก!</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-center text-slate-300">
+                            บริบทและความเสี่ยงมีความสำคัญ ไม่ใช่ AI Content ทุกประเภทจะมีความเสี่ยงเท่ากัน
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 6
+            {
+                title: "Slide 27: AI Governance คืออะไร?",
+                section: "ส่วนที่ 6 : AI Governance",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">AI GOVERNANCE DEFINITION</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI Governance คืออะไร?</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-cyanNeon/30 text-xs sm:text-sm text-slate-200">
+                            <strong class="text-cyanNeon">AI Governance</strong> คือระบบในการกำหนด: อำนาจตัดสินใจ • ความรับผิดชอบ • เงื่อนไขอนุญาต/ห้ามใช้ • การประเมินความเสี่ยง • การตรวจสอบ • Human Oversight • Incident Handling
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-gradient-to-r from-purpleNeon/30 to-cyanNeon/30 border border-cyanNeon/40 text-center text-xs sm:text-sm font-bold text-white">
+                            AI Governance = <span class="text-cyanNeon">กติกา</span> + <span class="text-purpleNeon">คน</span> + <span class="text-emeraldNeon">กระบวนการ</span> + <span class="text-amberNeon">เทคโนโลยี</span> + <span class="text-roseNeon">การตรวจสอบ</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 28: AI Governance ไม่ใช่แค่ “มี Policy”",
+                section: "ส่วนที่ 6 : AI Governance",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">8 GOVERNANCE PILLARS</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">8 องค์ประกอบ AI Governance ที่แท้จริง</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                            <div class="p-3 bg-slate-900 rounded-lg border-l-2 border-cyanNeon">1. Governance Structure</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-l-2 border-purpleNeon">2. Risk Assessment</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-l-2 border-emeraldNeon">3. Data Governance</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-l-2 border-amberNeon">4. Technical Controls</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-l-2 border-roseNeon">5. Human Oversight</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-l-2 border-indigoNeon">6. Auditability</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-l-2 border-tealNeon">7. Incident Management</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-l-2 border-lawBlue">8. Continuous Monitoring</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 29: AI Governance Lifecycle (NIST AI RMF Alignment)",
+                section: "ส่วนที่ 6 : AI Governance",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">AI Governance Lifecycle</h2>
+                            <span class="text-xs text-slate-400 font-tech">NIST AI RMF Alignment</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center my-auto">
+                            <div class="p-3 bg-slate-900 rounded-lg border border-cyanNeon/30 text-cyanNeon font-bold">1. Identify</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border border-purpleNeon/30 text-purpleNeon font-bold">2. Assess Risk</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border border-emeraldNeon/30 text-emeraldNeon font-bold">3. Safe Design</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border border-amberNeon/30 text-amberNeon font-bold">4. Test Bias/Sec</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border border-roseNeon/30 text-roseNeon font-bold">5. Deploy</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border border-indigoNeon/30 text-indigoNeon font-bold">6. Monitor</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border border-tealNeon/30 text-tealNeon font-bold">7. Audit</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border border-lawBlue/30 text-lawBlue font-bold">8. Improve / Stop</div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 7
+            {
+                title: "Slide 30: AI ไม่ได้เสี่ยงเท่ากันทุกระบบ (Risk Spectrum)",
+                section: "ส่วนที่ 7 : Risk-Based Approach",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">RISK SPECTRUM</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI Risk Spectrum (ระดับความเสี่ยง)</h2>
+                        </div>
+                        
+                        <div class="space-y-2 text-xs">
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-emeraldNeon flex justify-between items-center">
+                                <span class="font-bold text-emeraldNeon">ความเสี่ยงต่ำ (Low Risk):</span><span class="text-slate-400">AI แนะนำเพลง / ภาพยนตร์</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-amberNeon flex justify-between items-center">
+                                <span class="font-bold text-amberNeon">ความเสี่ยงปานกลาง (Medium Risk):</span><span class="text-slate-400">AI กรองประวัติสินเชื่อ / คัดเลือกงาน</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-purpleNeon flex justify-between items-center">
+                                <span class="font-bold text-purpleNeon">ความเสี่ยงสูง (High Risk):</span><span class="text-slate-400">AI วินิจฉัยทางการแพทย์ / ตัดสินความรับผิดชอบ</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-4 border-roseNeon flex justify-between items-center">
+                                <span class="font-bold text-roseNeon">ความเสี่ยงสูงมาก (Unacceptable Risk):</span><span class="text-slate-400">AI ให้คะแนนทางสังคม (Social Scoring)</span>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 bg-slate-900 border border-slate-800 text-center text-xs text-amberNeon font-bold">
+                            Risk ↑ → Governance ↑ (ยิ่งเสี่ยงต่อชีวิต สิทธิ เงิน สุขภาพ ยิ่งต้องกำกับดูแลเข้มงวด)
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 31: EU AI Act: ตัวอย่าง Risk-Based Regulation",
+                section: "ส่วนที่ 7 : Risk-Based Approach",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">EU REGULATION</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">EU AI Act Risk Categories</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 bg-slate-900 rounded-xl border border-roseNeon/30">
+                                <strong class="text-roseNeon block mb-1">1. Prohibited AI:</strong>
+                                <span class="text-slate-300">ห้ามใช้เด็ดขาด (เช่น Social Scoring, Emotion Recognition ในโรงเรียน/ที่ทำงาน)</span>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-amberNeon/30">
+                                <strong class="text-amberNeon block mb-1">2. High-Risk AI:</strong>
+                                <span class="text-slate-300">ต้องปฏิบัติตามเงื่อนไขเข้มงวด (การศึกษา Infrastructure งาน)</span>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-purpleNeon/30">
+                                <strong class="text-purpleNeon block mb-1">3. Transparency Obligations:</strong>
+                                <span class="text-slate-300">ต้องเปิดเผยว่าคือ AI (Chatbot, Deepfake)</span>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-emeraldNeon/30">
+                                <strong class="text-emeraldNeon block mb-1">4. Minimal Risk:</strong>
+                                <span class="text-slate-300">ใช้ได้ตามปกติโดยไม่ต้องมีมาตรการพิเศษ</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 8
+            {
+                title: "Slide 32: ประเทศไทยกำลังเดินไปสู่ AI Governance (ETDA & AIGC)",
+                section: "ส่วนที่ 8 : Thailand AI Governance",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">THAILAND AI LANDSCAPE</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Thailand AI Governance Landscape</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-200">
+                            ประเทศไทยเน้นแนวทางพัฒนา <strong>Generative AI Governance Guideline for Organizations</strong> โดยสถาบัน AIGC (ETDA) มุ่งสร้างสมดุลระหว่าง <span class="text-cyanNeon">การใช้ประโยชน์จากนวัตกรรม</span> กับ <span class="text-amberNeon">การบริหารจัดการความเสี่ยง</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs my-auto">
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-cyanNeon/30">
+                                <strong class="text-cyanNeon block mb-1">กฎหมายบังคับใช้ (Enforceable Laws):</strong>
+                                <span class="text-slate-400">พ.ร.บ. คอมพิวเตอร์, PDPA, ลิขสิทธิ์</span>
+                            </div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-purpleNeon/30">
+                                <strong class="text-purpleNeon block mb-1">แนวทางธรรมาภิบาล (Guidelines):</strong>
+                                <span class="text-slate-400">ETDA AI Governance Guidelines</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 33: แนวทาง 7 ประการของ ETDA สำหรับองค์กร",
+                section: "ส่วนที่ 8 : Thailand AI Governance",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">ETDA GUIDELINES</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">แนวทาง 7 ประการของ ETDA สำหรับองค์กร</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-cyanNeon">1. Human Oversight</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-purpleNeon">2. Data Governance</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-emeraldNeon">3. Risk Management</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-amberNeon">4. Interdisciplinary</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-roseNeon">5. Monitoring & Evaluation</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-indigoNeon">6. Feedback Channel</div>
+                            <div class="p-2.5 bg-slate-900 rounded-lg border-l-2 border-tealNeon sm:col-span-2 md:col-span-3">7. Continuous Improvement</div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 9
+            {
+                title: "Slide 34: AI Governance Committee Structure",
+                section: "ส่วนที่ 9 : AI Governance ในองค์กรจริง",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">ENTERPRISE GOVERNANCE</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI Governance Committee</h2>
+                        </div>
+                        
+                        <p class="text-xs text-slate-300">ประกอบด้วยผู้แทนจากหลากสาขา เพื่ออนุมัติและประเมิน AI Use Cases:</p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs text-center my-auto">
+                            <div class="p-3 bg-slate-900 rounded-xl border border-cyanNeon/30 text-cyanNeon font-bold">Management</div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-purpleNeon/30 text-purpleNeon font-bold">IT & Security</div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-emeraldNeon/30 text-emeraldNeon font-bold">Legal & Privacy</div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-amberNeon/30 text-amberNeon font-bold">HR & Risk</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 35: 10 คำถามประเมินก่อนอนุมัติ AI Use Case",
+                section: "ส่วนที่ 9 : AI Governance ในองค์กรจริง",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-2.5">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">APPROVAL CHECKLIST</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">10 คำถามก่อนอนุมัติ AI Use Case</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">1. AI ใช้ทำอะไร?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">2. ใครได้รับผลกระทบ?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">3. ข้อมูลมาจากไหน?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">4. มีข้อมูลส่วนบุคคลหรือไม่?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">5. มีความเสี่ยง Bias หรือไม่?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">6. ผลลัพธ์อธิบายได้หรือไม่?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">7. มีมนุษย์ตรวจสอบหรือไม่?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">8. ถ้าผิด ใครรับผิดชอบ?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">9. ผู้ใช้สิทธิอุทธรณ์อย่างไร?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800">10. จะหยุดระบบอย่างไรเมื่อเกิดภัย?</div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 10
+            {
+                title: "Slide 36: Case Study 1: AI Hiring System",
+                section: "ส่วนที่ 10 : Case Study แบบบูรณาการ",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">CASE STUDY 01</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Case Study 1: AI Hiring System</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/70 rounded-xl border border-amberNeon/30 text-xs text-slate-200">
+                            <strong>สถานการณ์:</strong> บริษัท Tech ใช้ AI ให้คะแนน Resume/GPA/University/Interview... ผ่านไป 1 ปีพบว่า <span class="text-roseNeon font-bold">ผู้สมัครจากมหาวิทยาลัยบางกลุ่มมีอัตราผ่านน้อยผิดปกติ!</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                            <div class="p-2 bg-slate-900 rounded-lg border-l-2 border-cyanNeon"><strong>Legal:</strong> กระทบกฎหมายแรงงาน/PDPA ไหม?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border-l-2 border-purpleNeon"><strong>Ethics:</strong> ตัดโอกาสที่เป็นธรรมหรือไม่?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border-l-2 border-emeraldNeon"><strong>Bias:</strong> Historical bias จากสถาบัน?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border-l-2 border-amberNeon"><strong>Transparency:</strong> ผู้สมัครรู้เกณฑ์หรือไม่?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border-l-2 border-roseNeon"><strong>Governance:</strong> มีการ Audit ประจำปีไหม?</div>
+                            <div class="p-2 bg-slate-900 rounded-lg border-l-2 border-indigoNeon"><strong>Accountability:</strong> ใครต้องรับผิด?</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 37: Case Study 2: CEO Deepfake Scam",
+                section: "ส่วนที่ 10 : Case Study แบบบูรณาการ",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">CASE STUDY 02</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Case Study 2: CEO Deepfake Scam</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/70 rounded-xl border border-roseNeon/30 text-xs text-slate-200">
+                            <strong>สถานการณ์:</strong> พนักงานได้รับ Video Call จาก “CEO” สั่งโอนเงิน 2 ล้านบาท ภาพและเสียงตรงกันเป๊ะ... พนักงานโอนทันที ภายหลังพบว่าเป็น Deepfake!
+                        </div>
+
+                        <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-300 space-y-1">
+                            <div class="font-bold text-cyanNeon">Lesson Learned:</div>
+                            <div>• เทคโนโลยีทำให้หลักฐานภาพและเสียงไม่น่าเชื่อถือเหมือนเดิม</div>
+                            <div class="text-amberNeon font-semibold">• องค์กรต้องมี Multi-Factor Verification & Out-of-band Confirmation Protocol!</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 38: Case Study 3: AI Student Evaluation",
+                section: "ส่วนที่ 10 : Case Study แบบบูรณาการ",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">CASE STUDY 03</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">Case Study 3: AI Student Evaluation</h2>
+                        </div>
+                        
+                        <div class="p-3.5 bg-slate-900/70 rounded-xl border border-cyanNeon/30 text-xs text-slate-200">
+                            มหาวิทยาลัยใช้ AI วิเคราะห์ Attendance/Quiz/Activity เพื่อระบุ <span class="text-amberNeon font-bold">“High Risk Student”</span> ให้ความช่วยเหลือ
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs my-auto">
+                            <div class="p-3 bg-slate-900 rounded-xl border-l-4 border-emeraldNeon">
+                                <strong class="text-emeraldNeon block mb-1">ข้อดี:</strong>
+                                <span class="text-slate-400">ช่วยเหลือทันท่วงที ใช้ทรัพยากรตรงจุด</span>
+                            </div>
+                            <div class="p-3 bg-slate-900 rounded-xl border-l-4 border-roseNeon">
+                                <strong class="text-roseNeon block mb-1">ข้อเสี่ยง:</strong>
+                                <span class="text-slate-400">False Positive, Labeling, Privacy, Surveillance</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 11
+            {
+                title: "Slide 39: TRUST AI Framework",
+                section: "ส่วนที่ 11 : Framework จำง่าย",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">TRUST AI FRAMEWORK</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">TRUST AI Framework</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs my-auto">
+                            <div class="p-3 bg-slate-900 rounded-lg border-t-2 border-cyanNeon"><strong>T</strong> - Transparency</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-t-2 border-purpleNeon"><strong>R</strong> - Responsibility</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-t-2 border-emeraldNeon"><strong>U</strong> - User Rights</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-t-2 border-amberNeon"><strong>S</strong> - Safety & Security</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-t-2 border-roseNeon"><strong>T</strong> - Trust & Fairness</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-t-2 border-indigoNeon"><strong>A</strong> - Accountability</div>
+                            <div class="p-3 bg-slate-900 rounded-lg border-t-2 border-lawBlue sm:col-span-2"><strong>I</strong> - Inclusion</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 40: AI Ethics Decision Matrix (6 คำถามจำง่าย)",
+                section: "ส่วนที่ 11 : Framework จำง่าย",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-cyanNeon text-xs tracking-wider">ETHICS DECISION MATRIX</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-0.5">AI Ethics Decision Matrix</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                            <div class="p-3 bg-slate-900 rounded-xl border border-cyanNeon/30"><strong class="text-cyanNeon block mb-0.5">1. Purpose:</strong> AI ใช้ทำอะไร?</div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-purpleNeon/30"><strong class="text-purpleNeon block mb-0.5">2. People:</strong> ใครได้รับผลกระทบ?</div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-emeraldNeon/30"><strong class="text-emeraldNeon block mb-0.5">3. Data:</strong> ใช้ข้อมูลอะไร?</div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-amberNeon/30"><strong class="text-amberNeon block mb-0.5">4. Risk:</strong> ถ้าผิดจะเสียหายแค่ไหน?</div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-roseNeon/30"><strong class="text-roseNeon block mb-0.5">5. Control:</strong> มนุษย์ควบคุมอย่างไร?</div>
+                            <div class="p-3 bg-slate-900 rounded-xl border border-indigoNeon/30"><strong class="text-indigoNeon block mb-0.5">6. Accountability:</strong> ใครรับผิดชอบ?</div>
+                        </div>
+
+                        <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 text-center text-xs text-cyanNeon font-bold">
+                            สูตรจำ: Purpose → People → Data → Risk → Control → Accountability
+                        </div>
+                    </div>
+                `
+            },
+
+            // PART 12
+            {
+                title: "Slide 41: 10 Lessons from AI Ethics",
+                section: "ส่วนที่ 12 : บทสรุป & แบบฝึกหัด",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-2">
+                        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-award text-amberNeon"></i> 10 Lessons from AI Ethics
+                        </h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">1. AI ไม่ได้เป็นกลางโดยอัตโนมัติ</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">2. ข้อมูล Bias สร้าง AI ที่มี Bias</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">3. Fairness ต้องประเมินจากบริบท</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">4. AI อธิบายไม่ได้สร้างปัญหาความไว้วางใจ</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">5. Transparency ≠ เปิด Source code ทั้งหมด</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">6. มนุษย์ยังต้องมีบทบาทเรื่องผลกระทบสูง</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">7. Deepfake ทำให้คิดใหม่เรื่องหลักฐาน</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">8. Governance ต้องเริ่มก่อนใช้งาน</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">9. เสี่ยงสูงยิ่งต้องกำกับดูแลมาก</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">10. Responsible AI ไม่ใช่หน้าที่โปรแกรมเมอร์คนเดียว</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 42: Final Thought & Written Homework Exercises",
+                section: "ส่วนที่ 12 : บทสรุป & แบบฝึกหัด",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-3">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs tracking-wider">ITD461 FINAL REFLECTION & HOMEWORK</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">แบบฝึกหัด</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-cyanNeon/30 flex flex-col justify-between h-full text-xs space-y-2">
+                                <h3 class="font-bold text-cyanNeon flex items-center gap-1.5"><i class="fa-solid fa-clipboard-list"></i> แบบฝึกหัด 5 ข้อ:</h3>
+                                <ol class="space-y-1 text-slate-300 list-decimal pl-4">
+                                    <li><strong>AI Ethics:</strong> วิเคราะห์ Chatbot ตอบผิด + ลูกค้าไม่รู้ เป็น AI เสนอ 3 แนวทางสืบสวน</li>
+                                    <li><strong>Bias & Fairness:</strong> วิเคราะห์ Historical Bias ในระบบรับพนักงานและวิธีแก้</li>
+                                    <li><strong>Transparency:</strong> มหาวิทยาลัยใช้ AI จัดกลุ่ม High Risk เสนอ 5 ข้อมูลที่ต้องเปิดเผย</li>
+                                    <li><strong>Deepfake:</strong> วิเคราะห์คลิปผู้บริหารปลอมตาม พ.ร.บ.คอมฯ มาตรา 16 และแนวทางป้องกัน</li>
+                                    <li><strong>AI Governance:</strong> เสนอมาตรการ Facial Recognition เช็กชื่อเรียน (Approve with Conditions)</li>
+                                </ol>
+                            </div>
+
+                            <div class="p-3.5 bg-slate-950 rounded-xl border border-amberNeon/30 flex flex-col justify-between text-xs space-y-2">
+                                <div class="space-y-1">
+                                    <div class="text-cyanNeon font-tech font-bold text-[10px]">KEY MESSAGE</div>
+                                    <div class="text-sm sm:text-base font-extrabold text-white">“If AI can do it, <span class="text-amberNeon">should AI do it?</span>”</div>
+                                    <p class="text-slate-300 text-[11px]">เทคโนโลยีบอกว่า “ทำอะไรได้” • กฎหมายบอกว่า “อะไรทำได้/ไม่ได้” • จริยธรรมช่วยตัดสินว่า “อะไรควรทำ”</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        // Render Sidebar Navigation Menu
+        function renderSidebar() {
+            const listContainer = document.getElementById("sidebar-list");
+            listContainer.innerHTML = "";
+            slides.forEach((slide, index) => {
+                const btn = document.createElement("button");
+                btn.id = `sidebar-item-${index}`;
+                btn.className = `text-left text-xs p-2.5 rounded-xl border transition-all flex justify-between items-center w-full ${
+                    index === currentSlideIndex 
+                        ? "bg-cyanNeon/10 border-cyanNeon text-cyanNeon font-bold" 
+                        : "bg-slate-900 border-borderSlate hover:border-slate-500 text-slate-400"
+                }`;
+                btn.onclick = () => {
+                    goToSlide(index);
+                    if (window.innerWidth < 640) {
+                        toggleSidebar();
+                    }
+                };
+                
+                const titleText = slide.title.length > 30 ? slide.title.substring(0, 30) + "..." : slide.title;
+                btn.innerHTML = `
+                    <span>${index + 1}. ${titleText}</span>
+                    <span class="font-tech text-[9px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400 shrink-0">${slide.section.split(':')[0]}</span>
+                `;
+                listContainer.appendChild(btn);
+            });
+        }
+
+        function filterSidebarSlides(query) {
+            const q = query.toLowerCase();
+            slides.forEach((slide, index) => {
+                const btn = document.getElementById(`sidebar-item-${index}`);
+                if (btn) {
+                    if (slide.title.toLowerCase().includes(q) || slide.section.toLowerCase().includes(q)) {
+                        btn.style.display = "flex";
+                    } else {
+                        btn.style.display = "none";
+                    }
+                }
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("translate-x-full");
+        }
+
+        // Main Slide Render Engine
+        function renderSlide() {
+            const currentSlide = slides[currentSlideIndex];
+            const slideContainer = document.getElementById("slide-content");
+            
+            // Format Slide Numbers
+            const numText = (currentSlideIndex + 1).toString().padStart(2, '0');
+            const totalText = slides.length.toString().padStart(2, '0');
+            
+            document.getElementById("slide-number-display").innerText = `SLIDE ${numText} / ${totalText}`;
+            document.getElementById("slide-section-tag").innerText = currentSlide.section;
+            document.getElementById("slide-topic-tag").innerText = currentSlide.title.split('—')[1] || currentSlide.title;
+            
+            // Inject Slide HTML
+            slideContainer.innerHTML = currentSlide.html;
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slides.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+                renderSidebar();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+                renderSidebar();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderSlide();
+            renderSidebar();
+        }
+
+        function castVote(option) {
+            pollVotes[option]++;
+            const total = Object.values(pollVotes).reduce((a, b) => a + b, 0);
+            const pct = Math.round((pollVotes[option] / total) * 100);
+            
+            const resultArea = document.getElementById('pollResultArea');
+            if (resultArea) {
+                resultArea.classList.remove('hidden');
+                resultArea.innerHTML = `
+                    <div class="p-2 rounded bg-cyanNeon/20 border border-cyanNeon/30 text-cyanNeon font-medium">
+                        <i class="fa-solid fa-check-circle mr-1"></i> ท่านลงคะแนนข้อ <strong>${option}</strong> (${pct}% จากผู้โหวตทั้งหมด ${total} คน)
+                    </div>
+                `;
+            }
+        }
+
+        function castAcceptVote(option) {
+            acceptVotes[option]++;
+            const resultArea = document.getElementById('acceptVoteResult');
+            if (resultArea) {
+                resultArea.innerText = `ท่านเลือกลงคะแนนตัวเลือก ${option} - ในชั้นเรียนส่วนใหญ่แนะนำให้เลือก C หรือ D (ต้องการให้มนุษย์ตรวจ/ขอคำอธิบายก่อน)`;
+            }
+        }
+
+        // Keyboard Navigation Listener
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "ArrowRight" || event.key === " ") {
+                nextSlide();
+            } else if (event.key === "ArrowLeft") {
+                prevSlide();
+            }
+        });
+
+        // Mobile Touch Gestures for Smooth Swiping
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        function handleSwipeGesture() {
+            if (touchendX < touchstartX - 60) {
+                nextSlide();
+            }
+            if (touchendX > touchstartX + 60) {
+                prevSlide();
+            }
+        }
+        
+        document.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, false);
+        
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleSwipeGesture();
+        }, false);
+
+        // Initialize Presentation Engine on Load
+        window.onload = () => {
+            renderSlide();
+            renderSidebar();
+        }
+    </script>
+</body>
+</html>

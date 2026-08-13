@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITD461: E-Commerce & Digital Business Law</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Thai, Sarabun, Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        deepDark: '#070a13',
+                        cardDark: '#0f172a',
+                        cardBorder: '#1e293b',
+                        borderSlate: '#334155',
+                        emeraldNeon: '#10b981',
+                        tealNeon: '#06b6d4',
+                        amberNeon: '#f59e0b',
+                        roseNeon: '#f43f5e',
+                        purpleNeon: '#a855f7',
+                        indigoNeon: '#6366f1'
+                    },
+                    fontFamily: {
+                        thai: ['"IBM Plex Sans Thai"', 'Sarabun', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+            background-color: #070a13;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        .text-glow-emerald {
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        /* Slide transition animations */
+        .slide-enter {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.995); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen select-none bg-deepDark">
+
+    <header class="bg-cardDark/90 border-b border-borderSlate/80 px-4 sm:px-8 py-3.5 flex justify-between items-center z-40 sticky top-0 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-tealNeon/10 border border-tealNeon/30 flex items-center justify-center text-tealNeon font-bold text-lg">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div>
+                <span class="font-tech text-tealNeon font-bold tracking-wider text-xs sm:text-sm md:text-base block leading-none">ITD461 LAWS & ETHICS</span>
+                <span class="text-[10px] sm:text-xs text-slate-400 font-medium">E-Commerce & Digital Business Law</span>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-2 sm:gap-4">
+            <button onclick="openModal('examModal')" class="text-xs sm:text-sm px-3 py-1.5 bg-amberNeon/10 hover:bg-amberNeon/20 text-amberNeon rounded-lg border border-amberNeon/30 flex items-center gap-1.5 transition-all font-semibold">
+                <i class="fa-solid fa-file-pen"></i> <span class="hidden md:inline">แบบฝึกหัดข้อเขียน</span> (5 ข้อ)
+            </button>
+            <button onclick="openModal('activityModal')" class="text-xs sm:text-sm px-3 py-1.5 bg-emeraldNeon/10 hover:bg-emeraldNeon/20 text-emeraldNeon rounded-lg border border-emeraldNeon/30 flex items-center gap-1.5 transition-all font-semibold">
+                <i class="fa-solid fa-list-check"></i> <span class="hidden md:inline">กิจกรรม &amp; Debate</span>
+            </button>
+            <button onclick="toggleSidebar()" class="text-slate-200 hover:text-tealNeon transition-all text-xs sm:text-sm px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg border border-borderSlate flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-sliders"></i> <span class="hidden sm:inline">สารบัญสไลด์</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow flex relative justify-center items-center p-2 sm:p-4 md:p-6 lg:p-8">
+        
+        <!-- Sidebar Index Drawer -->
+        <aside id="sidebar" class="fixed right-0 top-[60px] bottom-0 w-full sm:w-80 md:w-96 bg-cardDark/95 border-l border-borderSlate shadow-2xl transition-transform duration-300 transform translate-x-full z-50 overflow-y-auto p-4 backdrop-blur-xl">
+            <div class="flex justify-between items-center border-b border-borderSlate pb-3 mb-3">
+                <h3 class="font-tech text-tealNeon text-sm tracking-widest flex items-center gap-2 font-bold">
+                    <i class="fa-solid fa-list-ol"></i> SLIDE INDEX (35 SLIDES)
+                </h3>
+                <button onclick="toggleSidebar()" class="text-slate-400 hover:text-roseNeon text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="sidebar-list" class="flex flex-col gap-1.5">
+                <!-- Sidebar items dynamically rendered by JS -->
+            </div>
+        </aside>
+
+        <!-- Slide Frame Box (Responsive Aspect 16:9) -->
+        <div class="w-full max-w-7xl min-h-[78vh] lg:min-h-0 lg:aspect-[16/9] bg-cardDark/90 rounded-2xl border-2 border-borderSlate/80 shadow-2xl relative p-4 sm:p-6 md:p-10 lg:p-12 flex flex-col justify-between overflow-y-auto slide-enter">
+            
+            <!-- Tech Ambient Ornaments -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-tealNeon/5 via-indigoNeon/5 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emeraldNeon/5 via-amberNeon/5 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+
+            <!-- Top Header Info in Slide Frame -->
+            <div class="flex justify-between items-center text-xs text-slate-400 pb-2 border-b border-slate-800/80 relative z-10">
+                <div class="flex items-center gap-2">
+                    <span id="slide-part-tag" class="font-tech text-[10px] sm:text-xs bg-slate-800 text-tealNeon px-2.5 py-0.5 rounded-full border border-tealNeon/20 font-semibold uppercase">PART 1</span>
+                    <span id="slide-chapter-title" class="font-medium text-slate-300 hidden sm:inline">INTRODUCTION TO E-COMMERCE</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-slate-400 text-[11px] hidden md:inline"><i class="fa-solid fa-university text-tealNeon mr-1"></i> ITD461</span>
+                    <span id="slide-counter-top" class="font-tech text-tealNeon font-bold">01 / 35</span>
+                </div>
+            </div>
+
+            <!-- Slide Content Inner Window -->
+            <div id="slide-content" class="relative z-10 w-full flex-grow my-4 flex flex-col justify-center">
+                <!-- Slide content rendered here -->
+            </div>
+
+            <!-- Slide Footer Bar -->
+            <div class="border-t border-borderSlate/60 pt-3 mt-2 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400 relative z-10">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <span class="font-tech text-tealNeon font-bold">LAW + ETHICS + CONSUMER + SECURITY</span>
+                    <span class="hidden sm:inline text-slate-600">|</span>
+                    <span class="hidden md:inline text-slate-400">การเรียนรู้ผ่านกรณีศึกษาและทางปฏิบัติ</span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full sm:w-48 bg-slate-800 h-2 rounded-full overflow-hidden border border-slate-700">
+                    <div id="progress-bar" class="bg-gradient-to-r from-tealNeon to-emeraldNeon h-full transition-all duration-300" style="width: 2.85%;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-cardDark/95 backdrop-blur-xl border border-borderSlate px-4 py-2.5 rounded-2xl sm:rounded-full flex gap-4 sm:gap-6 items-center shadow-2xl z-40">
+        <button onclick="prevSlide()" class="hover:text-tealNeon text-slate-300 transition-colors px-3 py-1 text-base sm:text-lg flex items-center gap-2 font-semibold" title="สไลด์ก่อนหน้า">
+            <i class="fa-solid fa-chevron-left"></i> <span class="text-xs hidden sm:inline">ก่อนหน้า</span>
+        </button>
+        
+        <div class="flex items-center gap-2 px-3 py-1 bg-slate-900 rounded-full border border-slate-800">
+            <span id="slide-counter-dock" class="font-tech text-xs sm:text-sm font-bold text-tealNeon">01 / 35</span>
+        </div>
+
+        <button onclick="nextSlide()" class="hover:text-tealNeon text-slate-300 transition-colors px-3 py-1 text-base sm:text-lg flex items-center gap-2 font-semibold" title="สไลด์ถัดไป">
+            <span class="text-xs hidden sm:inline">ถัดไป</span> <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Written Exam Modal -->
+    <div id="examModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex justify-center items-center p-4">
+        <div class="bg-cardDark border border-borderSlate w-full max-w-4xl max-h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-borderSlate flex justify-between items-center bg-slate-900/80">
+                <h3 class="font-tech text-amberNeon text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-file-signature"></i> แบบฝึกหัด / กรณีศึกษาข้อเขียน (5 ข้อ - 60 คะแนนเต็ม)
+                </h3>
+                <button onclick="closeModal('examModal')" class="text-slate-400 hover:text-roseNeon text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-6 text-sm text-slate-200">
+                <!-- Question 1 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-borderSlate space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-tealNeon">ข้อ 1: E-Commerce vs Electronic Transaction (10 Marks)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Conceptual</span>
+                    </div>
+                    <p class="text-slate-300">อธิบายความแตกต่างระหว่าง E-Commerce และ Electronic Transaction พร้อมยกตัวอย่างธุรกรรมดิจิทัลอย่างน้อย 3 ตัวอย่าง และวิเคราะห์ว่าทำไม E-Commerce จึงถือเป็นส่วนหนึ่งของ Electronic Transaction</p>
+                    <details class="text-xs bg-slate-950 p-3 rounded-lg border border-slate-800 text-slate-400">
+                        <summary class="cursor-pointer text-emeraldNeon font-semibold"><i class="fa-solid fa-key mr-1"></i> แนวทางคำตอบ (Click to expand)</summary>
+                        <p class="mt-2 text-slate-300 leading-relaxed">
+                            <strong>1. ความหมาย:</strong> E-Commerce มุ่งเน้นการซื้อ ขาย แลกเปลี่ยนสินค้าหรือบริการทางพาณิชย์ ส่วน Electronic Transaction ครอบคลุมธุรกรรมทุกประเภททางอิเล็กทรอนิกส์ (ทั้งการเงิน การบริหารงานภาครัฐ e-Gov การลงทะเบียน สัญญาดิจิทัล)<br>
+                            <strong>2. ตัวอย่าง:</strong> (1) ซื้อรองเท้าผ่าน Website (E-Commerce), (2) ชำระภาษีออนไลน์ผ่าน e-Revenue (E-Transaction), (3) จองคิวทำพาสปอร์ตออนไลน์ (E-Transaction)<br>
+                            <strong>3. ความสัมพันธ์:</strong> E-Commerce เป็นส่วนหนึ่งของ E-Transaction เพราะการทำพาณิชย์ออนไลน์ต้องอาศัยกลไกการส่งข้อมูลและการทำธุรกรรมทางอิเล็กทรอนิกส์ตาม พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์
+                        </p>
+                    </details>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-borderSlate space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-tealNeon">ข้อ 2: Online Contract & E-Signature (10 Marks)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Legal Analysis</span>
+                    </div>
+                    <p class="text-slate-300">บริษัทขาย Software ขายบริการแบบ Subscribe ลูกค้ากดปุ่ม "I Agree & Subscribe" แล้วระบบส่ง Email Confirm หลังจากใช้งาน 2 เดือน ลูกค้าอ้างว่า "ผมไม่เคยเซ็นสัญญา จึงไม่ต้องจ่ายเงิน" จงวิเคราะห์ประเด็นทางกฎหมายและการเก็บหลักฐาน</p>
+                    <details class="text-xs bg-slate-950 p-3 rounded-lg border border-slate-800 text-slate-400">
+                        <summary class="cursor-pointer text-emeraldNeon font-semibold"><i class="fa-solid fa-key mr-1"></i> แนวทางคำตอบ (Click to expand)</summary>
+                        <p class="mt-2 text-slate-300 leading-relaxed">
+                            <strong>1. การเกิดสัญญา:</strong> สัญญาเกิดขึ้นแล้วแบบ Clickwrap Contract สัญญาทางอิเล็กทรอนิกส์ไม่จำเป็นต้องลงลายมือชื่อบนกระดาษ<br>
+                            <strong>2. การกด "I Agree":</strong> ถือเป็น Clickwrap Consent แสดงเจตนาตกลงเข้าทำสัญญา และเป็น Electronic Signature ตามกฎหมาย (Level 1)<br>
+                            <strong>3. หลักฐานที่ระบบต้องเก็บ:</strong> User ID, IP Address, Timestamp, Log-in history, Terms version, Email confirmation dispatch log, OTP / Auth record
+                        </p>
+                    </details>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-borderSlate space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-tealNeon">ข้อ 3: Online Payment Fraud (10 Marks)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Security & Payment</span>
+                    </div>
+                    <p class="text-slate-300">ร้านค้าได้รับ Screenshot สลิปโอนเงิน 15,000 บาทจากลูกค้า แต่ตรวจสอบบัญชีธนาคารไม่พบยอดเงิน จงวิเคราะห์ความเสี่ยงและเสนอวิธีป้องกัน Fraud อย่างน้อย 3 วิธีสำหรับ Developer</p>
+                    <details class="text-xs bg-slate-950 p-3 rounded-lg border border-slate-800 text-slate-400">
+                        <summary class="cursor-pointer text-emeraldNeon font-semibold"><i class="fa-solid fa-key mr-1"></i> แนวทางคำตอบ (Click to expand)</summary>
+                        <p class="mt-2 text-slate-300 leading-relaxed">
+                            <strong>1. การวิเคราะห์:</strong> ห้ามเชื่อ Screenshot เพียงอย่างเดียวเพราะสลิปปลอมทำได้ง่าย (Fake slip generator / Slip editing)<br>
+                            <strong>2. ความเสี่ยง:</strong> ส่งสินค้าฟรี (Financial Loss) และตกเป็นเหยื่อ Social Engineering<br>
+                            <strong>3. วิธีป้องกันของ Developer:</strong> (1) ใช้ระบบ QR Code Payment แบบ Dynamic ที่ยิง API เช็กสถานะตรงกับ Bank Gateway/PromptPay API, (2) ใช้ Slip Verification API ยืนยัน Mini-QR ในสลิปกับคลาวด์ธนาคาร, (3) ตั้งค่า Webhook แจ้งเตือนยอดเงินเข้าจริงจากระบบหลังบ้านก่อนเปลี่ยนสถานะเป็น Paid
+                        </p>
+                    </details>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-borderSlate space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-tealNeon">ข้อ 4: Consumer Protection (10 Marks)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Consumer Rights</span>
+                    </div>
+                    <p class="text-slate-300">ลูกค้าซื้อ Smartphone โฆษณาว่า "ใหม่ 100% ประกัน 1 ปี" แต่ได้เครื่องมือสอง Seller ปฏิเสธคืนเงิน อ้างส่งสินค้าแล้วไม่รับคืนทุกกรณี จงวิเคราะห์สิทธิผู้บริโภค บทบาท Platform และความต่างระหว่าง Legal vs Ethical</p>
+                    <details class="text-xs bg-slate-950 p-3 rounded-lg border border-slate-800 text-slate-400">
+                        <summary class="cursor-pointer text-emeraldNeon font-semibold"><i class="fa-solid fa-key mr-1"></i> แนวทางคำตอบ (Click to expand)</summary>
+                        <p class="mt-2 text-slate-300 leading-relaxed">
+                            <strong>1. สิทธิผู้บริโภค:</strong> ละเมิดสิทธิได้รับข้อมูลข่าวสารที่ถูกต้อง (Right to Information) และสิทธิได้รับการพิจารณาชดเชยความเสียหาย (Right to Compensation)<br>
+                            <strong>2. หน้าที่ Seller & Platform:</strong> Seller มีความผิดฐานโฆษณาเท็จ/ส่งสินค้าไม่ตรงปก ส่วน Platform (DPS) ต้องมีกลไกรับเรื่องร้องเรียน นโยบาย Hold เงิน (Escrow Account) และระงับบัญชีร้านค้าโกง<br>
+                            <strong>3. Legal vs Ethical:</strong> ทางกฎหมายถือเป็นสัญญาเป็นโมฆียะ/ละเมิด/ผิด พ.ร.บ.ขายตรงและตลาดแบบตรง ส่วนทางจริยธรรม ร้านค้าขาดความซื่อสัตย์ เอาเปรียบผู้บริโภค
+                        </p>
+                    </details>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-borderSlate space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-tealNeon">ข้อ 5: Comprehensive Case Study (20 Marks)</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Synthesis</span>
+                    </div>
+                    <p class="text-slate-300">Startup พัฒนา Digital Marketplace และเจอปัญหา: ร้านค้าปลอม, สลิปปลอม, Fake review, ข้อมูลลูกค้ารั่วไหล จงจัดทำ Legal &amp; Ethical Risk Analysis พร้อมเสนอ Technical Controls (5 ข้อ) และ Business Policies (5 ข้อ)</p>
+                    <details class="text-xs bg-slate-950 p-3 rounded-lg border border-slate-800 text-slate-400">
+                        <summary class="cursor-pointer text-emeraldNeon font-semibold"><i class="fa-solid fa-key mr-1"></i> แนวทางคำตอบ (Click to expand)</summary>
+                        <p class="mt-2 text-slate-300 leading-relaxed">
+                            <strong>Technical Controls 5 ข้อ:</strong> (1) Seller KYC Verification (บัตรประชาชน/สแกนใบหน้า), (2) Dynamic Payment Gateway API Integration, (3) Data Encryption at rest & in transit (PDPA compliance), (4) Audit Logging สำหรับสัญญา e-Contract, (5) AI Fraud Detection สำหรับคัดกรอง Fake Review และ Bot<br>
+                            <strong>Business Policies 5 ข้อ:</strong> (1) Buyer Protection Policy (Escrow Hold เงิน 7 วัน), (2) Transparent Terms & Conditions (Clickwrap), (3) Notice & Takedown Policy สำหรับสินค้าละเมิด/ปลอม, (4) PDPA Privacy Notice & Data Subject Right mechanism, (5) Ethical Seller Guidelines & Penalty Matrix
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Classroom Activities & Debate Modal -->
+    <div id="activityModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex justify-center items-center p-4">
+        <div class="bg-cardDark border border-borderSlate w-full max-w-3xl max-h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-borderSlate flex justify-between items-center bg-slate-900/80">
+                <h3 class="font-tech text-emeraldNeon text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-users-gear"></i> กิจกรรมในชั้นเรียน &amp; Mini Debate Rules
+                </h3>
+                <button onclick="closeModal('activityModal')" class="text-slate-400 hover:text-roseNeon text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-6 text-sm text-slate-200">
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-tealNeon text-base mb-2"><i class="fa-solid fa-mobile-screen-button"></i> กิจกรรม "กฎหมายกับชีวิตจริง" (10 Checklist)</h4>
+                    <p class="text-xs text-slate-300 mb-3">ให้นักศึกษาเปิดแอป Shopping ในมือถือตนเอง 1 แอป แล้วตรวจสอบตาม Checklist ต่อไปนี้:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">1. Terms &amp; Conditions (ค้นหาเจอหรือไม่)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">2. Privacy Policy (ระบุการเก็บข้อมูลอย่างไร)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">3. Payment Channels (มีระบบอะไรบ้าง)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">4. Refund Policy (เงื่อนไขการคืนเงิน)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">5. Seller Verification (รู้ตัวตนผู้ขายหรือไม่)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">6. Complaint Mechanism (ช่องทางร้องเรียน)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">7. Order ID / Transaction ID (หลักฐานธุรกรรม)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">8. Consumer Protection (ปุ่มขอคืนเงิน)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">9. Platform Liability Terms (ข้อจำกัดความรับผิด)</div>
+                        <div class="p-2 bg-slate-950 rounded border border-slate-800">10. Ethics Audit (มีอะไร "ถูกกฎหมาย แต่ไม่เป็นธรรม"?)</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-amberNeon text-base mb-2"><i class="fa-solid fa-comments"></i> Mini Debate Rules: ความรับผิดชอบของ Digital Platform</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mt-3">
+                        <div class="p-3 bg-slate-950 border border-slate-800 rounded-lg">
+                            <span class="font-bold text-roseNeon block mb-1">ฝ่าย A: Platform ไม่ควรรับผิดชอบสินค้าที่ Seller ขาย</span>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-400">
+                                <li>Platform เป็นเพียงสื่อกลางทางเทคโนโลยี (Intermediary)</li>
+                                <li>ร้านค้ามีจำนวนมาก ไม่สามารถตรวจได้ 100%</li>
+                                <li>การโยนภาระให้ Platform จะขัดขวางนวัตกรรม</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 bg-slate-950 border border-slate-800 rounded-lg">
+                            <span class="font-bold text-emeraldNeon block mb-1">ฝ่าย B: Platform ควรมีความรับผิดชอบต่อผู้บริโภค</span>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-400">
+                                <li>Platform ได้รับค่าธรรมเนียมและรายได้จากธุรกรรม</li>
+                                <li>Platform มี Data &amp; Control ในการคัดกรองร้านค้า</li>
+                                <li>หากไม่กำกับดูแล จะเกิดปัญหาต้มตุ๋นในวงกว้าง</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global State Trackers
+        let currentSlideIndex = 0;
+        let pollVotes = {
+            s1: { A: 12, B: 24, C: 45, D: 5 },
+            s2: { seller: 35, platform: 28, payment: 12, delivery: 8, consumer: 17 }
+        };
+        let userVotedS1 = null;
+        let userVotedS2 = null;
+        let checklistStates = {};
+
+        // Slides Master Database (35 Slides)
+        const slides = [
+            /* PART 1: INTRODUCTION TO E-COMMERCE (Slides 1-7) */
+            {
+                part: "PART 1",
+                chapter: "INTRODUCTION TO E-COMMERCE",
+                title: "Slide 1 — Title & Icebreaker",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 flex flex-col justify-center gap-4">
+                            <span class="font-tech text-tealNeon text-xs tracking-widest font-bold bg-tealNeon/10 border border-tealNeon/20 px-3 py-1 rounded-full w-fit">ITD461 : LAWS & ETHICS FOR IT</span>
+                            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight text-glow-cyan bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
+                                กฎหมายพาณิชย์อิเล็กทรอนิกส์และธุรกิจดิจิทัล
+                            </h1>
+                            <p class="text-sm sm:text-base text-slate-300 italic border-l-4 border-tealNeon pl-4 py-1">
+                                "เมื่อการซื้อขายเปลี่ยนจากหน้าร้านมาอยู่บนหน้าจอ กฎหมายต้องเปลี่ยนตามหรือไม่?"
+                            </p>
+                            <div class="text-xs sm:text-sm text-slate-400">
+                                <span class="font-bold text-emeraldNeon mr-2"><i class="fa-solid fa-bullseye"></i> Learning Outcomes:</span>
+                                เข้าใจโครงสร้าง E-Commerce, E-Contract, E-Signature, Payment Risk, Consumer Protection &amp; Platform Liability
+                            </div>
+                        </div>
+
+                        <!-- Icebreaker Vote Box -->
+                        <div class="lg:col-span-5 bg-slate-900/90 p-5 rounded-2xl border border-tealNeon/30 shadow-2xl flex flex-col gap-3">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                                <span class="font-tech text-amberNeon text-xs font-bold"><i class="fa-solid fa-vote-yea mr-1"></i> CLASS POLL (ก่อนเรียน)</span>
+                                <span class="text-[10px] text-slate-400">Vote &amp; See Results</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200 font-medium">
+                                ถ้าคุณกด "สั่งซื้อสินค้า" แล้วระบบขึ้นว่า <span class="text-emeraldNeon font-bold font-mono">"Order Confirmed"</span> คุณคิดว่า "สัญญาซื้อขาย" เกิดขึ้นแล้วหรือยัง?
+                            </p>
+                            <div id="poll-s1-container" class="space-y-2 text-xs">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 1",
+                chapter: "INTRODUCTION TO E-COMMERCE",
+                title: "Slide 2 — Why Does Digital Commerce Need Law?",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div class="space-y-1">
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-network-wired text-tealNeon"></i> Why Does Digital Commerce Need Law?
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-400">เปรียบเทียบห่วงโซ่การซื้อขายแบบเดิม VS Digital Commerce Ecosystem</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-3">
+                                <span class="text-amberNeon font-bold font-tech block border-b border-slate-800 pb-1">การซื้อขายแบบเดิม (Traditional)</span>
+                                <div class="flex items-center gap-2 text-slate-300 font-mono text-center justify-center p-3 bg-slate-950 rounded-lg">
+                                    Buyer <i class="fa-solid fa-arrow-right text-tealNeon"></i> ร้านค้า <i class="fa-solid fa-arrow-right text-tealNeon"></i> สินค้า <i class="fa-solid fa-arrow-right text-tealNeon"></i> เงิน
+                                </div>
+                                <p class="text-slate-400 text-xs">คู่สัญญาสองฝ่ายเห็นหน้ากัน มีตัวตนชัดเจน สินค้าตรวจสอบได้ทันที</p>
+                            </div>
+
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-tealNeon/30 space-y-3">
+                                <span class="text-tealNeon font-bold font-tech block border-b border-slate-800 pb-1">Digital Commerce (หลายผู้เกี่ยวข้อง)</span>
+                                <div class="text-[11px] text-slate-300 font-mono bg-slate-950 p-3 rounded-lg space-y-1 text-center">
+                                    Buyer → App/Web → Marketplace → Payment Gateway → Delivery → Data/Review
+                                </div>
+                                <p class="text-slate-400 text-xs">ผู้เกี่ยวข้องซับซ้อนขึ้น ไร้พรมแดน เกิดความเสี่ยงรูปแบบใหม่มากมาย</p>
+                            </div>
+                        </div>
+
+                        <!-- Activity Box -->
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-roseNeon/30 flex flex-col sm:flex-row justify-between items-center gap-3">
+                            <div class="space-y-1">
+                                <span class="text-roseNeon font-bold text-xs font-tech"><i class="fa-solid fa-triangle-exclamation"></i> Activity: "ใครควรรับผิด?"</span>
+                                <p class="text-xs text-slate-300">ลูกค้าซื้อโทรศัพท์ผ่าน Marketplace จ่ายเงินผ่านระบบ ร้านส่งโทรศัพท์ปลอม ใครควรรับผิดชอบ?</p>
+                            </div>
+                            <div id="poll-s2-container" class="flex flex-wrap gap-1.5 justify-end">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 1",
+                chapter: "INTRODUCTION TO E-COMMERCE",
+                title: "Slide 3 — What Is E-Commerce?",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">What Is E-Commerce?</h2>
+                            <p class="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed">
+                                <strong class="text-tealNeon">E-Commerce (Electronic Commerce)</strong> คือ การซื้อ ขาย หรือแลกเปลี่ยนสินค้าและบริการผ่านระบบอิเล็กทรอนิกส์ เช่น Website, Application หรือ Digital Platform
+                            </p>
+                            <div class="bg-slate-900/80 p-4 rounded-xl border-l-4 border-emeraldNeon text-xs sm:text-sm text-slate-300 space-y-2">
+                                <span class="font-bold text-emeraldNeon"><i class="fa-solid fa-landmark"></i> ETDA Framework Context:</span>
+                                <p>ETDA นิยามว่า E-Commerce เป็นส่วนหนึ่งของ Electronic Transaction ซึ่งครอบคลุมทั้งการค้า Digital Products, Physical Goods และ Digital Services</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/80 p-5 rounded-xl border border-borderSlate space-y-3">
+                            <h3 class="text-sm font-bold text-amberNeon font-tech"><i class="fa-solid fa-layer-group"></i> ตัวอย่าง E-Commerce ในชีวิตประจำวัน</h3>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800">🛍️ Online Marketplace</div>
+                                <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800">📱 Social Commerce</div>
+                                <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800">🍕 Food Delivery</div>
+                                <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800">🏨 Online Booking</div>
+                                <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800">🎮 Digital Goods / In-App</div>
+                                <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800">📺 Subscription Service</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 1",
+                chapter: "INTRODUCTION TO E-COMMERCE",
+                title: "Slide 4 — E-Commerce vs Electronic Transaction",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">E-Commerce VS Electronic Transaction</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">จุดที่นักศึกษา IT มักสับสนตามกรอบกฎหมายไทย (ETDA)</p>
+                        </div>
+
+                        <div class="overflow-x-auto my-auto border border-borderSlate rounded-xl shadow-2xl bg-slate-900/60">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[500px]">
+                                <thead>
+                                    <tr class="bg-slate-950 border-b border-borderSlate text-slate-200">
+                                        <th class="p-3 font-bold text-tealNeon">มิติ</th>
+                                        <th class="p-3 font-bold text-amberNeon">E-Commerce</th>
+                                        <th class="p-3 font-bold text-emeraldNeon">Electronic Transaction</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800 text-slate-300">
+                                    <tr>
+                                        <td class="p-3 font-semibold text-slate-200">ขอบเขต (Scope)</td>
+                                        <td class="p-3">เน้นเรื่อง "การพาณิชย์/การค้า"</td>
+                                        <td class="p-3 text-emeraldNeon font-semibold">ครอบคลุมกว้างกว่า (ธุรกรรมทุกประเภท)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-semibold text-slate-200">วัตถุประสงค์</td>
+                                        <td class="p-3">ซื้อขายสินค้าและบริการออนไลน์</td>
+                                        <td class="p-3">ธุรกรรมแพ่งและพาณิชย์ สัญญา การเงิน รัฐบาล</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-semibold text-slate-200">ความสัมพันธ์</td>
+                                        <td class="p-3 text-amberNeon font-semibold">เป็นส่วนหนึ่งของ E-Transaction</td>
+                                        <td class="p-3">เป็นกรอบกฎหมายใหญ่รองรับ E-Commerce</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-semibold text-slate-200">ตัวอย่าง</td>
+                                        <td class="p-3">Online Shopping, Marketplaces</td>
+                                        <td class="p-3">Online Banking, e-Tax, Digital Sign, e-Gov</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="p-3 bg-tealNeon/10 border border-tealNeon/30 rounded-xl text-xs text-slate-300 font-medium text-center">
+                            📌 จำง่ายๆ: <span class="text-amberNeon font-bold">E-Commerce = ซื้อขายออนไลน์</span> | <span class="text-emeraldNeon font-bold">E-Transaction = ธุรกรรมออนไลน์ทุกประเภท</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 1",
+                chapter: "INTRODUCTION TO E-COMMERCE",
+                title: "Slide 5 — Types of E-Commerce",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Types of E-Commerce Models</h2>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-auto text-xs">
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-tealNeon transition-all">
+                                <span class="font-tech text-tealNeon font-bold block text-sm">B2C</span>
+                                <span class="text-slate-300 font-semibold block">Business to Consumer</span>
+                                <span class="text-slate-400">ร้านค้าขายให้ผู้บริโภคทั่วไป</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-emeraldNeon transition-all">
+                                <span class="font-tech text-emeraldNeon font-bold block text-sm">B2B</span>
+                                <span class="text-slate-300 font-semibold block">Business to Business</span>
+                                <span class="text-slate-400">บริษัทขาย Software ERP ให้บริษัท</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-amberNeon transition-all">
+                                <span class="font-tech text-amberNeon font-bold block text-sm">C2C</span>
+                                <span class="text-slate-300 font-semibold block">Consumer to Consumer</span>
+                                <span class="text-slate-400">คนทั่วไปขายของมือสองให้เพื่อน</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-purpleNeon transition-all">
+                                <span class="font-tech text-purpleNeon font-bold block text-sm">C2B</span>
+                                <span class="text-slate-300 font-semibold block">Consumer to Business</span>
+                                <span class="text-slate-400">Freelancer ขายโลโก้ให้บริษัท</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-roseNeon transition-all">
+                                <span class="font-tech text-roseNeon font-bold block text-sm">B2G</span>
+                                <span class="text-slate-300 font-semibold block">Business to Government</span>
+                                <span class="text-slate-400">บริษัทส่งมอบระบบให้ภาครัฐ</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 hover:border-indigoNeon transition-all">
+                                <span class="font-tech text-indigoNeon font-bold block text-sm">G2C</span>
+                                <span class="text-slate-300 font-semibold block">Government to Citizen</span>
+                                <span class="text-slate-400">บริการ e-Service ภาครัฐ</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Interactive Matcher -->
+                        <div class="bg-slate-900/90 p-3.5 rounded-xl border border-borderSlate text-xs space-y-2">
+                            <span class="font-bold text-amberNeon"><i class="fa-solid fa-gamepad"></i> Class Quiz: นักศึกษาขาย iPhone มือสองให้เพื่อน = รูปแบบใด?</span>
+                            <div class="flex gap-2">
+                                <button onclick="checkAnswerS5('B2C')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">A. B2C</button>
+                                <button onclick="checkAnswerS5('C2C')" class="px-3 py-1 bg-slate-800 hover:bg-emeraldNeon text-slate-300 hover:text-slate-950 font-bold rounded">B. C2C</button>
+                                <button onclick="checkAnswerS5('C2B')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">C. C2B</button>
+                            </div>
+                            <div id="quiz-s5-feedback" class="text-xs font-semibold"></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 1",
+                chapter: "INTRODUCTION TO E-COMMERCE",
+                title: "Slide 6 — From Online Store to Digital Platform",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Platform Economy Evolution</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                E-Commerce ปัจจุบัน ไม่ได้มีเพียง "ร้านค้าเดี่ยวบนเว็บ" แต่เปลี่ยนเป็น <strong class="text-tealNeon">Platform Economy</strong> ที่มีสื่อกลางทำหน้าที่เชื่อมต่อ
+                            </p>
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-tealNeon/30 text-xs sm:text-sm space-y-2">
+                                <span class="font-bold text-tealNeon"><i class="fa-solid fa-gears"></i> บทบาทของ Digital Platform:</span>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                                    <li>เชื่อมผู้ซื้อและผู้ขาย (Matching)</li>
+                                    <li>จัดอันดับสินค้าและแสดง Reviews</li>
+                                    <li>รับชำระเงินและถือเงินแทน (Payment &amp; Escrow)</li>
+                                    <li>จัดการข้อร้องเรียนและระบบการคืนเงิน</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/80 p-5 rounded-xl border border-borderSlate text-center space-y-3">
+                            <div class="font-tech text-emeraldNeon font-bold text-lg">SELLER ↕ MARKETPLACE ↕ CONSUMER</div>
+                            <p class="text-xs text-slate-400">
+                                ตามแนวทาง ETDA: บริการสื่อกลางทางอิเล็กทรอนิกส์ที่เชื่อมผู้ประกอบการและผู้บริโภคให้เกิดธุรกรรมออนไลน์
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 1",
+                chapter: "INTRODUCTION TO E-COMMERCE",
+                title: "Slide 7 — Digital Platform = New Legal Challenge",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Digital Platform: ความท้าทายทางกฎหมายใหม่</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">กรอบกฎหมาย DPS (Digital Platform Services) โดย ETDA</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-roseNeon/30 space-y-2">
+                                <span class="font-bold text-roseNeon"><i class="fa-solid fa-circle-question"></i> คำถามชวนคิด:</span>
+                                <p class="text-slate-300 leading-relaxed">Marketplace ไม่ได้ผลิตสินค้าเอง แต่ถ้าผู้ขายโกงลูกค้า Platform ควรมีหน้าที่รับผิดชอบหรือไม่เพียงใด?</p>
+                            </div>
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-emeraldNeon/30 space-y-2">
+                                <span class="font-bold text-emeraldNeon"><i class="fa-solid fa-shield-cat"></i> กรอบกฎหมาย DPS (ETDA):</span>
+                                <p class="text-slate-300 leading-relaxed">เน้นย้ำความโปร่งใส (Transparency), การยืนยันตัวตนผู้ขาย (Seller Verification), มีระบบร้องเรียน และแจ้งเตือนลบสินค้าผิดกฎหมาย (Notice &amp; Action)</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            💡 พ.ร.ฎ. การประกอบธุรกิจบริการแพลตฟอร์มดิจิทัลฯ มุ่งคุ้มครองผู้ใช้บริการและสร้างความน่าเชื่อถือ
+                        </div>
+                    </div>
+                `
+            },
+
+            /* PART 2: ONLINE TRANSACTIONS (Slides 8-10) */
+            {
+                part: "PART 2",
+                chapter: "ONLINE TRANSACTIONS",
+                title: "Slide 8 — What Is an Electronic Transaction?",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">What Is an Electronic Transaction?</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 (และแก้ไขเพิ่มเติม)</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto text-xs">
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">🛒 ซื้อสินค้าออนไลน์</div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">🏨 จองโรงแรม / ตั๋ว</div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">📲 โอนเงินผ่าน PromptPay</div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">📝 กด "I Agree" Terms</div>
+                        </div>
+
+                        <div class="bg-slate-900/80 p-4 rounded-xl border-l-4 border-tealNeon text-xs sm:text-sm text-slate-300">
+                            <strong>หลักกฎหมายสำคัญ:</strong> ธุรกรรมทางแพ่งและพาณิชย์ที่ทำโดยใช้วิธีการทางอิเล็กทรอนิกส์ทั้งหมดหรือบางส่วน ให้มีผลผูกพันตามกฎหมาย ห้ามปฏิเสธความมีผลทางกฎหมายเพียงเพราะอยู่ในรูปอิเล็กทรอนิกส์
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 2",
+                chapter: "ONLINE TRANSACTIONS",
+                title: "Slide 9 — Electronic Data Is Not 'Nothing'",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">ข้อมูลอิเล็กทรอนิกส์ ไม่ใช่ "ความว่างเปล่า"</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                กฎหมายรับรอง <strong class="text-tealNeon">"ความทัดเทียมกันระหว่างกระดาษและข้อมูลอิเล็กทรอนิกส์" (Functional Equivalence)</strong>
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 text-xs">
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">✉️ Email / Chat Log</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">📄 PDF / Digital Doc</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">🗄️ System Log</div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/90 p-4 rounded-xl border border-amberNeon/30 text-xs space-y-2">
+                            <span class="font-bold text-amberNeon"><i class="fa-solid fa-comments"></i> Activity: Chat Agreement</span>
+                            <div class="bg-slate-950 p-2.5 rounded font-mono text-[11px] space-y-1">
+                                <p class="text-slate-400">Seller: "ตกลงขาย Laptop 25,000 บาท ส่งวันศุกร์"</p>
+                                <p class="text-emeraldNeon">Buyer: "ตกลงครับ"</p>
+                            </div>
+                            <p class="text-slate-300">ถาม: ข้อความ Chat นี้เป็นหลักฐานการตกลงซื้อขายได้หรือไม่?</p>
+                            <button onclick="revealS9Analysis()" class="w-full py-1.5 bg-amberNeon text-slate-950 font-bold rounded">คลิกเฉลยข้อกฎหมาย</button>
+                            <div id="s9-analysis" class="hidden text-[11px] text-slate-300 bg-slate-950 p-2 rounded">
+                                ✅ เป็นหลักฐานได้! เข้าข่ายข้อมูลอิเล็กทรอนิกส์ที่ระบุตัวตนและแสดงเจตนาตกลงกันตามกฎหมาย
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 2",
+                chapter: "ONLINE TRANSACTIONS",
+                title: "Slide 10 — Digital Evidence in E-Commerce",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Digital Evidence Chain (ห่วงโซ่พยานหลักฐาน)</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">เมื่อเกิดข้อพิพาท อย่าดูเฉพาะใบเสร็จกระดาษ ให้พิจารณา Evidence Chain ทั้งหมด</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-2 my-auto text-xs font-mono">
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">1. Advertisement</span> <i class="fa-solid fa-arrow-right text-tealNeon"></i>
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">2. Chat Log</span> <i class="fa-solid fa-arrow-right text-tealNeon"></i>
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">3. Order Confirmation</span> <i class="fa-solid fa-arrow-right text-tealNeon"></i>
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">4. Payment Slip</span> <i class="fa-solid fa-arrow-right text-tealNeon"></i>
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">5. Tracking No.</span>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-emeraldNeon/30 text-xs text-slate-300">
+                            <strong>หลักการชั่งน้ำหนักพยานหลักฐาน (ETDA):</strong> ดูความน่าเชื่อถือของวิธีการสร้าง เก็บ หรือสื่อสารข้อมูลอิเล็กทรอนิกส์ ความสมบูรณ์ของข้อความ และการระบุตัวผู้ส่ง
+                        </div>
+                    </div>
+                `
+            },
+
+            /* PART 3: ELECTRONIC CONTRACT (Slides 11-17) */
+            {
+                part: "PART 3",
+                chapter: "ELECTRONIC CONTRACT",
+                title: "Slide 11 — What Is an Electronic Contract?",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">What Is an Electronic Contract?</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                <strong class="text-tealNeon">Electronic Contract (E-Contract)</strong> คือ สัญญาที่จัดทำ ตกลง หรือดำเนินการผ่านข้อมูลอิเล็กทรอนิกส์ โดยคำเสนอและคำสนองกระทำผ่านระบบดิจิทัล
+                            </p>
+                            <div class="bg-slate-900/80 p-4 rounded-xl border-l-4 border-amberNeon text-xs sm:text-sm text-slate-300">
+                                ⚠️ สิ่งสำคัญ: E-Contract <strong class="text-amberNeon">ไม่จำเป็นต้องเป็นเอกสาร PDF ที่มีลายเซ็นเสมอไป</strong> การกดปุ่ม "I Agree" หรือกดยืนยันสั่งซื้อก็สร้างสัญญาได้
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+                            <span class="font-bold text-tealNeon block border-b border-slate-800 pb-1">ตัวอย่าง E-Contract</span>
+                            <div class="p-2 bg-slate-950 rounded">☑️ Clickwrap Terms Accept</div>
+                            <div class="p-2 bg-slate-950 rounded">💳 Cloud Subscription Agreement</div>
+                            <div class="p-2 bg-slate-950 rounded">📄 Digital License Agreement</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 3",
+                chapter: "ELECTRONIC CONTRACT",
+                title: "Slide 12 — How Can an Online Contract Be Formed?",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-3">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">ขั้นตอนการเกิดสัญญาออนไลน์ (7 Steps)</h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-7 gap-1.5 my-auto text-[10px] sm:text-xs text-center font-mono">
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">1. Seller เสนอสินค้า</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">2. Buyer เลือกสินค้า</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">3. Add to Cart</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">4. Checkout</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">5. Accept Terms</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">6. Payment</div>
+                            <div class="p-2 bg-tealNeon/20 border border-tealNeon text-tealNeon font-bold rounded">7. Confirm System</div>
+                        </div>
+
+                        <div class="bg-slate-900/80 p-3.5 rounded-xl border border-roseNeon/30 text-xs text-slate-300">
+                            <strong>จุดระวังข้อกฎหมาย:</strong> การกดปุ่มไม่ได้แปลว่าสัญญาเกิด ณ จุดเดียวกันเสมอ ต้องพิจารณาเงื่อนไขใน Terms &amp; Conditions ว่ากำหนดให้สัญญาเกิดเมื่อ "กดชำระเงิน" หรือ "เมื่อระบบส่ง Confirm Email"
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 3",
+                chapter: "ELECTRONIC CONTRACT",
+                title: "Slide 13 — Clickwrap vs Browsewrap",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Clickwrap VS Browsewrap Agreement</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-emeraldNeon/40 space-y-2">
+                                <span class="font-bold text-emeraldNeon font-tech block text-base"><i class="fa-solid fa-square-check"></i> Clickwrap Agreement</span>
+                                <p class="text-slate-300 leading-relaxed">ผู้ใช้ต้องทำกริยากดติ๊กถูก ☑ "I Agree to Terms" ก่อนดำเนินการต่อ</p>
+                                <div class="p-2 bg-slate-950 rounded text-emeraldNeon font-semibold">ข้อดี: หลักฐานการแสดงเจตนาชัดเจน มีน้ำหนักในศาลสูงมาก</div>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-roseNeon/40 space-y-2">
+                                <span class="font-bold text-roseNeon font-tech block text-base"><i class="fa-solid fa-link"></i> Browsewrap Agreement</span>
+                                <p class="text-slate-300 leading-relaxed">ข้อตกลงซ่อนอยู่ท้ายเว็บ เช่น "By using this site, you agree to terms..." โดยผู้ใช้ไม่ได้กดอะไร</p>
+                                <div class="p-2 bg-slate-950 rounded text-roseNeon font-semibold">ข้อเสีย: พิสูจน์เจตนายาก ศาลมักมองว่าผู้ใช้ไม่รับรู้ข้อตกลง</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-tealNeon/10 border border-tealNeon/30 rounded-xl text-xs text-slate-300 text-center font-medium">
+                            💡 สำหรับ Developer: ควรออกแบบระบบเป็น <span class="text-emeraldNeon font-bold">Clickwrap</span> เสมอ เพื่อคุ้มครองทางกฎหมาย
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 3",
+                chapter: "ELECTRONIC CONTRACT",
+                title: "Slide 14 — E-Signature Concepts",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Electronic Signature (ลายมือชื่ออิเล็กทรอนิกส์)</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                หมายถึง อักษร อักขระ ตัวเลข เสียง หรือสัญลักษณ์อื่นใดที่สร้างขึ้นในรูปแบบอิเล็กทรอนิกส์ซึ่งนำมารวมไว้กับข้อมูลอิเล็กทรอนิกส์ เพื่อแสดงความสัมพันธ์ระหว่างบุคคลกับข้อมูล และแสดงเจตนาในการยอมรับข้อความ
+                            </p>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-tealNeon/30 text-xs text-slate-300">
+                                <strong>องค์ประกอบสำคัญ 2 ประการ (ETDA):</strong><br>
+                                1. สามารถระบุตัวตนผู้ลงนามได้ (Identification)<br>
+                                2. แสดงเจตนาของผู้ลงนามต่อข้อความนั้น (Intent)
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-xs space-y-2">
+                            <span class="font-bold text-amberNeon">ตัวอย่างรูปแบบ E-Signature</span>
+                            <div class="p-2 bg-slate-950 rounded">✍️ พิมพ์ชื่อท้าย Email</div>
+                            <div class="p-2 bg-slate-950 rounded">🖼️ แนบภาพถ่ายลายมือชื่อ</div>
+                            <div class="p-2 bg-slate-950 rounded">🖊️ ใช้ Stylus วาดบนแท็บเล็ต</div>
+                            <div class="p-2 bg-slate-950 rounded">☑️ คลิก Checkbox ยอมรับสัญญา</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 3",
+                chapter: "ELECTRONIC CONTRACT",
+                title: "Slide 15 — 3 Levels of Electronic Signature",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">3 Levels of Electronic Signature (ETDA)</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">แบ่งตามระดับความน่าเชื่อถือทางเทคโนโลยีและกฎหมาย</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-auto text-xs">
+                            <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-700 space-y-2">
+                                <span class="font-tech text-tealNeon font-bold block text-sm">Level 1: ทั่วไป</span>
+                                <p class="text-slate-300">การพิมพ์ชื่อ, Checkbox, Stylus draw ความน่าเชื่อถือพื้นฐาน เหมาะกับงานทั่วไป</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-xl border border-emeraldNeon/50 space-y-2">
+                                <span class="font-tech text-emeraldNeon font-bold block text-sm">Level 2: Reliable Signature</span>
+                                <p class="text-slate-300">ลายมือชื่ออิเล็กทรอนิกส์ที่เชื่อถือได้ ใช้เทคโนโลยีตรวจจับการเปลี่ยนแปลงข้อมูล</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-xl border border-purpleNeon space-y-2">
+                                <span class="font-tech text-purpleNeon font-bold block text-sm">Level 3: Certificate-based</span>
+                                <p class="text-slate-300">Digital Signature ที่ใช้ Certificate จาก Certification Authority (CA) ข้อกฎหมายสันนิษฐานว่าเป็นของจริง</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            📌 ควรเลือกระดับ E-Signature ให้เหมาะสมกับมูลค่าและความเสี่ยงของธุรกรรม
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 3",
+                chapter: "ELECTRONIC CONTRACT",
+                title: "Slide 16 — Electronic Signature ≠ Digital Signature",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">E-Signature VS Digital Signature</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-tealNeon/30 space-y-2">
+                                <span class="font-bold text-tealNeon font-tech block text-base">Electronic Signature</span>
+                                <p class="text-slate-300">เป็น <strong class="text-white">แนวคิดทางกฎหมาย (Legal Concept)</strong> ครอบคลุมทุกสัญลักษณ์ที่ใช้แสดงเจตนายอมรับเอกสาร</p>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-purpleNeon/40 space-y-2">
+                                <span class="font-bold text-purpleNeon font-tech block text-base">Digital Signature</span>
+                                <p class="text-slate-300">เป็น <strong class="text-white">เทคโนโลยีทางเทคนิค (Technical Concept)</strong> ที่ใช้ Cryptography (PKI - Public/Private Key) เพื่อรับประกัน Integrity &amp; Non-repudiation</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-purpleNeon/10 border border-purpleNeon/30 rounded-xl text-xs text-slate-300 text-center font-medium">
+                            🔐 Digital Signature เป็นสับเซตของ Electronic Signature ที่มีความน่าเชื่อถือทางเทคโนโลยีสูงสุด
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 3",
+                chapter: "ELECTRONIC CONTRACT",
+                title: "Slide 17 — Case: 'I Didn't Agree!'",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-6 space-y-3 bg-slate-900/80 p-4 rounded-xl border border-roseNeon/30">
+                            <span class="font-bold text-roseNeon text-xs font-tech"><i class="fa-solid fa-gavel"></i> CASE SCENARIO</span>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                บริษัท A ส่ง Online Contract ให้ลูกค้า ลูกค้ากด "Accept" ชำระเงินใช้งาน แต่ภายหลังลูกค้าบอกว่า <strong class="text-roseNeon">"ผมไม่ได้เป็นคนกดปฏิเสธชำระเงิน"</strong>
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-3 bg-slate-900/90 p-4 rounded-xl border border-emeraldNeon/30 text-xs">
+                            <span class="font-bold text-emeraldNeon font-tech"><i class="fa-solid fa-code"></i> Developer Evidence Checklist</span>
+                            <p class="text-slate-300">วิศวกรระบบต้องออกแบบ Audit Trail เก็บหลักฐานดังนี้:</p>
+                            <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">📌 User Account / Identity</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">🌐 IP Address &amp; Device Info</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">⏰ Timestamp Log</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">🔑 OTP Verification Log</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">📄 Contract Version ID</div>
+                                <div class="p-2 bg-slate-950 rounded border border-slate-800">🔐 Database Checksum</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* PART 4: ONLINE PAYMENT (Slides 18-23) */
+            {
+                part: "PART 4",
+                chapter: "ONLINE PAYMENT",
+                title: "Slide 18 — Online Payment Ecosystem",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Online Payment Ecosystem</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">โครงสร้างพื้นฐานการชำระเงินดิจิทัลตามกำกับของธนาคารแห่งประเทศไทย (BOT)</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto text-xs">
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">💳 Credit / Debit Card</div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">📲 PromptPay / Thai QR</div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">👛 e-Wallet (TrueMoney/ShopeePay)</div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 text-center">⏳ Buy Now Pay Later (BNPL)</div>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-tealNeon/30 text-xs text-slate-300">
+                            <strong>ธปท. มุ่งเน้น:</strong> ความสะดวก รวดเร็ว ปลอดภัย และการทำงานร่วมกันได้ (Interoperability) ระหว่างสถาบันการเงิน
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 4",
+                chapter: "ONLINE PAYMENT",
+                title: "Slide 19 — How Does Online Payment Work?",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">กลไกการชำระเงินผ่าน QR Code Flow</h2>
+
+                        <div class="flex flex-wrap items-center justify-center gap-2 my-auto text-xs font-mono">
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">Customer App</span> <i class="fa-solid fa-arrow-right text-tealNeon"></i>
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">Scan QR</span> <i class="fa-solid fa-arrow-right text-tealNeon"></i>
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">Verify Account Name</span> <i class="fa-solid fa-arrow-right text-tealNeon"></i>
+                            <span class="p-2 bg-slate-900 border border-slate-700 rounded">Confirm Payment</span> <i class="fa-solid fa-arrow-right text-tealNeon"></i>
+                            <span class="p-2 bg-emeraldNeon/20 border border-emeraldNeon text-emeraldNeon font-bold rounded">Merchant Bank</span>
+                        </div>
+
+                        <div class="p-3 bg-roseNeon/10 border border-roseNeon/30 rounded-xl text-xs text-slate-300">
+                            ⚠️ <strong>จุดสำคัญทางกฎหมายและความปลอดภัย:</strong> ก่อนกด Confirm ลูกค้าต้องตรวจสอบเสมอว่า "เงินกำลังจะโอนไปหาใคร?"
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 4",
+                chapter: "ONLINE PAYMENT",
+                title: "Slide 20 — Thai QR Payment & Risks",
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 h-full items-center text-xs sm:text-sm">
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-emeraldNeon/30 space-y-2">
+                            <span class="font-bold text-emeraldNeon font-tech block text-base"><i class="fa-solid fa-circle-check"></i> ประโยชน์ของ Thai QR</span>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                                <li>มาตรฐานเดียวทุกธนาคาร (Interoperable)</li>
+                                <li>ลดต้นทุนการจัดการเงินสด</li>
+                                <li>มี Digital Record ตรวจสอบย้อนหลังได้</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-roseNeon/30 space-y-2">
+                            <span class="font-bold text-roseNeon font-tech block text-base"><i class="fa-solid fa-triangle-exclamation"></i> ความเสี่ยงภัยไซเบอร์</span>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                                <li>Fake QR Code (QR ปลอมติดทับ)</li>
+                                <li>Quishing (Phishing ผ่าน QR Code)</li>
+                                <li>สลิปโอนเงินปลอม (Fake Slip)</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 4",
+                chapter: "ONLINE PAYMENT",
+                title: "Slide 21 — Case: Fake QR Code",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-amberNeon/30 text-xs sm:text-sm space-y-1">
+                            <span class="font-bold text-amberNeon font-tech"><i class="fa-solid fa-mask"></i> SCENARIO: Fake QR Code ทับป้ายร้าน</span>
+                            <p class="text-slate-300">คนร้ายแอบเอา QR บัญชีตนเองไปติดทับหน้าร้านกาแฟ ลูกค้าสแกนโอนเงินไปเข้าบัญชีคนร้าย ร้านไม่ได้เงิน</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-auto text-xs">
+                            <div class="p-2.5 bg-slate-950 rounded border border-slate-800"><strong class="text-tealNeon block">Customer:</strong> ตรวจชื่อผู้รับก่อนโอน</div>
+                            <div class="p-2.5 bg-slate-950 rounded border border-slate-800"><strong class="text-amberNeon block">Merchant:</strong> ตรวจเช็กป้าย QR สม่ำเสมอ</div>
+                            <div class="p-2.5 bg-slate-950 rounded border border-slate-800"><strong class="text-emeraldNeon block">Bank:</strong> มี Notification เงินเข้าจริง</div>
+                            <div class="p-2.5 bg-slate-950 rounded border border-slate-800"><strong class="text-roseNeon block">Police:</strong> ดำเนินคดีฉ้อโกงกับม้า/คนร้าย</div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            ร้านค้าไม่สามารถเรียกร้องให้ลูกค้าจ่ายซ้ำได้หากเป็นความประมาทของร้านในการดูแลป้าย QR หน้าร้าน
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 4",
+                chapter: "ONLINE PAYMENT",
+                title: "Slide 22 — Payment Confirmation Is Not Just a Screenshot",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">อย่าเชื่อ Screenshot สลิปเพียงอย่างเดียว!</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                ข้อผิดพลาดพบบ่อยของร้านค้าออนไลน์คือเห็นภาพสลิปแล้วส่งสินค้าทันที โดยไม่ตรวจสอบยอดเงินเข้าจริงผ่าน Bank System API
+                            </p>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-roseNeon/30 text-xs text-slate-300 space-y-1">
+                                <span class="font-bold text-roseNeon"><i class="fa-solid fa-ban"></i> ความเสี่ยงจากสลิปปลอม:</span>
+                                <p>ภาพตัดต่อสลิป, ใช้สลิปรายการเก่าสวมรอย, ปลอมสลิปผ่าน Web App Generator</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/90 p-4 rounded-xl border border-emeraldNeon/30 text-xs space-y-2">
+                            <span class="font-bold text-emeraldNeon font-tech"><i class="fa-solid fa-clipboard-check"></i> Merchant Best Practices Checklist</span>
+                            <div class="space-y-1.5 text-slate-300">
+                                <label class="flex items-center gap-2"><input type="checkbox" class="rounded"> ตรวจสอบยอดเงินเข้าจาก Bank App หน้าร้าน</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="rounded"> ใช้ Slip Verification API สแกน Mini-QR</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="rounded"> ตรวจสอบวันเวลาและชื่อผู้โอนตรงกัน</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="rounded"> ตั้งค่า SMS / Push Alert แจ้งเงินเข้า</label>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 4",
+                chapter: "ONLINE PAYMENT",
+                title: "Slide 23 — Cross-Border Digital Payment",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Cross-Border Digital Payment</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">การชำระเงินข้ามแดน (ไทย ↔ มาเลเซีย, เวียดนาม, จีน) ตามนโยบาย ธปท.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-tealNeon/30 space-y-2">
+                                <span class="font-bold text-tealNeon"><i class="fa-solid fa-globe"></i> ข้อดีของการเชื่อมโยง QR ข้ามประเทศ</span>
+                                <p class="text-slate-300">ช่วยให้นักท่องเที่ยวและผู้ค้าซื้อขายได้ทันที ลดค่าธรรมเนียมแลกเปลี่ยนเงิน</p>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-amberNeon/30 space-y-2">
+                                <span class="font-bold text-amberNeon"><i class="fa-solid fa-scale-balanced"></i> ประเด็นท้าทายทางกฎหมาย</span>
+                                <p class="text-slate-300">เขตอำนาจศาล (Jurisdiction), อัตราแลกเปลี่ยน, ภาษี E-Service ข้ามแดน และการคุ้มครองผู้บริโภคกรณีถูกโกง</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            ผู้ซื้อสินค้าข้ามแดนต้องตระหนักถึงข้อจำกัดการคุ้มครองผู้บริโภคข้ามเขตอำนาจศาล
+                        </div>
+                    </div>
+                `
+            },
+
+            /* PART 5: CONSUMER PROTECTION (Slides 24-35) */
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 24 — Who Is a Consumer?",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">นิยาม "ผู้บริโภค" ในธุรกิจดิจิทัล</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                ผู้บริโภคไม่ได้สูญเสียสิทธิตามกฎหมายเมื่อเปลี่ยนจากการซื้อหน้าร้านมาเป็นการซื้อออนไลน์ สคบ. กำกับดูแลการคุ้มครองผู้บริโภคใน E-Commerce อย่างเคร่งครัด
+                            </p>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border-l-4 border-emeraldNeon text-xs text-slate-300">
+                                <strong>หลักการสำคัญ:</strong> สิทธิพื้นฐานตาม พ.ร.บ. คุ้มครองผู้บริโภค และ พ.ร.บ. ขายตรงและตลาดแบบตรง ยังคงคุ้มครองธุรกรรมออนไลน์
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/80 p-4 rounded-xl border border-borderSlate text-xs space-y-2">
+                            <span class="font-bold text-emeraldNeon">สำนักงานคณะกรรมการคุ้มครองผู้บริโภค (สคบ.)</span>
+                            <p class="text-slate-400">กำกับดูแลโฆษณา สัญญา และการขายตรง/ตลาดแบบตรงในโลกออนไลน์</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 25 — 5 Basic Consumer Rights",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">5 สิทธิพื้นฐานของผู้บริโภค (สคบ.)</h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 my-auto text-xs text-center">
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                                <span class="text-tealNeon font-bold block mb-1">1. Information</span>
+                                <span class="text-slate-300">สิทธิได้รับข่าวสารถูกต้องเพียงพอ</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                                <span class="text-emeraldNeon font-bold block mb-1">2. Choose</span>
+                                <span class="text-slate-300">สิทธิเลือกซื้ออิสระไม่ถูกบังคับ</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                                <span class="text-amberNeon font-bold block mb-1">3. Safety</span>
+                                <span class="text-slate-300">สิทธิได้รับความปลอดภัยจากสินค้า</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                                <span class="text-purpleNeon font-bold block mb-1">4. Fair Contract</span>
+                                <span class="text-slate-300">สิทธิได้รับความเป็นธรรมในสัญญา</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+                                <span class="text-roseNeon font-bold block mb-1">5. Compensation</span>
+                                <span class="text-slate-300">สิทธิได้รับการพิจารณาชดเชย</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            ร้านค้าออนไลน์ที่ไม่เปิดเผยข้อมูลราคาสินค้าหรือรายละเอียด ถือเป็นความผิดตามกฎหมาย
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 26 — Right to Information",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Right to Information (สิทธิเปิดเผยข้อมูล)</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                ผู้ขายออนไลน์ต้องเปิดเผยข้อมูลสินค้า ราคา ค่าจัดส่ง สภาพสินค้า นโยบายเปลี่ยนคืน และตัวตนผู้ขายอย่างชัดเจน
+                            </p>
+                            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-amberNeon/30 text-xs text-slate-300 space-y-1">
+                                <span class="font-bold text-amberNeon"><i class="fa-solid fa-triangle-exclamation"></i> กรณีภาพหลอกตา:</span>
+                                <p>ภาพโฆษณาเป็น iPhone Pro Max แต่ตัวหนังสือเล็กๆ เขียนว่า "เคสโทรศัพท์" ถือว่าทำให้ผู้บริโภคเข้าใจผิดในสาระสำคัญ!</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-900/80 p-4 rounded-xl border border-borderSlate text-xs space-y-2">
+                            <span class="font-bold text-tealNeon">ข้อมูลที่ร้านค้าต้องระบุ</span>
+                            <div class="grid grid-cols-2 gap-1.5 text-slate-300">
+                                <div class="p-1.5 bg-slate-950 rounded">🏷️ ราคาสินค้าชัดเจน</div>
+                                <div class="p-1.5 bg-slate-950 rounded">📦 ค่าจัดส่ง / เวลาส่ง</div>
+                                <div class="p-1.5 bg-slate-950 rounded">📞 ช่องทางติดต่อร้าน</div>
+                                <div class="p-1.5 bg-slate-950 rounded">🔄 นโยบายคืนเงิน</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 27 — Misleading Advertising",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">โฆษณาเกินจริงและเท็จ (Misleading Ads)</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-roseNeon/30 space-y-2">
+                                <span class="font-bold text-roseNeon"><i class="fa-solid fa-ban"></i> ตัวอย่างการโฆษณาผิดกฎหมาย</span>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                                    <li>"ลด 90% วันนี้เท่านั้น!" (แต่ตั้งราคาปกติสูงเกินจริงก่อนลด)</li>
+                                    <li>"ของแท้ 100%" (แต่ส่งของก๊อปเกรด A)</li>
+                                    <li>ใช้ภาพตัดต่อรีวิวปลอม (Fake Reviews)</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-amberNeon/30 space-y-2">
+                                <span class="font-bold text-amberNeon"><i class="fa-solid fa-scale-unbalanced"></i> ผลทางกฎหมาย &amp; จริยธรรม</span>
+                                <p class="text-slate-300">ผิด พ.ร.บ. คุ้มครองผู้บริโภค / ฉ้อโกงประชาชน / ผิด พ.ร.บ.คอมพิวเตอร์ (นำเข้าข้อมูลเท็จ) และขัดจริยธรรมการค้า</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            Law ≠ Ethics: แม้บางเทคนิคเลี่ยงกฎหมายได้ แต่ไม่ควรทำเพราะขัดจริยธรรม
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 28 — Product Not as Advertised",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-6 space-y-3 bg-slate-900/80 p-4 rounded-xl border border-roseNeon/30">
+                            <span class="font-bold text-roseNeon text-xs font-tech"><i class="fa-solid fa-laptop"></i> CASE: สั่ง Laptop 16GB ได้ 8GB</span>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                ลูกค้าสั่ง Laptop RAM 16GB ได้รับ RAM 8GB ผู้ขายปฏิเสธคืนเงิน อ้าง <strong class="text-roseNeon">"รุ่นเดียวกัน สเปกใกล้เคียง ใช้งานได้เหมือนกัน"</strong>
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-3 bg-slate-900/90 p-4 rounded-xl border border-emeraldNeon/30 text-xs">
+                            <span class="font-bold text-emeraldNeon font-tech"><i class="fa-solid fa-shield-halved"></i> สิทธิและการแก้ไข</span>
+                            <p class="text-slate-300">ถือเป็นกรณีส่งมอบสินค้าไม่ถูกต้องตามสัญญา (Non-conformity):</p>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                                <li>ผู้บริโภคมีสิทธิปฏิเสธรับสินค้าและขอเงินคืนเต็มจำนวน</li>
+                                <li>ผู้ขายต้องรับผิดชอบค่าใช้จ่ายในการส่งคืนทั้งหมด</li>
+                                <li>Platform มีหน้าที่ระงับการจ่ายเงินให้ผู้ขายจนกว่าจะคลี่คลาย</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 29 — Right to Cancel / Return",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">สิทธิในการเลิกสัญญาและคืนสินค้า (Cooling-off Period)</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">กฎหมายขายตรงและตลาดแบบตรง พ.ศ. 2545</p>
+                        </div>
+
+                        <div class="bg-slate-900/80 p-4 rounded-xl border border-emeraldNeon/30 text-xs sm:text-sm space-y-2">
+                            <span class="font-bold text-emeraldNeon"><i class="fa-solid fa-clock-rotate-left"></i> สิทธิเลิกสัญญาภายใน 7 วัน:</span>
+                            <p class="text-slate-300 leading-relaxed">
+                                ในการซื้อขายแบบตลาดแบบตรง ผู้บริโภคมีสิทธิบอกเลิกสัญญาได้ภายใน <strong class="text-emeraldNeon">7 วัน</strong> นับแต่วันที่ได้รับสินค้า โดยไม่ต้องระบุเหตุผลและได้รับเงินคืนเต็มจำนวน (เว้นแต่สินค้าประเภทเฉพาะตามกฎหมาย)
+                            </p>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            ⚠️ ร้านค้าออนไลน์ที่เขียนป้าย "ซื้อแล้วไม่รับคืนทุกกรณี" อาจถือเป็นข้อสัญญาที่ไม่เป็นธรรมและไม่มีผลบังคับตามกฎหมาย
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 30 — Consumer Protection in Digital Platforms",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">การออกแบบระบบคุ้มครองผู้บริโภคบน Platform</h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto text-xs">
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-tealNeon/30 space-y-1">
+                                <span class="font-bold text-tealNeon block">Before Purchase</span>
+                                <p class="text-slate-300">KYC ผู้ขาย, แสดงคะแนน รีวิว ราคา และรายละเอียดสินค้าครบถ้วน</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-amberNeon/30 space-y-1">
+                                <span class="font-bold text-amberNeon block">During Purchase</span>
+                                <p class="text-slate-300">ใช้ระบบ Escrow Account ถือเงินไว้จนกว่าลูกค้าจะได้รับของถูกต้อง</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-emeraldNeon/30 space-y-1">
+                                <span class="font-bold text-emeraldNeon block">After Purchase</span>
+                                <p class="text-slate-300">มีระบบ Tracking, ปุ่มกดขอคืนเงิน (Refund/Return) และ Dispute Resolution</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            กฎหมาย DPS กำหนดให้ Platform ต้องมีความโปร่งใสและมีช่องทางร้องเรียนที่ชัดเจน
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 31 — Platform Responsibility Analysis",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center h-full">
+                        <div class="lg:col-span-6 space-y-3 bg-slate-900/80 p-4 rounded-xl border border-amberNeon/30">
+                            <span class="font-bold text-amberNeon text-xs font-tech"><i class="fa-solid fa-building-circle-exclamation"></i> คำกล่าวอ้างยอดฮิต</span>
+                            <p class="text-xl font-bold text-white italic">"เราเป็นแค่ Platform ตัวกลาง ไม่เกี่ยวข้องกับสินค้า!"</p>
+                            <p class="text-xs text-slate-300">คำกล่าวอ้างนี้เพียงพอตามกฎหมายและจริยธรรมหรือไม่?</p>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-3 bg-slate-900/90 p-4 rounded-xl border border-tealNeon/30 text-xs">
+                            <span class="font-bold text-tealNeon font-tech"><i class="fa-solid fa-scale-balanced"></i> มุมมองกฎหมายใหม่</span>
+                            <p class="text-slate-300 leading-relaxed">
+                                Platform แม้ไม่ใช่ผู้ขายโดยตรง แต่หากได้รับประโยชน์จากค่าธรรมเนียม มีอำนาจควบคุม และมีส่วนแนะนำสินค้า หากนิ่งเฉยเมื่อทราบว่ามีการโกง จะต้องร่วมรับผิดชอบตามกรอบ Notice &amp; Takedown และ DPS Framework
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 32 — Legal Ecosystem of Digital Business",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-3">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">9 กฎหมายที่เกี่ยวข้องกับธุรกิจดิจิทัล</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Digital Business ไม่ได้มีกฎหมายเพียงฉบับเดียว!</p>
+                        </div>
+
+                        <div class="grid grid-cols-3 sm:grid-cols-3 gap-2 my-auto text-[11px]">
+                            <div class="p-2 bg-slate-900/80 rounded border border-tealNeon/30 text-tealNeon font-semibold">1. Electronic Transactions</div>
+                            <div class="p-2 bg-slate-900/80 rounded border border-emeraldNeon/30 text-emeraldNeon font-semibold">2. Consumer Protection</div>
+                            <div class="p-2 bg-slate-900/80 rounded border border-amberNeon/30 text-amberNeon font-semibold">3. Direct Sales &amp; Marketing</div>
+                            <div class="p-2 bg-slate-900/80 rounded border border-purpleNeon/30 text-purpleNeon font-semibold">4. Digital Platform Services</div>
+                            <div class="p-2 bg-slate-900/80 rounded border border-roseNeon/30 text-roseNeon font-semibold">5. PDPA (Data Protection)</div>
+                            <div class="p-2 bg-slate-900/80 rounded border border-indigoNeon/30 text-indigoNeon font-semibold">6. Computer Crimes Act</div>
+                            <div class="p-2 bg-slate-900/80 rounded border border-tealNeon/30 text-tealNeon font-semibold">7. Payment Systems Act</div>
+                            <div class="p-2 bg-slate-900/80 rounded border border-emeraldNeon/30 text-emeraldNeon font-semibold">8. Intellectual Property</div>
+                            <div class="p-2 bg-slate-900/80 rounded border border-amberNeon/30 text-amberNeon font-semibold">9. Tax &amp; e-Revenue Law</div>
+                        </div>
+
+                        <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            💡 Developer &amp; Entrepreneur ต้องมองภาพรวมความเชื่อมโยงของกฎหมายทั้ง 9 ฉบับนี้
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 33 — Law + Ethics Analysis",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-4">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Law + Ethics: สถานการณ์ราคาสินค้าผิดพลาด</h2>
+
+                        <div class="bg-slate-900/80 p-3.5 rounded-xl border border-amberNeon/30 text-xs space-y-1">
+                            <span class="font-bold text-amberNeon"><i class="fa-solid fa-bug"></i> Pricing Glitch Scenario:</span>
+                            <p class="text-slate-200">ร้านค้าตั้งราคาผิดจาก 20,000 บาท เป็น 20 บาท ลูกค้ากดซื้อและระบบยิง Confirm อัตโนมัติ ร้านควรทำอย่างไร?</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 my-auto text-xs">
+                            <div class="p-3 bg-slate-950 rounded border border-slate-800">
+                                <span class="font-bold text-tealNeon block mb-1">Level 1: Legal</span>
+                                <span class="text-slate-300">สัญญาเป็นลาภมิควรได้ หรือสำคัญผิดในสาระสำคัญ ยกเลิกได้ตามกฎหมาย</span>
+                            </div>
+                            <div class="p-3 bg-slate-950 rounded border border-slate-800">
+                                <span class="font-bold text-amberNeon block mb-1">Level 2: Contract</span>
+                                <span class="text-slate-300">ดู Terms ว่าการยิง Confirm อัตโนมัติถือเป็นสัญญาเสร็จสมบูรณ์หรือยัง</span>
+                            </div>
+                            <div class="p-3 bg-slate-950 rounded border border-slate-800">
+                                <span class="font-bold text-emeraldNeon block mb-1">Level 3: Ethics</span>
+                                <span class="text-slate-300">ร้านค้าชี้แจงจริงใจ ขออภัย เสนอ คูปองส่วนลด ชดเชยความรู้สึก</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "CONSUMER PROTECTION",
+                title: "Slide 34 — Digital Business Ethics Framework (L-E-G-A-L)",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-3">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">L-E-G-A-L Framework สำหรับวิเคราะห์เคส</h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 my-auto text-xs">
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-tealNeon/40">
+                                <span class="font-tech text-tealNeon font-bold text-base block">L — Law</span>
+                                <span class="text-slate-300">กฎหมายใดเกี่ยวข้องบ้าง?</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-emeraldNeon/40">
+                                <span class="font-tech text-emeraldNeon font-bold text-base block">E — Evidence</span>
+                                <span class="text-slate-300">มีหลักฐาน digital อะไรบ้าง?</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-amberNeon/40">
+                                <span class="font-tech text-amberNeon font-bold text-base block">G — Governance</span>
+                                <span class="text-slate-300">ใครมีหน้าที่รับผิดชอบดูแล?</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-purpleNeon/40">
+                                <span class="font-tech text-purpleNeon font-bold text-base block">A — Account</span>
+                                <span class="text-slate-300">ใครควรรับผิดชอบเยียวยา?</span>
+                            </div>
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-roseNeon/40">
+                                <span class="font-tech text-roseNeon font-bold text-base block">L — Loyalty</span>
+                                <span class="text-slate-300">เป็นธรรมต่อผู้บริโภคหรือไม่?</span>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            ใช้นำไปวิเคราะห์ข้อสอบกรณีศึกษาและตัดสินใจทางธุรกิจดิจิทัล
+                        </div>
+                    </div>
+                `
+            },
+            {
+                part: "PART 5",
+                chapter: "SUMMARY",
+                title: "Slide 35 — 10 Things Students Must Remember & References",
+                html: `
+                    <div class="flex flex-col justify-between h-full gap-3">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">10 สรุปแก่นสำคัญที่นักศึกษาต้องจำ</h2>
+                            <p class="text-xs text-slate-400">ITD461 : Laws and Ethics for IT and Digital Innovation</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[11px] my-auto">
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">1. E-Commerce ⊂ E-Transaction</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">2. ธุรกรรมออนไลน์มีผลผูกพันจริง</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">3. ไม่ต้องใช้กระดาษเสมอไป</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">4. E-Signature มี 3 ระดับ</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">5. Click "I Agree" = เจตนาชัด</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">6. Digital Sign มี PKI รับรอง</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">7. Payment = Convenience + Security</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">8. ผู้บริโภคยังมีสิทธิคุ้มครอง</div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800">9. Platform ต้องโปร่งใส (DPS)</div>
+                            <div class="p-2 bg-tealNeon/20 border border-tealNeon text-tealNeon font-bold rounded">10. LAW + SECURITY + CONSUMER + ETHICS</div>
+                        </div>
+
+                        <div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800 text-[10px] text-slate-400 space-y-1">
+                            <strong class="text-slate-300">📚 แหล่งอ้างอิงหลัก (References):</strong><br>
+                            ETDA — พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 / e-Signature Guidelines / Digital Platform Services (DPS) Framework | สคบ. — สิทธิผู้บริโภคใน E-Commerce | ธนาคารแห่งประเทศไทย (BOT) — Thai QR Payment &amp; PromptPay
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("translate-x-full");
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove("hidden");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add("hidden");
+        }
+
+        function renderSidebar() {
+            const container = document.getElementById("sidebar-list");
+            container.innerHTML = "";
+            slides.forEach((slide, idx) => {
+                const btn = document.createElement("button");
+                const isActive = idx === currentSlideIndex;
+                btn.className = `w-full text-left text-xs p-2.5 rounded-lg border transition-all flex justify-between items-center ${
+                    isActive ? "bg-tealNeon/10 border-tealNeon text-tealNeon font-bold" : "bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-600"
+                }`;
+                btn.onclick = () => {
+                    goToSlide(idx);
+                    if (window.innerWidth < 640) toggleSidebar();
+                };
+                btn.innerHTML = `
+                    <span class="truncate max-w-[200px]">${slide.title}</span>
+                    <span class="font-tech text-[10px] bg-slate-950 px-1.5 py-0.5 rounded text-slate-500">${slide.part}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderSlide() {
+            const slide = slides[currentSlideIndex];
+            const contentContainer = document.getElementById("slide-content");
+            
+            // Header counters
+            const currentNum = (currentSlideIndex + 1).toString().padStart(2, '0');
+            const totalNum = slides.length.toString().padStart(2, '0');
+            document.getElementById("slide-counter-top").innerText = `${currentNum} / ${totalNum}`;
+            document.getElementById("slide-counter-dock").innerText = `${currentNum} / ${totalNum}`;
+            document.getElementById("slide-part-tag").innerText = slide.part;
+            document.getElementById("slide-chapter-title").innerText = slide.chapter;
+
+            // Progress Bar
+            const percent = ((currentSlideIndex + 1) / slides.length) * 100;
+            document.getElementById("progress-bar").style.width = `${percent}%`;
+
+            // Inject Content
+            contentContainer.innerHTML = slide.html;
+
+            // Slide Specific Hydrations
+            if (currentSlideIndex === 0) renderPollS1();
+            if (currentSlideIndex === 1) renderPollS2();
+
+            renderSidebar();
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slides.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+            }
+        }
+
+        function goToSlide(idx) {
+            currentSlideIndex = idx;
+            renderSlide();
+        }
+
+        // Slide 1 Poll
+        function votePollS1(choice) {
+            if (userVotedS1) return;
+            userVotedS1 = choice;
+            pollVotes.s1[choice]++;
+            renderPollS1();
+        }
+
+        function renderPollS1() {
+            const container = document.getElementById("poll-s1-container");
+            if (!container) return;
+
+            const total = Object.values(pollVotes.s1).reduce((a, b) => a + b, 0);
+            const choices = [
+                { id: 'A', text: 'A. ยังไม่เกิด เพราะยังไม่ได้เซ็นเอกสาร' },
+                { id: 'B', text: 'B. เกิดเมื่อชำระเงิน' },
+                { id: 'C', text: 'C. อาจเกิดขึ้นแล้ว ขึ้นอยู่กับข้อเท็จจริง/เงื่อนไข' },
+                { id: 'D', text: 'D. ไม่มีสัญญาเพราะซื้อผ่าน Internet' }
+            ];
+
+            container.innerHTML = choices.map(c => {
+                const count = pollVotes.s1[c.id];
+                const pct = Math.round((count / total) * 100);
+                const isSelected = userVotedS1 === c.id;
+                return `
+                    <button onclick="votePollS1('${c.id}')" ${userVotedS1 ? 'disabled' : ''} class="w-full text-left p-2 rounded-lg border ${isSelected ? 'border-emeraldNeon bg-emeraldNeon/10 text-emeraldNeon font-bold' : 'border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700'} transition-all">
+                        <div class="flex justify-between items-center text-[11px]">
+                            <span>${c.text}</span>
+                            <span class="font-mono font-bold">${pct}%</span>
+                        </div>
+                        <div class="w-full bg-slate-900 h-1 rounded-full mt-1 overflow-hidden">
+                            <div class="bg-tealNeon h-full" style="width: ${pct}%"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Slide 2 Poll
+        function votePollS2(role) {
+            userVotedS2 = role;
+            pollVotes.s2[role]++;
+            renderPollS2();
+        }
+
+        function renderPollS2() {
+            const container = document.getElementById("poll-s2-container");
+            if (!container) return;
+
+            const roles = ['seller', 'platform', 'payment', 'delivery', 'consumer'];
+            container.innerHTML = roles.map(r => {
+                const isSelected = userVotedS2 === r;
+                return `
+                    <button onclick="votePollS2('${r}')" class="px-2.5 py-1 text-xs rounded-lg border ${isSelected ? 'bg-roseNeon text-white font-bold border-roseNeon' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}">
+                        ${r.toUpperCase()} (${pollVotes.s2[r]})
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Slide 5 Quiz
+        function checkAnswerS5(choice) {
+            const feedback = document.getElementById("quiz-s5-feedback");
+            if (choice === 'C2C') {
+                feedback.className = "text-xs font-semibold text-emeraldNeon mt-1";
+                feedback.innerText = "✅ ถูกต้อง! Consumer to Consumer (C2C) คือการซื้อขายระหว่างผู้บริโภคทั่วไป";
+            } else {
+                feedback.className = "text-xs font-semibold text-roseNeon mt-1";
+                feedback.innerText = "❌ ยังไม่ถูกต้อง ลองพิจารณาใหม่ว่านักศึกษาถือเป็นธุรกิจ (Business) หรือไม่";
+            }
+        }
+
+        // Slide 9 Analysis Reveal
+        function revealS9Analysis() {
+            const el = document.getElementById("s9-analysis");
+            if (el) el.classList.remove("hidden");
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight" || e.key === "Space") {
+                nextSlide();
+            } else if (e.key === "ArrowLeft") {
+                prevSlide();
+            } else if (e.key === "Escape") {
+                closeModal('examModal');
+                closeModal('activityModal');
+                document.getElementById('sidebar').classList.add('translate-x-full');
+            }
+        });
+
+        // Touch Swipe Navigation for Mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) prevSlide();
+        }, false);
+
+        // App Initialization
+        window.onload = () => {
+            renderSlide();
+        };
+    </script>
+</body>
+</html>

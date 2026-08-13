@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITD461: Digital Citizenship and Digital Public Responsibility</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Thai, Sarabun, Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@500;700&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepDark: '#070a13',
+                        cardDark: '#0f172a',
+                        borderSlate: '#334155',
+                        emeraldNeon: '#10b981',
+                        tealNeon: '#06b6d4',
+                        amberNeon: '#f59e0b',
+                        roseNeon: '#f43f5e',
+                        lawRed: '#ef4444',
+                        secBlue: '#3b82f6',
+                        purpleNeon: '#a855f7'
+                    },
+                    fontFamily: {
+                        thai: ['"IBM Plex Sans Thai"', 'Sarabun', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+            background-color: #070a13;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .slide-frame {
+            transition: all 0.3s ease-in-out;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.2);
+        }
+    </style>
+</head>
+<body class="text-slate-100 flex flex-col min-h-screen select-none">
+
+    <!-- Top Navigation Utility Bar -->
+    <header class="bg-cardDark border-b border-borderSlate px-4 sm:px-8 py-4 flex justify-between items-center z-50 shadow-md">
+        <div class="flex items-center gap-3">
+            <span class="font-tech text-tealNeon font-bold tracking-wider text-sm sm:text-base md:text-lg flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-emeraldNeon"></i> ITD461
+            </span>
+            <span class="text-[10px] sm:text-xs bg-slate-800 text-slate-300 px-2 sm:px-3 py-1 rounded-full border border-slate-700 hidden sm:inline">
+                Laws & Ethics for Information Technology & Digital Innovation
+            </span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-6">
+            <span class="text-xs sm:text-sm text-slate-300 hidden lg:inline">
+                <i class="fa-solid fa-users text-tealNeon mr-1.5"></i> พลเมืองดิจิทัลและจิตสาธารณะ (Bachelor Program)
+            </span>
+            <button onclick="toggleSidebar()" class="text-slate-200 hover:text-tealNeon transition-all text-xs sm:text-sm px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg border border-borderSlate flex items-center gap-2">
+                <i class="fa-solid fa-list-ul"></i> 
+                <span class="font-semibold hidden sm:inline">สไลด์ทั้งหมด (36)</span>
+                <span class="sm:hidden font-semibold">เมนู</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow flex relative justify-center items-center py-4 sm:py-8 px-2 sm:px-4 md:px-8">
+        
+        <!-- Slide Sidebar Navigator Drawer -->
+        <aside id="sidebar" class="fixed right-0 top-[65px] bottom-0 w-full sm:w-80 bg-cardDark border-l border-borderSlate shadow-2xl transition-transform duration-300 transform translate-x-full z-40 overflow-y-auto p-4">
+            <div class="flex justify-between items-center border-b border-borderSlate pb-3 mb-4">
+                <h3 class="font-tech text-tealNeon text-base tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-compass"></i> SLIDE NAVIGATOR
+                </h3>
+                <button onclick="toggleSidebar()" class="text-slate-400 hover:text-roseNeon text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="sidebar-list" class="flex flex-col gap-2">
+                <!-- Dynamic Slide Items -->
+            </div>
+        </aside>
+
+        <!-- Slide Frame Container -->
+        <div class="w-full max-w-7xl h-auto min-h-[78vh] lg:min-h-0 lg:aspect-[16/9] bg-cardDark rounded-2xl border-2 border-borderSlate shadow-2xl relative p-5 sm:p-8 md:p-12 lg:p-14 flex flex-col justify-between overflow-y-auto slide-frame glow-cyan">
+            
+            <!-- Abstract Background Ornaments -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-tealNeon/5 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emeraldNeon/5 to-transparent rounded-full blur-3xl pointer-events-none z-0"></div>
+
+            <!-- Slide Content Window -->
+            <div id="slide-content" class="relative z-10 w-full h-full flex flex-col justify-between">
+                <!-- Slide content rendered here -->
+            </div>
+
+            <!-- Slide Footer -->
+            <div class="border-t border-borderSlate/60 pt-4 mt-6 sm:mt-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs sm:text-sm text-slate-400 relative z-10">
+                <div class="flex items-center gap-2 sm:gap-4 text-center sm:text-left">
+                    <span class="font-tech text-tealNeon font-bold">ITD461</span>
+                    <span class="hidden sm:inline text-slate-600">|</span>
+                    <span class="hidden sm:inline">พลเมืองดิจิทัลและจิตสาธารณะ (Digital Citizenship & Responsibility)</span>
+                </div>
+                <div class="font-tech text-emeraldNeon font-bold text-sm sm:text-base" id="slide-number-display">
+                    SLIDE 01 / 36
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Navigation Bar Dock -->
+    <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-cardDark/95 backdrop-blur-md border border-borderSlate px-4 py-3 sm:px-8 sm:py-4 rounded-xl sm:rounded-full flex gap-3 sm:gap-6 items-center shadow-2xl z-30 w-[90%] sm:w-auto justify-between sm:justify-start">
+        <button onclick="prevSlide()" class="hover:text-tealNeon text-slate-300 transition-colors px-3 py-1 text-lg sm:text-xl" title="ก่อนหน้า">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <span class="text-xs text-slate-400 border-x border-slate-700 px-4 py-1 flex items-center gap-2 hidden sm:flex">
+            ควบคุมด้วยคีย์บอร์ด <kbd class="bg-slate-800 text-slate-200 px-1.5 py-0.5 rounded text-[10px]">←</kbd> <kbd class="bg-slate-800 text-slate-200 px-1.5 py-0.5 rounded text-[10px]">→</kbd>
+        </span>
+        <span class="text-xs text-slate-400 border-x border-slate-700 px-3 py-1 flex items-center gap-2 sm:hidden">
+            <i class="fa-solid fa-hand-pointer text-tealNeon"></i> ปัดหน้าจอเพื่อเปลี่ยนสไลด์
+        </span>
+        <button onclick="nextSlide()" class="hover:text-tealNeon text-slate-300 transition-colors px-3 py-1 text-lg sm:text-xl" title="ถัดไป">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- JavaScript Slide Logic & Database -->
+    <script>
+        let mentiVotes = { Education: 0, Entertainment: 0, Communication: 0, Shopping: 0, Work: 0, SocialMedia: 0, Banking: 0, AI: 0 };
+        let quizAnswers = {};
+
+        const slides = [
+            // --- PART 1: INTRODUCTION ---
+            {
+                title: "Slide 1: ชื่อบทเรียน & ภาพรวม",
+                chapter: "PART 1: INTRO",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center h-full py-2">
+                        <div class="lg:col-span-7 flex flex-col justify-center gap-4 sm:gap-6">
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-widest font-bold uppercase bg-tealNeon/10 border border-tealNeon/20 px-4 py-1.5 rounded-full self-start">ITD461 : CHAPTER 01</span>
+                            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+                                พลเมืองดิจิทัลและจิตสาธารณะ
+                            </h1>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl text-emeraldNeon font-medium -mt-2">
+                                Digital Citizenship & Public Responsibility
+                            </h2>
+                            <div class="border-l-4 border-tealNeon pl-4 sm:pl-5 py-2 mt-1 bg-slate-900/50 rounded-r-xl">
+                                <p class="text-xs sm:text-sm md:text-base text-slate-200 italic leading-relaxed">
+                                    “การเป็นพลเมืองดิจิทัลที่ดี ไม่ใช่เพียงการใช้เทคโนโลยีเป็น แต่คือการรู้ว่าเราควรใช้เทคโนโลยีอย่างไร โดยไม่สร้างความเสียหายให้ตนเองและผู้อื่น”
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <span class="bg-slate-800 text-tealNeon px-3 py-1 rounded-md border border-slate-700">Digital Citizenship</span>
+                                <span class="bg-slate-800 text-tealNeon px-3 py-1 rounded-md border border-slate-700">Netiquette</span>
+                                <span class="bg-slate-800 text-tealNeon px-3 py-1 rounded-md border border-slate-700">Media Literacy</span>
+                                <span class="bg-slate-800 text-tealNeon px-3 py-1 rounded-md border border-slate-700">Fake News</span>
+                                <span class="bg-slate-800 text-tealNeon px-3 py-1 rounded-md border border-slate-700">Digital Footprint</span>
+                                <span class="bg-slate-800 text-tealNeon px-3 py-1 rounded-md border border-slate-700">Digital Ethics</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 h-full flex flex-col items-center justify-center gap-3">
+                            <div class="relative w-full max-w-[450px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-2 border-borderSlate">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" 
+                                     alt="Students using laptops and smartphones" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://placehold.co/600x400/131b2e/06b6d4?text=Students+Digital+Campus'"/>
+                                <div class="absolute inset-0 bg-gradient-to-t from-deepDark via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-3 text-xs bg-slate-900/80 text-slate-300 px-2.5 py-1 rounded border border-slate-700">
+                                    <i class="fa-solid fa-camera text-tealNeon mr-1"></i> University Campus Context
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 italic text-center">
+                                Gemini Prompt: Realistic photograph of university students using smartphones and laptops on a modern campus...
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 2: โลกดิจิทัลเปลี่ยน “พลเมือง” อย่างไร?",
+                chapter: "PART 1: INTRO",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PARADIGM SHIFT</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">โลกดิจิทัลเปลี่ยน “พลเมือง” อย่างไร?</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center">
+                            <div class="lg:col-span-6 flex flex-col gap-3 text-xs sm:text-sm md:text-base">
+                                <div class="p-4 bg-slate-900/60 rounded-2xl border border-borderSlate">
+                                    <h3 class="font-bold text-slate-100 mb-1"><i class="fa-solid fa-globe text-tealNeon mr-2"></i> สังคมสองโลก (Physical vs Digital World)</h3>
+                                    <p class="text-slate-300 leading-relaxed">
+                                        เราใช้ชีวิตอีกส่วนหนึ่งใน Digital World ทั้งเรียน ทำงาน ซื้อสินค้า โอนเงิน ใช้ AI และติดต่อภาครัฐ
+                                    </p>
+                                </div>
+                                <div class="p-4 bg-gradient-to-r from-tealNeon/10 to-emeraldNeon/10 rounded-2xl border border-tealNeon/30">
+                                    <h3 class="font-bold text-emeraldNeon mb-1.5"><i class="fa-solid fa-user-check mr-2"></i> Digital Citizen ≠ คนใช้ Internet เป็น</h3>
+                                    <p class="text-slate-200 font-medium">ทักษะ 7 ประการในการดำรงชีวิตออนไลน์:</p>
+                                    <div class="flex flex-wrap gap-1.5 mt-2 font-tech text-[11px] sm:text-xs">
+                                        <span class="bg-slate-950 text-tealNeon border border-tealNeon/40 px-2 py-0.5 rounded">Access</span> → 
+                                        <span class="bg-slate-950 text-tealNeon border border-tealNeon/40 px-2 py-0.5 rounded">Understand</span> → 
+                                        <span class="bg-slate-950 text-tealNeon border border-tealNeon/40 px-2 py-0.5 rounded">Evaluate</span> → 
+                                        <span class="bg-slate-950 text-tealNeon border border-tealNeon/40 px-2 py-0.5 rounded">Create</span> → 
+                                        <span class="bg-slate-950 text-tealNeon border border-tealNeon/40 px-2 py-0.5 rounded">Communicate</span> → 
+                                        <span class="bg-slate-950 text-tealNeon border border-tealNeon/40 px-2 py-0.5 rounded">Participate</span> → 
+                                        <span class="bg-slate-950 text-tealNeon border border-tealNeon/40 px-2 py-0.5 rounded">Protect</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mentimeter Class Poll Simulator -->
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 sm:p-5 rounded-2xl border border-borderSlate flex flex-col gap-3">
+                                <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                                    <span class="font-tech text-amberNeon text-xs sm:text-sm font-bold flex items-center gap-2">
+                                        <i class="fa-solid fa-chart-simple"></i> CLASS POLL (Mentimeter Simulator)
+                                    </span>
+                                    <span class="text-[11px] text-slate-400">ใน 24 ชม. ที่ผ่านมา คุณใช้อินเทอร์เน็ตทำอะไรบ้าง?</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+                                    <button onclick="voteMenti('Education')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-left rounded-xl border border-slate-700 flex justify-between items-center">
+                                        <span>📚 Education</span> <span id="menti-Education" class="text-tealNeon font-bold font-tech">0</span>
+                                    </button>
+                                    <button onclick="voteMenti('Entertainment')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-left rounded-xl border border-slate-700 flex justify-between items-center">
+                                        <span>🎬 Entertainment</span> <span id="menti-Entertainment" class="text-tealNeon font-bold font-tech">0</span>
+                                    </button>
+                                    <button onclick="voteMenti('SocialMedia')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-left rounded-xl border border-slate-700 flex justify-between items-center">
+                                        <span>💬 Social Media</span> <span id="menti-SocialMedia" class="text-tealNeon font-bold font-tech">0</span>
+                                    </button>
+                                    <button onclick="voteMenti('Shopping')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-left rounded-xl border border-slate-700 flex justify-between items-center">
+                                        <span>🛒 Shopping</span> <span id="menti-Shopping" class="text-tealNeon font-bold font-tech">0</span>
+                                    </button>
+                                    <button onclick="voteMenti('Banking')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-left rounded-xl border border-slate-700 flex justify-between items-center">
+                                        <span>🏦 Banking</span> <span id="menti-Banking" class="text-tealNeon font-bold font-tech">0</span>
+                                    </button>
+                                    <button onclick="voteMenti('AI')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-left rounded-xl border border-slate-700 flex justify-between items-center">
+                                        <span>🤖 AI Tools</span> <span id="menti-AI" class="text-tealNeon font-bold font-tech">0</span>
+                                    </button>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-amberNeon/30 text-xs sm:text-sm text-amberNeon">
+                                    <i class="fa-solid fa-lightbulb mr-1.5"></i> <strong>คำถามต่อยอด:</strong> “กิจกรรมใดของคุณอาจสร้างผลกระทบต่อคนอื่นโดยที่คุณไม่รู้ตัว?”
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 3: Digital Citizenship คืออะไร?",
+                chapter: "PART 1: INTRO",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">DEFINITION</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Digital Citizenship คืออะไร?</h2>
+                            <p class="text-xs sm:text-sm md:text-base text-slate-300 mt-1">
+                                การเป็นสมาชิกของสังคมดิจิทัลที่ใช้เทคโนโลยีอย่างมีความรู้ ความรับผิดชอบ ปลอดภัย มีจริยธรรม และเคารพสิทธิผู้อื่น
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 my-auto">
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 flex flex-col justify-between hover:border-tealNeon transition-colors min-h-[160px]">
+                                <div class="text-tealNeon text-2xl mb-2"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div>
+                                    <h3 class="font-bold text-slate-100 text-sm sm:text-base">1. สิทธิ (Rights)</h3>
+                                    <p class="text-xs text-slate-400 mt-1">รู้สิทธิขั้นพื้นฐานและความเป็นส่วนตัวบนโลกออนไลน์</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 flex flex-col justify-between hover:border-emeraldNeon transition-colors min-h-[160px]">
+                                <div class="text-emeraldNeon text-2xl mb-2"><i class="fa-solid fa-scale-balanced"></i></div>
+                                <div>
+                                    <h3 class="font-bold text-slate-100 text-sm sm:text-base">2. ความรับผิดชอบ</h3>
+                                    <p class="text-xs text-slate-400 mt-1">การกระทำบนหน้าจอส่งผลกระทบต่อผู้อื่นเสมอ</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 flex flex-col justify-between hover:border-amberNeon transition-colors min-h-[160px]">
+                                <div class="text-amberNeon text-2xl mb-2"><i class="fa-solid fa-lock"></i></div>
+                                <div>
+                                    <h3 class="font-bold text-slate-100 text-sm sm:text-base">3. ความปลอดภัย</h3>
+                                    <p class="text-xs text-slate-400 mt-1">ป้องกันตนเองและผู้อื่นจากภัยคุกคามไซเบอร์</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 flex flex-col justify-between hover:border-purpleNeon transition-colors min-h-[160px]">
+                                <div class="text-purpleNeon text-2xl mb-2"><i class="fa-solid fa-heart"></i></div>
+                                <div>
+                                    <h3 class="font-bold text-slate-100 text-sm sm:text-base">4. จริยธรรม</h3>
+                                    <p class="text-xs text-slate-400 mt-1">แยกแยะระหว่างสิ่งที่ “ทำได้” กับสิ่งที่ “ควรทำ”</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 flex flex-col justify-between hover:border-roseNeon transition-colors min-h-[160px]">
+                                <div class="text-roseNeon text-2xl mb-2"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                                <div>
+                                    <h3 class="font-bold text-slate-100 text-sm sm:text-base">5. การมีส่วนร่วม</h3>
+                                    <p class="text-xs text-slate-400 mt-1">ใช้เทคโนโลยีเพื่อสร้างประโยชน์แก่ส่วนรวม</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/50 rounded-xl border border-borderSlate text-xs sm:text-sm text-slate-400 text-center">
+                            <i class="fa-solid fa-circle-info text-tealNeon mr-2"></i> Digital Citizenship เป็นกรอบทักษะชีวิตยุคใหม่ ไม่ใช่เรื่องของฝ่ายไอทีเพียงอย่างเดียว
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 4: Digital Citizenship ไม่ใช่แค่ Cybersecurity",
+                chapter: "PART 1: INTRO",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">MISCONCEPTION VS REALITY</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Digital Citizenship ไม่ใช่แค่ Cybersecurity</h2>
+                        </div>
+
+                        <div class="overflow-x-auto w-full border border-borderSlate rounded-xl my-auto">
+                            <table class="w-full text-left text-xs sm:text-sm md:text-base border-collapse min-w-[600px]">
+                                <thead>
+                                    <tr class="bg-slate-900 border-b border-borderSlate text-tealNeon font-tech">
+                                        <th class="p-3.5">มิติพลเมืองดิจิทัล</th>
+                                        <th class="p-3.5">ตัวอย่างพฤติกรรมจริง</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-borderSlate/50 text-slate-300">
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="p-3 font-bold text-white"><i class="fa-solid fa-id-card text-tealNeon mr-2"></i> Digital Identity</td>
+                                        <td class="p-3">สร้างและบริหารตัวตนออนไลน์อย่างเหมาะสม ไม่ปลอมแปลงตัวตน</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="p-3 font-bold text-white"><i class="fa-solid fa-book-open text-emeraldNeon mr-2"></i> Digital Literacy</td>
+                                        <td class="p-3">ตรวจสอบข่าวก่อนแชร์ ตระหนักรู้เท่าทันข่าวปลอมและสารบิดเบือน</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="p-3 font-bold text-white"><i class="fa-solid fa-comments text-amberNeon mr-2"></i> Digital Communication</td>
+                                        <td class="p-3">สื่อสารอย่างสุภาพ ไม่บูลลี่ ไม่ใช้ Hate Speech บน Social Media</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="p-3 font-bold text-white"><i class="fa-solid fa-key text-roseNeon mr-2"></i> Digital Security</td>
+                                        <td class="p-3">ป้องกัน Account ด้วย 2FA ใช้ Strong Password</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="p-3 font-bold text-white"><i class="fa-solid fa-copyright text-purpleNeon mr-2"></i> Digital Ethics & Rights</td>
+                                        <td class="p-3">เคารพลิขสิทธิ์และสิทธิความเป็นส่วนตัว (PDPA) ของผู้อื่น</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-tealNeon/30 text-xs sm:text-sm text-slate-300">
+                            <span class="font-bold text-tealNeon">ETDA Framework:</span> ประเทศไทย โดย ETDA ใช้กรอบ Digital Citizen ครอบคลุม 5 ด้านหลัก ได้แก่ Digital Identity, Digital Use, Digital Security, Digital Literacy และ Digital Communication
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 5: 5 องค์ประกอบของพลเมืองดิจิทัล",
+                chapter: "PART 1: INTRO",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">ETDA FRAMEWORK</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">5 องค์ประกอบของพลเมืองดิจิทัล (ETDA)</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3 my-auto">
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 text-center flex flex-col items-center gap-2 hover:border-tealNeon transition-all">
+                                <div class="w-12 h-12 rounded-full bg-tealNeon/20 text-tealNeon flex items-center justify-center font-bold font-tech text-lg">1</div>
+                                <h3 class="font-bold text-sm text-white">Digital Identity</h3>
+                                <p class="text-xs text-slate-400">การสร้างและบริหารตัวตนบนโลกออนไลน์</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 text-center flex flex-col items-center gap-2 hover:border-emeraldNeon transition-all">
+                                <div class="w-12 h-12 rounded-full bg-emeraldNeon/20 text-emeraldNeon flex items-center justify-center font-bold font-tech text-lg">2</div>
+                                <h3 class="font-bold text-sm text-white">Digital Use</h3>
+                                <p class="text-xs text-slate-400">การใช้อุปกรณ์และเทคโนโลยีอย่างเหมาะสม</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 text-center flex flex-col items-center gap-2 hover:border-amberNeon transition-all">
+                                <div class="w-12 h-12 rounded-full bg-amberNeon/20 text-amberNeon flex items-center justify-center font-bold font-tech text-lg">3</div>
+                                <h3 class="font-bold text-sm text-white">Digital Security</h3>
+                                <p class="text-xs text-slate-400">การรักษาความปลอดภัยของข้อมูลและบัญชี</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 text-center flex flex-col items-center gap-2 hover:border-purpleNeon transition-all">
+                                <div class="w-12 h-12 rounded-full bg-purpleNeon/20 text-purpleNeon flex items-center justify-center font-bold font-tech text-lg">4</div>
+                                <h3 class="font-bold text-sm text-white">Digital Literacy</h3>
+                                <p class="text-xs text-slate-400">การค้นหา ประเมิน และวิเคราะห์ข้อมูล</p>
+                            </div>
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800 text-center flex flex-col items-center gap-2 hover:border-roseNeon transition-all">
+                                <div class="w-12 h-12 rounded-full bg-roseNeon/20 text-roseNeon flex items-center justify-center font-bold font-tech text-lg">5</div>
+                                <h3 class="font-bold text-sm text-white">Digital Communication</h3>
+                                <p class="text-xs text-slate-400">การสื่อสารและสร้างปฏิสัมพันธ์ที่ดี</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <i class="fa-solid fa-quote-left text-tealNeon mr-2"></i> ETDA อธิบายกรอบดังกล่าวโดยเน้นบริบทของผู้ใช้ในประเทศไทย และเชื่อมโยงกับการใช้อินเทอร์เน็ตอย่างสร้างสรรค์ ปลอดภัย และมีความรับผิดชอบ
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 6: Digital Citizenship กับ “จิตสาธารณะ”",
+                chapter: "PART 1: INTRO",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PUBLIC RESPONSIBILITY</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Digital Citizenship กับ “จิตสาธารณะ”</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                จิตสาธารณะ = การตระหนักว่า “สิ่งที่เราทำไม่ได้ส่งผลเฉพาะตัวเรา แต่ส่งผลต่อส่วนรวม” (Digital Public Responsibility)
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-roseNeon/10 rounded-2xl border border-roseNeon/30">
+                                <h3 class="font-bold text-roseNeon mb-2 font-tech flex items-center gap-2 text-sm sm:text-base">
+                                    <i class="fa-solid fa-circle-xmark"></i> พฤติกรรมไร้จิตสาธารณะดิจิทัล
+                                </h3>
+                                <ul class="space-y-2 text-slate-300">
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-roseNeon mt-1"></i> เห็นข่าวอุบัติเหตุแล้วรีบกดแชร์ทันที</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-roseNeon mt-1"></i> แชร์ภาพผู้ประสบเหตุโดยไม่ปกปิดใบหน้า</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-roseNeon mt-1"></i> เปิดเผยข้อมูลส่วนตัวของผู้อื่น (Doxxing)</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-roseNeon mt-1"></i> ถ่ายรูปเพื่อนแอบหลับแล้วโพสต์โดยไม่ขออนุญาต</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 bg-emeraldNeon/10 rounded-2xl border border-emeraldNeon/30">
+                                <h3 class="font-bold text-emeraldNeon mb-2 font-tech flex items-center gap-2 text-sm sm:text-base">
+                                    <i class="fa-solid fa-circle-check"></i> พฤติกรรมพลเมืองดิจิทัลจิตสาธารณะ
+                                </h3>
+                                <ul class="space-y-2 text-slate-300">
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emeraldNeon mt-1"></i> ตรวจสอบข้อเท็จจริงก่อนกดแชร์ทุกครั้ง</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emeraldNeon mt-1"></i> ปกปิดข้อมูลส่วนบุคคลก่อนเผยแพร่สื่อ</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emeraldNeon mt-1"></i> ช่วยรายงาน (Report) เพจ Scam / มิจฉาชีพ</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emeraldNeon mt-1"></i> ใช้ Social Media เพื่อแจ้งเตือนภัยและช่วยเหลือสังคม</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate text-xs text-slate-400 text-center">
+                            จิตสาธารณะออนไลน์เริ่มต้นจากการยับยั้งชั่งใจหยุดคิดก่อนส่งต่อข้อมูล
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 7: จาก “ผู้ใช้” สู่ “ผู้รับผิดชอบ”",
+                chapter: "PART 1: INTRO",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">MINDSET TRANSFORMATION</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">จาก “ผู้ใช้” สู่ “ผู้รับผิดชอบ”</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center">
+                            <div class="lg:col-span-6 grid grid-cols-1 gap-3 text-xs sm:text-sm">
+                                <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+                                    <span class="text-xs font-bold text-slate-400 font-tech">DIGITAL USER</span>
+                                    <p class="text-base font-bold text-roseNeon mt-1">“ฉันสามารถทำสิ่งนี้ได้”</p>
+                                    <p class="text-slate-400 text-xs mt-1">มุ่งเน้นเพียงความสามารถทางเทคโนโลยี (Technical Capability)</p>
+                                </div>
+
+                                <div class="p-4 bg-slate-900/80 rounded-2xl border border-emeraldNeon/40">
+                                    <span class="text-xs font-bold text-emeraldNeon font-tech">RESPONSIBLE DIGITAL CITIZEN</span>
+                                    <p class="text-base font-bold text-emeraldNeon mt-1">“ฉันทำสิ่งนี้ได้... แต่ฉันควรทำหรือไม่?”</p>
+                                    <p class="text-slate-300 text-xs mt-1">มุ่งเน้นความรับผิดชอบทางจริยธรรม (Ethical Responsibility)</p>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-6 bg-slate-900/90 p-4 sm:p-5 rounded-2xl border border-amberNeon/40 flex flex-col gap-3">
+                                <h3 class="font-bold text-amberNeon text-sm sm:text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-brain"></i> 💡 THINK: กิจกรรมชวนคิดเรื่อง AI
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                    “นักศึกษาสามารถใช้ AI สร้างภาพบุคคลที่ไม่เคยเกิดขึ้นจริงได้... คำถามคือ <strong>ถ้าทำได้ แปลว่าควรทำหรือไม่?</strong>”
+                                </p>
+                                <div class="grid grid-cols-3 gap-2 text-[11px] text-center">
+                                    <div class="p-2 bg-slate-800 rounded-lg border border-slate-700 font-bold text-tealNeon">1. Legal Impact</div>
+                                    <div class="p-2 bg-slate-800 rounded-lg border border-slate-700 font-bold text-purpleNeon">2. Ethical Impact</div>
+                                    <div class="p-2 bg-slate-800 rounded-lg border border-slate-700 font-bold text-roseNeon">3. Social Impact</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // --- PART 2: RESPONSIBLE MEDIA USE ---
+            {
+                title: "Slide 8: Responsible Media Use",
+                chapter: "PART 2: MEDIA USE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PART 02: RESPONSIBLE MEDIA USE</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">การใช้สื่ออย่างรับผิดชอบ</h2>
+                            <p class="text-xs sm:text-sm font-semibold text-tealNeon mt-1">
+                                “Think Before You Click, Post, Share and Comment”
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-auto text-xs sm:text-sm">
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-3">
+                                <i class="fa-solid fa-circle-question text-tealNeon mt-1 text-base"></i>
+                                <div><strong class="text-slate-200 block">จริงหรือไม่?</strong><span class="text-slate-400 text-xs">มีหลักฐานพิสูจน์ได้หรือไม่</span></div>
+                            </div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-3">
+                                <i class="fa-solid fa-location-dot text-tealNeon mt-1 text-base"></i>
+                                <div><strong class="text-slate-200 block">มาจากไหน?</strong><span class="text-slate-400 text-xs">แหล่งที่มาน่าเชื่อถือเพียงใด</span></div>
+                            </div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-3">
+                                <i class="fa-solid fa-users text-tealNeon mt-1 text-base"></i>
+                                <div><strong class="text-slate-200 block">ใครได้รับผลกระทบ?</strong><span class="text-slate-400 text-xs">ใครจะอับอายหรือเสียหาย</span></div>
+                            </div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-3">
+                                <i class="fa-solid fa-gavel text-tealNeon mt-1 text-base"></i>
+                                <div><strong class="text-slate-200 block">ผิดกฎหมายหรือไม่?</strong><span class="text-slate-400 text-xs">ขัด พ.ร.บ.คอมฯ หรือ PDPA ไหม</span></div>
+                            </div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-3">
+                                <i class="fa-solid fa-user-shield text-tealNeon mt-1 text-base"></i>
+                                <div><strong class="text-slate-200 block">ละเมิดสิทธิผู้อื่นหรือไม่?</strong><span class="text-slate-400 text-xs">ขอ Consent แล้วหรือยัง</span></div>
+                            </div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-emeraldNeon/40 flex items-start gap-3 bg-emeraldNeon/5">
+                                <i class="fa-solid fa-clock text-emeraldNeon mt-1 text-base"></i>
+                                <div><strong class="text-emeraldNeon block">10 ปีข้างหน้ายอมรับได้ไหม?</strong><span class="text-slate-300 text-xs">ถ้ารูปหรือข้อความนี้ยังอยู่</span></div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            การเผยแพร่ข้อมูลใช้เวลาเพียง 1 วินาที แต่ผลกระทบอาจอยู่ตลอดไป
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 9: “เห็น → เชื่อ → แชร์” อันตรายอย่างไร?",
+                chapter: "PART 2: MEDIA USE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs sm:text-sm tracking-wider">VIRALITY DANGERS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">“เห็น → เชื่อ → แชร์” อันตรายอย่างไร?</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-2xl border border-borderSlate flex flex-col gap-2 text-xs sm:text-sm">
+                                <h3 class="font-bold text-tealNeon mb-1 font-tech">วงจรการแพร่กระจายข่าวปลอม</h3>
+                                <div class="flex items-center gap-2 bg-slate-800 p-2.5 rounded-lg"><i class="fa-solid fa-eye text-tealNeon"></i> 1. เห็นโพสต์</div>
+                                <div class="flex items-center gap-2 bg-slate-800 p-2.5 rounded-lg"><i class="fa-solid fa-face-flushed text-amberNeon"></i> 2. รู้สึกตกใจ / โกรธ / กลัว</div>
+                                <div class="flex items-center gap-2 bg-slate-800 p-2.5 rounded-lg"><i class="fa-solid fa-brain text-roseNeon"></i> 3. เชื่อทันทีโดยไม่คิด</div>
+                                <div class="flex items-center gap-2 bg-slate-800 p-2.5 rounded-lg"><i class="fa-solid fa-share-nodes text-purpleNeon"></i> 4. กดแชร์เข้า LINE กลุ่ม/FB</div>
+                                <div class="p-2.5 bg-roseNeon/20 text-roseNeon rounded-lg font-bold text-center">💥 กลายเป็น Viral ความเสียหายเกิดขึ้นในวงกว้าง</div>
+                            </div>
+
+                            <div class="lg:col-span-6 bg-slate-900/80 p-4 rounded-2xl border border-amberNeon/30 flex flex-col gap-3 text-xs sm:text-sm">
+                                <h3 class="font-bold text-amberNeon flex items-center gap-2">
+                                    <i class="fa-solid fa-comments"></i> สถานการณ์จำลอง LINE กลุ่มมหาวิทยาลัย
+                                </h3>
+                                <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 italic text-slate-300">
+                                    “ด่วน! พรุ่งนี้มหาวิทยาลัยจะหยุดเรียนทุกคณะ เนื่องจากมีเหตุฉุกเฉินระดับชาติ”
+                                </div>
+                                <p class="text-slate-200">คุณจะทำอย่างไรเป็นอันดับแรก?</p>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <button onclick="revealAnswer('ans_line_scen')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-left rounded-lg border border-slate-700 text-slate-300">
+                                        A. แชร์ให้เพื่อนทันที / ถามในกลุ่ม
+                                    </button>
+                                    <button onclick="revealAnswer('ans_line_scen')" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-left rounded-lg border border-slate-700 text-slate-300">
+                                        B. Search Google / TikTok
+                                    </button>
+                                </div>
+                                <div id="ans_line_scen" class="hidden p-3 bg-emeraldNeon/10 border border-emeraldNeon/30 rounded-xl text-emeraldNeon font-bold text-xs">
+                                    <i class="fa-solid fa-circle-check mr-1"></i> Best Practice: ตรวจสอบจากเว็บและเพจทางการของมหาวิทยาลัยก่อนเสมอ!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 10: Think Before You Share (S.T.O.P. Framework)",
+                chapter: "PART 2: MEDIA USE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">ACTION FRAMEWORK</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Think Before You Share (S.T.O.P.)</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-auto">
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-roseNeon/40 flex flex-col justify-between hover:scale-105 transition-all">
+                                <div class="text-4xl font-tech font-extrabold text-roseNeon">S</div>
+                                <div class="mt-4">
+                                    <h3 class="font-bold text-white text-base sm:text-lg">STOP</h3>
+                                    <p class="text-xs sm:text-sm text-rose-300 mt-1">หยุดก่อนกดแชร์ ยับยั้งอารมณ์ชั่ววูบ</p>
+                                </div>
+                            </div>
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-amberNeon/40 flex flex-col justify-between hover:scale-105 transition-all">
+                                <div class="text-4xl font-tech font-extrabold text-amberNeon">T</div>
+                                <div class="mt-4">
+                                    <h3 class="font-bold text-white text-base sm:text-lg">THINK</h3>
+                                    <p class="text-xs sm:text-sm text-amber-300 mt-1">คิดวิเคราะห์ความสมเหตุสมผล</p>
+                                </div>
+                            </div>
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-tealNeon/40 flex flex-col justify-between hover:scale-105 transition-all">
+                                <div class="text-4xl font-tech font-extrabold text-tealNeon">O</div>
+                                <div class="mt-4">
+                                    <h3 class="font-bold text-white text-base sm:text-lg">OBSERVE</h3>
+                                    <p class="text-xs sm:text-sm text-teal-300 mt-1">ตรวจสอบแหล่งที่มาและหลักฐาน</p>
+                                </div>
+                            </div>
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-emeraldNeon/40 flex flex-col justify-between hover:scale-105 transition-all">
+                                <div class="text-4xl font-tech font-extrabold text-emeraldNeon">P</div>
+                                <div class="mt-4">
+                                    <h3 class="font-bold text-white text-base sm:text-lg">PROCEED</h3>
+                                    <p class="text-xs sm:text-sm text-emerald-300 mt-1">จึงค่อยตัดสินใจแชร์หรือลบทิ้ง</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate text-xs sm:text-sm text-slate-300 text-center">
+                            ท่องจำง่ายๆ: <strong>หยุด → คิด → ตรวจ → แชร์</strong>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 11: Digital Footprint",
+                chapter: "PART 2: MEDIA USE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">ONLINE TRACES</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Digital Footprint (ร่องรอยดิจิทัล)</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                ทุกสิ่งที่เราทำบนโลกออนไลน์ถูกบันทึกและคงอยู่ตลอดไป ตามนิยามของ UNICEF
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-tealNeon/30 flex flex-col gap-2">
+                                <h3 class="font-bold text-tealNeon flex items-center gap-2 text-base">
+                                    <i class="fa-solid fa-shoe-prints"></i> Active Digital Footprint
+                                </h3>
+                                <p class="text-slate-300 text-xs">ข้อมูลที่เราจงใจโพสต์หรือแชร์ด้วยตนเอง:</p>
+                                <div class="grid grid-cols-2 gap-2 text-slate-400 text-xs mt-1">
+                                    <span class="p-2 bg-slate-800 rounded-lg">• Post / Comment</span>
+                                    <span class="p-2 bg-slate-800 rounded-lg">• Photo / Video</span>
+                                    <span class="p-2 bg-slate-800 rounded-lg">• Like & Share</span>
+                                    <span class="p-2 bg-slate-800 rounded-lg">• Online Review</span>
+                                </div>
+                            </div>
+
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-purpleNeon/30 flex flex-col gap-2">
+                                <h3 class="font-bold text-purpleNeon flex items-center gap-2 text-base">
+                                    <i class="fa-solid fa-server"></i> Passive Digital Footprint
+                                </h3>
+                                <p class="text-slate-300 text-xs">ข้อมูลที่ระบบบันทึกไว้อัตโนมัติโดยไม่รู้ตัว:</p>
+                                <div class="grid grid-cols-2 gap-2 text-slate-400 text-xs mt-1">
+                                    <span class="p-2 bg-slate-800 rounded-lg">• IP Address</span>
+                                    <span class="p-2 bg-slate-800 rounded-lg">• Location Data</span>
+                                    <span class="p-2 bg-slate-800 rounded-lg">• Search History</span>
+                                    <span class="p-2 bg-slate-800 rounded-lg">• Cookie / Device ID</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-borderSlate text-xs sm:text-sm text-slate-300">
+                            <span class="font-bold text-amberNeon">UNICEF Highlight:</span> ข้อมูลบนโลกออนไลน์สามารถกลายเป็นร่องรอยถาวร และการลบข้อมูลออกจากระบบอินเทอร์เน็ตสมบูรณ์แทบเป็นไปไม่ได้
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 12: Digital Footprint กับอนาคตของนักศึกษา",
+                chapter: "PART 2: MEDIA USE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">CAREER IMPACT DEBATE</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Digital Footprint กับอนาคตของนักศึกษา</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center">
+                            <div class="lg:col-span-5 bg-slate-900/80 p-5 rounded-2xl border border-roseNeon/30 flex flex-col gap-2 text-xs sm:text-sm">
+                                <span class="bg-roseNeon/20 text-roseNeon px-3 py-1 rounded text-xs font-bold font-tech self-start">SCENARIO</span>
+                                <p class="text-slate-200 mt-1"><strong>วันนี้:</strong> คุณโพสต์ “เกลียดวิชานี้มาก อาจารย์สอนไม่รู้เรื่อง แย่มาก”</p>
+                                <p class="text-slate-200"><strong>5 ปีต่อมา:</strong> สมัครงานบริษัทระดับโลก Recruiter สแกนพบโพสต์นี้ย้อนหลัง</p>
+                                <p class="text-amberNeon font-bold mt-1">คำถาม: โพสต์ในอดีตควรมีผลต่อโอกาสการทำงานในอนาคตหรือไม่?</p>
+                            </div>
+
+                            <div class="lg:col-span-7 bg-slate-900/80 p-5 rounded-2xl border border-borderSlate flex flex-col gap-3 text-xs sm:text-sm">
+                                <h3 class="font-bold text-tealNeon font-tech text-sm sm:text-base"><i class="fa-solid fa-scale-unbalanced"></i> CLASS DEBATE</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="p-3.5 bg-slate-800 rounded-xl border border-slate-700">
+                                        <h4 class="font-bold text-tealNeon mb-1">ฝ่าย A: ควรมีผล</h4>
+                                        <ul class="text-slate-300 space-y-1 text-xs">
+                                            <li>• สะท้อนทัศนคติและการรับมืออารมณ์</li>
+                                            <li>• บ่งบอกมารยาทการสื่อสารองค์กร</li>
+                                            <li>• แสดงถึงเสถียรภาพทางอารมณ์</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-3.5 bg-slate-800 rounded-xl border border-slate-700">
+                                        <h4 class="font-bold text-emeraldNeon mb-1">ฝ่าย B: ไม่ควรมีผล</h4>
+                                        <ul class="text-slate-300 space-y-1 text-xs">
+                                            <li>• คนเราเติบโตและเปลี่ยนแปลงได้</li>
+                                            <li>• เป็นพื้นที่ส่วนตัวนอกเวลางาน</li>
+                                            <li>• บริบทในอดีตต่างจากปัจจุบัน</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // --- PART 3: NETIQUETTE ---
+            {
+                title: "Slide 13: Netiquette คืออะไร?",
+                chapter: "PART 3: NETIQUETTE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PART 03: NETIQUETTE</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Netiquette (มารยาทออนไลน์) คืออะไร?</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                Netiquette = Network + Etiquette (มารยาทในการสื่อสารบนโลกออนไลน์)
+                            </p>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-tealNeon/20 via-slate-900 to-emeraldNeon/20 p-6 sm:p-8 rounded-2xl border border-tealNeon/30 text-center my-auto flex flex-col items-center justify-center gap-3">
+                            <div class="w-16 h-16 rounded-full bg-tealNeon/20 text-tealNeon flex items-center justify-center text-3xl">
+                                <i class="fa-solid fa-users-between-lines"></i>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">หัวใจสำคัญของ Netiquette</h3>
+                            <p class="text-base sm:text-xl font-semibold text-emeraldNeon max-w-xl">
+                                “คนที่อยู่หลังหน้าจอก็เป็นมนุษย์ที่มีความรู้สึกเหมือนเรา”
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-300 max-w-md">
+                                การสื่อสารผ่านคีย์บอร์ดมักทำให้เราลืมความเห็นอกเห็นใจ (Empathy) จงปฏิบัติต่อคนออนไลน์เหมือนปฏิบัติต่อหน้ากันจริง
+                            </p>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-borderSlate text-xs text-slate-400 text-center">
+                            ITD461 Ethics Principle: Respect Human Dignity Online
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 14: 10 กฎ Netiquette",
+                chapter: "PART 3: NETIQUETTE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">THE 10 COMMANDMENTS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">10 กฎทองของ Netiquette</h2>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-auto text-xs sm:text-sm">
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">1. คิดก่อนโพสต์เสมอ</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">2. ไม่ใช้คำหยาบคาย</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">3. ไม่โจมตีตัวบุคคล</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">4. วิจารณ์ความคิด ไม่ใช่คน</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">5. ไม่เปิดเผยข้อมูลผู้อื่น</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">6. ไม่ส่ง Spam / ขยะ</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">7. ไม่ส่งข้อความซ้ำรบกวน</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">8. ไม่พิมพ์ CAPS ตะโกน</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 font-medium">9. เคารพความแตกต่าง</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-tealNeon/40 font-bold text-tealNeon">10. ผิดย่อมรับผิดชอบ</div>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-800 text-xs text-slate-400 text-center">
+                            การเคารพผู้อื่นออนไลน์เริ่มจากการควบคุมภาษาและอารมณ์ของเราเอง
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 15: Freedom of Speech ≠ Freedom from Responsibility",
+                chapter: "PART 3: NETIQUETTE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs sm:text-sm tracking-wider">ETHICAL DUALITY</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Freedom of Speech ≠ Freedom from Responsibility</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-5 rounded-2xl border border-roseNeon/30 text-xs sm:text-sm flex flex-col gap-2">
+                                <h3 class="font-bold text-roseNeon text-base">“ฉันมีสิทธิพูดอะไรก็ได้” → ไม่ใช่หลักคิดที่เพียงพอ</h3>
+                                <p class="text-slate-300 leading-relaxed">
+                                    เสรีภาพในการแสดงออกได้รับการคุ้มครอง แต่การกระทำทุกอย่างมีผลทางกฎหมายและความรับผิดชอบติดตามมาเสมอ
+                                </p>
+                            </div>
+
+                            <div class="lg:col-span-6 bg-slate-900/80 p-5 rounded-2xl border border-tealNeon/30 text-xs sm:text-sm flex flex-col gap-2">
+                                <h3 class="font-bold text-tealNeon text-base">5 คำถามประเมินเสรีภาพการพูด:</h3>
+                                <ul class="space-y-2 text-slate-300">
+                                    <li><i class="fa-solid fa-check text-tealNeon mr-2"></i> สิ่งที่พูดเป็นเรื่องจริงหรือไม่?</li>
+                                    <li><i class="fa-solid fa-check text-tealNeon mr-2"></i> ทำร้ายหรือทำลายใครหรือไม่?</li>
+                                    <li><i class="fa-solid fa-check text-tealNeon mr-2"></i> ละเมิดสิทธิของผู้อื่นหรือไม่?</li>
+                                    <li><i class="fa-solid fa-check text-tealNeon mr-2"></i> ผิดกฎหมาย (พ.ร.บ.คอมฯ / หมิ่นประมาท) หรือไม่?</li>
+                                    <li><i class="fa-solid fa-check text-tealNeon mr-2"></i> สร้างความเข้าใจผิดให้สังคมหรือไม่?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 16: วิจารณ์ vs Cyberbullying",
+                chapter: "PART 3: NETIQUETTE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">FEEDBACK ETHICS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">วิจารณ์เชิงสร้างสรรค์ vs Cyberbullying</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-emeraldNeon/10 rounded-2xl border border-emeraldNeon/30 flex flex-col gap-2">
+                                <span class="text-emeraldNeon font-bold font-tech text-base">Constructive Criticism</span>
+                                <p class="text-slate-200">“ระบบนี้ใช้งานยาก เพราะปุ่ม Submit ไม่ชัดเจน ควรปรับ UI”</p>
+                                <span class="text-xs text-emerald-300 font-semibold">เน้น: ปัญหา + เหตุผล + แนวทางแก้ไข</span>
+                            </div>
+
+                            <div class="p-4 bg-roseNeon/10 rounded-2xl border border-roseNeon/30 flex flex-col gap-2">
+                                <span class="text-roseNeon font-bold font-tech text-base">Cyberbullying / Harassment</span>
+                                <p class="text-slate-200">“คนทำระบบนี้ห่วยมาก ไร้ความสามารถ ลาออกไปเหอะ!”</p>
+                                <span class="text-xs text-rose-300 font-semibold">เน้น: โจมตีตัวบุคคล + อารมณ์ + ด้อยค่า</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-900 rounded-2xl border border-amberNeon/30 text-xs sm:text-sm flex flex-col gap-2">
+                            <span class="font-bold text-amberNeon">💡 MINI WORKSHOP: ปรับประโยคให้เป็น Professional Feedback</span>
+                            <div class="p-2.5 bg-slate-950 rounded-lg text-slate-400 italic">คำเดิม: “Website นี้ห่วยมาก คนทำไม่รู้เรื่องเลย”</div>
+                            <div class="p-2.5 bg-emeraldNeon/10 text-emeraldNeon rounded-lg font-medium">
+                                ปรับแก้: “เว็บไซต์มีปัญหาด้าน Navigation ทำให้ผู้ใช้ค้นหาเมนูได้ยาก ควรปรับโครงสร้างเมนูและเพิ่ม Search Function”
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 17: การโพสต์ภาพของผู้อื่น (Privacy & PDPA)",
+                chapter: "PART 3: NETIQUETTE",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PRIVACY & LEGAL CONTEXT</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">การโพสต์ภาพของผู้อื่น</h2>
+                            <p class="text-xs sm:text-sm font-bold text-roseNeon mt-0.5">“ถ่ายรูปได้ = มีสิทธิ์โพสต์หรือไม่?”</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-5 rounded-2xl border border-borderSlate text-xs sm:text-sm flex flex-col gap-2">
+                                <h3 class="font-bold text-tealNeon text-base">ปัจจัยที่ต้องพิจารณาก่อนโพสต์ภาพผู้อื่น:</h3>
+                                <ul class="space-y-2 text-slate-300">
+                                    <li><i class="fa-solid fa-circle-dot text-tealNeon mr-2"></i> บุคคลในภาพคือใคร (ผู้ใหญ่ / เด็ก / สาธารณชน)</li>
+                                    <li><i class="fa-solid fa-circle-dot text-tealNeon mr-2"></i> ถ่ายในบริบทและสถานที่ใด (พื้นที่ส่วนตัว / ที่สาธารณะ)</li>
+                                    <li><i class="fa-solid fa-circle-dot text-tealNeon mr-2"></i> มีความคาดหมายด้านความเป็นส่วนตัว (Privacy Expectation) แค่ไหน</li>
+                                    <li><i class="fa-solid fa-circle-dot text-tealNeon mr-2"></i> ก่อให้เกิดความเสียหาย หรือความอับอายหรือไม่</li>
+                                </ul>
+                            </div>
+
+                            <div class="lg:col-span-5 bg-slate-900/80 p-5 rounded-2xl border border-emeraldNeon/30 text-xs sm:text-sm flex flex-col gap-2">
+                                <h3 class="font-bold text-emeraldNeon text-base"><i class="fa-solid fa-gavel mr-1.5"></i> มุมมอง PDPA (พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล)</h3>
+                                <p class="text-slate-300 leading-relaxed">
+                                    อย่าสรุปว่า “ถ่ายรูปใคร = ผิด PDPA ทุกกรณี” เพราะต้องพิจารณาบริบท ฐานทางกฎหมาย วัตถุประสงค์ และผลกระทบต่อเจ้าของข้อมูลประกอบด้วย
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // --- PART 4: MEDIA LITERACY ---
+            {
+                title: "Slide 18: Media Literacy คืออะไร?",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PART 04: MEDIA LITERACY</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Media Literacy (การรู้เท่าทันสื่อ)</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-auto">
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-tealNeon/30 text-center">
+                                <span class="font-tech font-bold text-tealNeon text-xl">ACCESS</span>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-2">เข้าถึงสื่อและสารสนเทศได้อย่างทั่วถึง</p>
+                            </div>
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-emeraldNeon/30 text-center">
+                                <span class="font-tech font-bold text-emeraldNeon text-xl">ANALYZE</span>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-2">วิเคราะห์เจตนาและอคติ (Bias)</p>
+                            </div>
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-amberNeon/30 text-center">
+                                <span class="font-tech font-bold text-amberNeon text-xl">EVALUATE</span>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-2">ประเมินความน่าเชื่อถือและหลักฐาน</p>
+                            </div>
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-purpleNeon/30 text-center">
+                                <span class="font-tech font-bold text-purpleNeon text-xl">CREATE</span>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-2">สร้างสรรค์สื่ออย่างมีจริยธรรม</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-300">
+                            <span class="font-bold text-tealNeon">UNESCO Concept:</span> Media Literacy ช่วยให้บุคคลตัดสินใจจากข้อมูลจริง ตรวจสอบ Bias แยกข้อเท็จจริงออกจากความคิดเห็น และต่อต้าน Hate Speech
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 19: ทำไมคนฉลาดก็ถูก Fake News หลอกได้?",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs sm:text-sm tracking-wider">EMOTIONAL TRAPS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">ทำไมคนฉลาดก็ถูก Fake News หลอกได้?</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center text-xs sm:text-sm">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-5 rounded-2xl border border-roseNeon/30 flex flex-col gap-3">
+                                <h3 class="font-bold text-roseNeon text-base">เพราะ Fake News ไม่ได้ใช้แค่ “ข้อมูลผิด” แต่ใช้ “อารมณ์”</h3>
+                                <div class="grid grid-cols-3 gap-2 text-center text-slate-200 mt-1">
+                                    <span class="p-2.5 bg-roseNeon/20 rounded-xl font-bold">😱 กลัว</span>
+                                    <span class="p-2.5 bg-roseNeon/20 rounded-xl font-bold">😡 โกรธ</span>
+                                    <span class="p-2.5 bg-roseNeon/20 rounded-xl font-bold">⚡ ตื่นเต้น</span>
+                                    <span class="p-2.5 bg-roseNeon/20 rounded-xl font-bold">💔 สงสาร</span>
+                                    <span class="p-2.5 bg-roseNeon/20 rounded-xl font-bold">🎉 ดีใจ</span>
+                                    <span class="p-2.5 bg-roseNeon/20 rounded-xl font-bold">💢 เกลียด</span>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-6 bg-slate-900/80 p-5 rounded-2xl border border-amberNeon/30 flex flex-col gap-3">
+                                <span class="bg-amberNeon/20 text-amberNeon px-3 py-1 rounded text-xs font-bold font-tech self-start">ตัวอย่างคำดักอารมณ์</span>
+                                <p class="text-base sm:text-lg font-bold text-amberNeon italic">“ด่วน! อย่ากินอาหารชนิดนี้เด็ดขาด เพราะอาจเสียชีวิตในทันที!”</p>
+                                <p class="text-slate-300 leading-relaxed">คำว่า <strong>ด่วน / ห้าม / อันตราย / แชร์ต่อ</strong> ทำให้สมองส่วนอารมณ์ทำงานลัดขั้นตอนการคิดวิเคราะห์</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 20: Fake News ไม่ได้มีรูปแบบเดียว",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">UNESCO TAXONOMY</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">3 รูปแบบของข่าวที่ไม่ถูกต้อง (UNESCO)</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-amberNeon/40 flex flex-col justify-between">
+                                <div>
+                                    <span class="font-tech font-bold text-amberNeon text-sm">MISINFORMATION</span>
+                                    <h3 class="font-bold text-white mt-2 text-sm sm:text-base">ข้อมูลผิด โดย “ไร้เจตนาหลอก”</h3>
+                                    <p class="text-slate-400 mt-2">ผู้เผยแพร่เข้าใจผิดเอง จึงแชร์ต่อเพราะหวังดี</p>
+                                </div>
+                                <span class="mt-4 text-xs bg-amberNeon/10 text-amberNeon p-2 rounded-lg font-semibold text-center">ไม่มีเจตนาทำร้าย</span>
+                            </div>
+
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-roseNeon/40 flex flex-col justify-between">
+                                <div>
+                                    <span class="font-tech font-bold text-roseNeon text-sm">DISINFORMATION</span>
+                                    <h3 class="font-bold text-white mt-2 text-sm sm:text-base">ข้อมูลเท็จ โดย “ตั้งใจหลอกลวง”</h3>
+                                    <p class="text-slate-400 mt-2">ถูกสร้างขึ้นเพื่อทำลายชื่อเสียง โจมตี หรือผลประโยชน์</p>
+                                </div>
+                                <span class="mt-4 text-xs bg-roseNeon/10 text-roseNeon p-2 rounded-lg font-semibold text-center">เจตนาชั่วร้ายชัดเจน</span>
+                            </div>
+
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-purpleNeon/40 flex flex-col justify-between">
+                                <div>
+                                    <span class="font-tech font-bold text-purpleNeon text-sm">MALINFORMATION</span>
+                                    <h3 class="font-bold text-white mt-2 text-sm sm:text-base">ข้อมูลจริง แต่ “นำมาประจาน”</h3>
+                                    <p class="text-slate-400 mt-2">นำความลับส่วนบุคคลที่เป็นความจริงมาประจานให้เสียหาย</p>
+                                </div>
+                                <span class="mt-4 text-xs bg-purpleNeon/10 text-purpleNeon p-2 rounded-lg font-semibold text-center">เรื่องจริงที่ใช้ทำร้าย</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 21: ตัวอย่าง 3 รูปแบบ (Cases)",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">CASE COMPARISON</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">ตัวอย่างกรณีศึกษา 3 รูปแบบ</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+                                <span class="text-amberNeon font-bold font-tech text-sm">CASE 1: Misinformation</span>
+                                <p class="text-slate-300 mt-3 leading-relaxed">
+                                    นักศึกษาส่งข้อความในแชทกลุ่มว่า “พรุ่งนี้งดคลาสอาจารย์ป่วย” เพราะฟังเพื่อนพูดผิดมา โดยไม่มีเจตนาหลอกใคร
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+                                <span class="text-roseNeon font-bold font-tech text-sm">CASE 2: Disinformation</span>
+                                <p class="text-slate-300 mt-3 leading-relaxed">
+                                    สร้างเว็บข่าวปลอมว่า “บริษัทคู่แข่งกำลังจะล้มละลาย” เพื่อปั่นราคาหุ้นและทำลายความน่าเชื่อถือ
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+                                <span class="text-purpleNeon font-bold font-tech text-sm">CASE 3: Malinformation</span>
+                                <p class="text-slate-300 mt-3 leading-relaxed">
+                                    แฮกเอารูปถ่ายแชทส่วนตัวจริงๆ ของเพื่อนมาโพสต์ลง Twitter เพื่อทำให้อับอายและถูกรุมด่า
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 22: เทคนิคตรวจสอบข่าวปลอม (C.R.A.A.P. Test)",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">EVALUATION TOOL</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">C.R.A.A.P. Test</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-tealNeon/30 text-center">
+                                <div class="font-tech font-extrabold text-tealNeon text-2xl">C</div>
+                                <strong class="text-white block mt-1 text-sm">Currency</strong>
+                                <span class="text-slate-400 text-xs mt-1 block">ข้อมูลใหม่แค่ไหน? วันที่เท่าไหร่</span>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon/30 text-center">
+                                <div class="font-tech font-extrabold text-emeraldNeon text-2xl">R</div>
+                                <strong class="text-white block mt-1 text-sm">Relevance</strong>
+                                <span class="text-slate-400 text-xs mt-1 block">ตรงกับคำถามหรือประเด็นไหม</span>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-amberNeon/30 text-center">
+                                <div class="font-tech font-extrabold text-amberNeon text-2xl">A</div>
+                                <strong class="text-white block mt-1 text-sm">Authority</strong>
+                                <span class="text-slate-400 text-xs mt-1 block">ใครเป็นผู้เผยแพร่ น่าเชื่อถือไหม</span>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-purpleNeon/30 text-center">
+                                <div class="font-tech font-extrabold text-purpleNeon text-2xl">A</div>
+                                <strong class="text-white block mt-1 text-sm">Accuracy</strong>
+                                <span class="text-slate-400 text-xs mt-1 block">มีหลักฐานอ้างอิงหรือไม่</span>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-roseNeon/30 text-center">
+                                <div class="font-tech font-extrabold text-roseNeon text-2xl">P</div>
+                                <strong class="text-white block mt-1 text-sm">Purpose</strong>
+                                <span class="text-slate-400 text-xs mt-1 block">สร้างขึ้นมาเพื่อวัตถุประสงค์อะไร</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 23: ตรวจข่าวด้วย 7 คำถาม",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">CHECKLIST</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">7 คำถามต้องตอบก่อนกดแชร์</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-auto text-xs sm:text-sm">
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><span class="text-tealNeon font-bold mr-2">1.</span> ใครเป็นคนเผยแพร่?</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><span class="text-tealNeon font-bold mr-2">2.</span> แหล่งต้นฉบับอยู่ที่ไหน?</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><span class="text-tealNeon font-bold mr-2">3.</span> วันที่เผยแพร่คือเมื่อไร?</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><span class="text-tealNeon font-bold mr-2">4.</span> มีสำนักข่าวอื่นรายงานไหม?</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><span class="text-tealNeon font-bold mr-2">5.</span> มีหลักฐานประกอบหรือไม่?</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><span class="text-tealNeon font-bold mr-2">6.</span> พาดหัวแรงเกินเนื้อหาไหม?</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-tealNeon/40 col-span-full font-bold text-emeraldNeon">
+                                <span class="text-tealNeon font-bold mr-2">7.</span> ผู้เผยแพร่ต้องการให้เราทำอะไร (โอนเงิน / เกลียดใคร / แชร์ต่อ)?
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 24: Reverse Image Search & Context Verification",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PRACTICAL TOOLS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Reverse Image Search & Context</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center text-xs sm:text-sm">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-5 rounded-2xl border border-slate-800 flex flex-col gap-2">
+                                <span class="text-roseNeon font-bold font-tech">EXAMPLE</span>
+                                <p class="text-slate-200">ภาพน้ำท่วมใหญ่ปี 2020 ถูกนำมาโพสต์ในปี 2026 พร้อมข้อความ “น้ำท่วมกรุงเทพวันนี้ ด่วน!”</p>
+                                <p class="text-amberNeon font-bold">ภาพเป็นภาพจริง แต่ <strong>บริบท (Context) เป็นเท็จ</strong></p>
+                            </div>
+
+                            <div class="lg:col-span-6 bg-slate-900/80 p-5 rounded-2xl border border-tealNeon/30 flex flex-col gap-2">
+                                <span class="text-tealNeon font-bold font-tech">MINI LAB TOOLS</span>
+                                <div class="grid grid-cols-2 gap-2 text-slate-300">
+                                    <span class="p-2.5 bg-slate-800 rounded-lg flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-tealNeon"></i> Google Lens</span>
+                                    <span class="p-2.5 bg-slate-800 rounded-lg flex items-center gap-2"><i class="fa-solid fa-image text-tealNeon"></i> TinEye</span>
+                                    <span class="p-2.5 bg-slate-800 rounded-lg flex items-center gap-2"><i class="fa-solid fa-check-double text-tealNeon"></i> Fact-check Web</span>
+                                    <span class="p-2.5 bg-slate-800 rounded-lg flex items-center gap-2"><i class="fa-solid fa-camera-retro text-tealNeon"></i> EXIF Reader</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 25: AI ทำให้ Fake News ซับซ้อนขึ้นอย่างไร?",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs sm:text-sm tracking-wider">AI RISKS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">AI กับความซับซ้อนของ Fake News</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto text-xs sm:text-sm">
+                            <div class="p-5 bg-slate-900/80 rounded-2xl border border-roseNeon/30 space-y-2">
+                                <h3 class="font-bold text-roseNeon text-base">สิ่งที่ AI (GenAI) สร้างได้ในคลิกเดียว:</h3>
+                                <p class="text-slate-300">• ภาพบุคคลที่ไม่เคยมีจริงบนโลก</p>
+                                <p class="text-slate-300">• เสียงเลียนแบบคนรู้จัก / ดารา</p>
+                                <p class="text-slate-300">• Deepfake Video ข่าวปลอม</p>
+                                <p class="text-slate-300">• Chatbot-generated Propaganda</p>
+                            </div>
+
+                            <div class="p-5 bg-slate-900/80 rounded-2xl border border-amberNeon/30 flex flex-col justify-center gap-2 text-center">
+                                <div class="text-3xl text-amberNeon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <h3 class="font-bold text-amberNeon text-base">“เห็นภาพ ≠ เรื่องจริง”</h3>
+                                <h3 class="font-bold text-amberNeon text-base">“ได้ยินเสียง ≠ เจ้าของเสียงพูดจริง”</h3>
+                                <p class="text-xs text-slate-400 mt-1">UNESCO ระบุว่า Media Literacy เป็นเครื่องมือสำคัญที่สุดในการรับมือความเสี่ยงด้าน AI</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 26: Deepfake Case Study",
+                chapter: "PART 4: MEDIA LITERACY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-roseNeon text-xs sm:text-sm tracking-wider">CASE ANALYSIS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Deepfake Case Study</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 my-auto items-center text-xs sm:text-sm">
+                            <div class="lg:col-span-6 bg-slate-900/80 p-5 rounded-2xl border border-roseNeon/30 space-y-2">
+                                <span class="bg-roseNeon/20 text-roseNeon px-3 py-1 rounded text-xs font-bold font-tech">SITUATION</span>
+                                <p class="text-slate-200 mt-1">มี Video Clip นักการเมืองพูดว่า “ขอให้ประชาชนโอนเงินเข้าบัญชีนี้เพื่อรับเงินเยียวยาด่วน” ดูสมจริงมาก!</p>
+                            </div>
+
+                            <div class="lg:col-span-6 bg-slate-900/80 p-5 rounded-2xl border border-tealNeon/30 space-y-2 text-slate-300">
+                                <h3 class="font-bold text-tealNeon text-base">สิ่งที่ต้องตรวจสอบก่อนเชื่อ:</h3>
+                                <div>1. Official Source / ช่องทางทางการ</div>
+                                <div>2. การขยับของปาก (Lip-sync) และเงาในภาพ</div>
+                                <div>3. จังหวะการกะพริบตาและสังเกตเสียงสังเคราะห์</div>
+                                <div>4. ข่าวจากสำนักข่าวหลักหลายแห่งยืนยันตรงกันหรือไม่</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // --- PART 5: DIGITAL PUBLIC RESPONSIBILITY & LAWS ---
+            {
+                title: "Slide 27: จิตสาธารณะในโลก Digital",
+                chapter: "PART 5: RESPONSIBILITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PART 05: DIGITAL PUBLIC RESPONSIBILITY</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">จิตสาธารณะในโลก Digital</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon/30">
+                                <h3 class="font-bold text-emeraldNeon font-tech text-sm sm:text-base">Digital Volunteering</h3>
+                                <p class="text-slate-300 mt-1">ช่วยประชาสัมพันธ์คนหาย แจ้งเตือนภัยพิบัติให้ชุมชน</p>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon/30">
+                                <h3 class="font-bold text-emeraldNeon font-tech text-sm sm:text-base">Crowdsourcing</h3>
+                                <p class="text-slate-300 mt-1">บริจาคออนไลน์ ระดมทุนช่วยเหลือสังคมอย่างถูกต้อง</p>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon/30">
+                                <h3 class="font-bold text-emeraldNeon font-tech text-sm sm:text-base">Digital Knowledge Sharing</h3>
+                                <p class="text-slate-300 mt-1">แบ่งปันความรู้ สอนผู้สูงอายุใช้ Digital Banking ปลอดภัย</p>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon/30">
+                                <h3 class="font-bold text-emeraldNeon font-tech text-sm sm:text-base">Scam Reporting</h3>
+                                <p class="text-slate-300 mt-1">รายงานเพจมิจฉาชีพ เพื่อป้องกันไม่ให้คนอื่นตกเป็นเหยื่อ</p>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon/30 col-span-full sm:col-span-2">
+                                <h3 class="font-bold text-emeraldNeon font-tech text-sm sm:text-base">Fact Checking Assistance</h3>
+                                <p class="text-slate-300 mt-1">ช่วยส่งข้อมูลที่ถูกต้องเตือนภัยคนในครอบครัวก่อนโดนหลอก</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 28: จาก Digital Consumer → Digital Contributor",
+                chapter: "PART 5: RESPONSIBILITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">CONTRIBUTOR MINDSET</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Digital Consumer vs Digital Contributor</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-slate-800">
+                                <span class="text-slate-400 font-bold font-tech">Digital Consumer</span>
+                                <p class="text-slate-300 mt-2 font-bold text-base">ดู → Like → Share (รับข้อมูลเพียงอย่างเดียว)</p>
+                            </div>
+
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-emeraldNeon/40">
+                                <span class="text-emeraldNeon font-bold font-tech">Digital Contributor</span>
+                                <p class="text-emeraldNeon mt-2 font-bold text-base">สร้าง → ตรวจสอบ → ช่วยเหลือ → แก้ปัญหา → สร้างคุณค่า</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-900/80 rounded-xl border border-tealNeon/30 text-xs sm:text-sm text-slate-300">
+                            <span class="font-bold text-tealNeon">ตัวอย่างแรงบันดาลใจ:</span> แทนที่จะโพสต์บ่นว่า “คนแก่โดนหลอกมิจฉาชีพอีกแล้ว” นักศึกษา IT สามารถรวมตัวกันทำ <strong>“คู่มือป้องกัน Scam สำหรับผู้สูงอายุ”</strong> ให้ชุมชนใช้งานได้จริง
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 29: Digital Citizen ที่ดีต้องเคารพ “สิทธิของผู้อื่น”",
+                chapter: "PART 5: RESPONSIBILITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">RIGHTS & RESPECT</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">7 สิทธิของผู้อื่นที่ต้องเคารพ</h2>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto text-xs sm:text-sm">
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><strong class="text-tealNeon block text-sm">1. Privacy</strong>ความเป็นส่วนตัว</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><strong class="text-tealNeon block text-sm">2. Dignity</strong>ศักดิ์ศรีความเป็นมนุษย์</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><strong class="text-tealNeon block text-sm">3. Copyright</strong>ลิขสิทธิ์และผลงาน</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><strong class="text-tealNeon block text-sm">4. Freedom</strong>เสรีภาพในการแสดงออก</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><strong class="text-tealNeon block text-sm">5. Equality</strong>ความเท่าเทียม ไม่เลือกปฏิบัติ</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800"><strong class="text-tealNeon block text-sm">6. Safety</strong>ความปลอดภัย ไม่สร้างความเสี่ยง</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-emeraldNeon/40 col-span-2"><strong class="text-emeraldNeon block text-sm">7. Consent</strong>การขอความยินยอมเสมอเมื่อเกี่ยวข้องกับบุคคลอื่น</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 30: กฎหมายกับจริยธรรม",
+                chapter: "PART 5: RESPONSIBILITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">LEGAL VS ETHICAL</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Is it Legal? vs Is it Ethical?</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto text-xs sm:text-sm">
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-tealNeon/30">
+                                <h3 class="font-bold text-tealNeon text-base font-tech">LEGAL</h3>
+                                <p class="text-slate-300 mt-2 leading-relaxed">สิ่งที่กฎหมายอนุญาตหรือมีบทลงโทษบังคับชัดเจนทางอาญา/แพ่ง/ปกครอง</p>
+                            </div>
+
+                            <div class="p-5 bg-slate-900 rounded-2xl border border-purpleNeon/30">
+                                <h3 class="font-bold text-purpleNeon text-base font-tech">ETHICAL</h3>
+                                <p class="text-slate-300 mt-2 leading-relaxed">สิ่งที่ควรหรือไม่ควรทำตามหลักคุณธรรม มารยาท และความรับผิดชอบต่อส่วนรวม</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-900/80 rounded-xl border border-amberNeon/30 text-xs sm:text-sm text-slate-300">
+                            <strong>ประเด็นสำคัญ:</strong> การแอบโพสต์เรื่องส่วนตัวเพื่อนบางอย่างอาจไม่ได้ผิดกฎหมายทันที... แต่คำถามสำคัญคือ <strong>“สมควรทำหรือไม่?”</strong>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 31: กฎหมายที่เกี่ยวข้องกับ Digital Citizenship ในไทย",
+                chapter: "PART 5: RESPONSIBILITY",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">THAI DIGITAL LAWS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">กฎหมายดิจิทัลไทยที่ควรรู้</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+                                <strong class="text-emeraldNeon font-tech block text-base">1. PDPA (พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562)</strong>
+                                <p class="text-slate-300 mt-1">การเก็บรวบรวม ใช้ หรือเปิดเผยข้อมูลส่วนบุคคลต้องมีฐานทางกฎหมายหรือความยินยอม</p>
+                            </div>
+
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+                                <strong class="text-roseNeon font-tech block text-base">2. พ.ร.บ. คอมพิวเตอร์ (มาตรา 14)</strong>
+                                <p class="text-slate-300 mt-1">ความผิดนำเข้าข้อมูลคอมพิวเตอร์ปลอม เท็จ สแปม หรือก่อความเสียหายแก่ประชาชน</p>
+                            </div>
+
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+                                <strong class="text-amberNeon font-tech block text-base">3. กฎหมายลิขสิทธิ์</strong>
+                                <p class="text-slate-300 mt-1">การนำภาพ เพลง วิดีโอ โค้ด ซอฟต์แวร์ของผู้อื่นมาใช้งานโดยไม่ได้รับอนุญาต</p>
+                            </div>
+
+                            <div class="p-4 bg-slate-900/80 rounded-2xl border border-slate-800">
+                                <strong class="text-purpleNeon font-tech block text-base">4. หมิ่นประมาท / อาชญากรรมไซเบอร์</strong>
+                                <p class="text-slate-300 mt-1">การโพสต์ด่าทอ ประจาน ฉ้อโกง คุกคามออนไลน์</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // --- PART 6: SAFETY & ACTION ---
+            {
+                title: "Slide 32: Digital Safety เป็นความรับผิดชอบร่วมกัน",
+                chapter: "PART 6: SAFETY & ACTION",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">PART 06: SHARED SAFETY</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">Digital Safety เป็นความรับผิดชอบร่วมกัน</h2>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-auto text-xs sm:text-sm text-center">
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800"><strong class="text-tealNeon font-tech block text-base">User</strong>ผู้ใช้งาน</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800"><strong class="text-tealNeon font-tech block text-base">University</strong>สถาบันศึกษา</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800"><strong class="text-tealNeon font-tech block text-base">Organization</strong>องค์กรเอกชน</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800"><strong class="text-tealNeon font-tech block text-base">Government</strong>ภาครัฐ</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800"><strong class="text-tealNeon font-tech block text-base">Platform</strong>ผู้ให้บริการ</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon font-bold"><strong class="text-emeraldNeon font-tech block text-base">Society</strong>สังคมโดยรวม</div>
+                        </div>
+
+                        <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-300">
+                            <span class="font-bold text-tealNeon">UNICEF Thailand:</span> ความปลอดภัยไซเบอร์ต้องอาศัยทั้งเทคโนโลยี (MFA, Software Update) และพฤติกรรมมนุษย์ (ตรวจสอบข่าวก่อนแชร์, เคารพสิทธิ)
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 33: 8 พฤติกรรมของ Digital Citizen ที่ปลอดภัย",
+                chapter: "PART 6: SAFETY & ACTION",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">SAFETY HABITS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">8 พฤติกรรมความปลอดภัยทางไซเบอร์</h2>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto text-xs sm:text-sm">
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800">1. Strong Password</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800">2. เปิดใช้งาน MFA/2FA</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800">3. Software Update</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800">4. Privacy Settings</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800">5. Phishing Awareness</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800">6. Verify Information</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800">7. Backup ข้อมูลสำคัญ</div>
+                            <div class="p-3.5 bg-slate-900 rounded-xl border border-emeraldNeon font-bold text-emeraldNeon">8. พบผิดปกติ → Report</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 34: เมื่อพบ Cyberbullying ควรทำอย่างไร?",
+                chapter: "PART 6: SAFETY & ACTION",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">UNICEF GUIDELINES</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">STOP – SAVE – BLOCK – REPORT – TELL</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 my-auto text-xs sm:text-sm">
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-roseNeon/40 text-center">
+                                <strong class="text-roseNeon font-tech block text-base sm:text-lg">STOP</strong>
+                                <span class="text-slate-300 text-xs mt-1 block">หยุดตอบโต้ด้วยอารมณ์</span>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-amberNeon/40 text-center">
+                                <strong class="text-amberNeon font-tech block text-base sm:text-lg">SAVE</strong>
+                                <span class="text-slate-300 text-xs mt-1 block">แคปหน้าจอเก็บหลักฐาน</span>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-tealNeon/40 text-center">
+                                <strong class="text-tealNeon font-tech block text-base sm:text-lg">BLOCK</strong>
+                                <span class="text-slate-300 text-xs mt-1 block">กด Block บัญชีผู้กระทำ</span>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-purpleNeon/40 text-center">
+                                <strong class="text-purpleNeon font-tech block text-base sm:text-lg">REPORT</strong>
+                                <span class="text-slate-300 text-xs mt-1 block">รายงานต่อ Platform</span>
+                            </div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon/40 text-center">
+                                <strong class="text-emeraldNeon font-tech block text-base sm:text-lg">TELL</strong>
+                                <span class="text-slate-300 text-xs mt-1 block">บอกผู้ใหญ่ / อาจารย์ / ตำรวจ</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 35: สังคมดิจิทัลที่ดีเกิดจาก “พฤติกรรมเล็ก ๆ”",
+                chapter: "PART 6: SAFETY & ACTION",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4">
+                        <div>
+                            <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider">MICRO HABITS</span>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">ทุกคนสร้างสังคมดิจิทัลที่ดีได้</h2>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-auto text-xs sm:text-sm font-semibold text-center">
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800">Think Before Click</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800">Verify Before Share</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800">Respect Before Comment</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800">Protect Before Publish</div>
+                            <div class="p-4 bg-slate-900 rounded-2xl border border-emeraldNeon text-emeraldNeon">Help Before Ignore</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Slide 36: Final Challenge & แบบฝึกหัด 5 ข้อ",
+                chapter: "FINAL",
+                html: `
+                    <div class="flex flex-col justify-between h-full py-1 gap-4 overflow-y-auto pr-1">
+                        <div>
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <span class="font-tech text-tealNeon text-xs sm:text-sm tracking-wider font-bold uppercase bg-tealNeon/10 border border-tealNeon/20 px-3 py-1 rounded-full">FINAL CHALLENGE & WRITTEN ASSIGNMENT</span>
+                                <span class="text-xs text-slate-400"><i class="fa-solid fa-pen-to-square text-amberNeon mr-1"></i> แบบฝึกหัดท้ายบทเรียน (5 ข้อ)</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">คุณเป็น Digital Citizen แบบไหน? & แบบฝึกหัด</h2>
+                        </div>
+
+                        <!-- Top Section: Core Mindset & Self-Assessment Summary -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm">
+                            <div class="lg:col-span-7 bg-slate-900/80 p-4 rounded-2xl border border-borderSlate space-y-2">
+                                <h3 class="font-bold text-tealNeon text-sm sm:text-base font-tech flex items-center gap-2">
+                                    <i class="fa-solid fa-compass"></i> BE A RESPONSIBLE DIGITAL CITIZEN
+                                </h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-slate-300">
+                                    <span class="p-2 bg-slate-800/80 rounded-lg border border-slate-700/60">• <strong>THINK</strong> - คิดก่อนทำ</span>
+                                    <span class="p-2 bg-slate-800/80 rounded-lg border border-slate-700/60">• <strong>VERIFY</strong> - ตรวจสอบก่อนเชื่อ</span>
+                                    <span class="p-2 bg-slate-800/80 rounded-lg border border-slate-700/60">• <strong>RESPECT</strong> - เคารพผู้อื่น</span>
+                                    <span class="p-2 bg-slate-800/80 rounded-lg border border-slate-700/60">• <strong>PROTECT</strong> - ปกป้องข้อมูล</span>
+                                    <span class="p-2 bg-slate-800/80 rounded-lg border border-slate-700/60">• <strong>COMMUNICATE</strong> - สื่อสารสร้างสรรค์</span>
+                                    <span class="p-2 bg-slate-800/80 rounded-lg border border-slate-700/60">• <strong>PARTICIPATE</strong> - ร่วมสร้างสังคม</span>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-950 p-4 rounded-2xl border border-emeraldNeon/30 flex flex-col justify-center text-center gap-1">
+                                <p class="text-xs sm:text-sm font-semibold text-slate-200 italic">
+                                    “Technology gives us power. Digital Citizenship teaches us how to use that power responsibly.”
+                                </p>
+                                <p class="text-[11px] text-emeraldNeon">
+                                    “เทคโนโลยีทำให้เรามีพลัง แต่ความเป็นพลเมืองดิจิทัลสอนให้เราใช้พลังนั้นอย่างรับผิดชอบ”
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Main Written Exercises Grid (5 Questions) -->
+                        <div class="bg-slate-900/90 p-4 rounded-2xl border border-tealNeon/30 flex flex-col gap-3">
+                            <h3 class="font-bold text-amberNeon text-sm sm:text-base font-tech flex items-center gap-2 border-b border-slate-800 pb-2">
+                                <i class="fa-solid fa-clipboard-question text-tealNeon"></i> แบบฝึกหัดทบทวนความรู้ 5 ข้อ (Written Essay Assignments)
+                            </h3>
+
+                            <div class="grid grid-cols-1 gap-3 text-xs sm:text-sm">
+                                
+                                <!-- Question 1 -->
+                                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-tealNeon/20 text-tealNeon px-2.5 py-0.5 rounded text-[11px] font-bold font-tech">ข้อ 1: ความเข้าใจ (Concept Understanding)</span>
+                                        <button onclick="revealAnswer('written_ans_1')" class="text-[11px] text-slate-400 hover:text-tealNeon underline flex items-center gap-1">
+                                            <i class="fa-solid fa-lightbulb text-amberNeon"></i> แนวทางการตอบ
+                                        </button>
+                                    </div>
+                                    <p class="text-slate-200 font-medium leading-relaxed">
+                                        อธิบายความหมายของ <strong>Digital Citizenship</strong> และอธิบายว่าการเป็น Digital Citizen แตกต่างจากการเป็นเพียงผู้ใช้งานเทคโนโลยี (Digital User) อย่างไร? <em>(พร้อมยกตัวอย่างประกอบอย่างน้อย 3 ตัวอย่าง)</em>
+                                    </p>
+                                    <div id="written_ans_1" class="hidden p-3 bg-slate-900 rounded-lg border border-tealNeon/20 text-[11px] text-teal-300 leading-relaxed">
+                                        <strong>แนวทางตอบ:</strong> Digital User มุ่งเน้นเพียงความสามารถในการใช้อุปกรณ์/แอปพลิเคชัน (Technical Capability) ส่วน Digital Citizen คำนึงถึงจริยธรรม ความรับผิดชอบต่อส่วนรวม กฎหมาย และสิทธิผู้อื่น (Ethical Responsibility) <br>
+                                        <strong>ตัวอย่าง:</strong> 1) User แค่แชร์ข่าวไวรัล vs Citizen ตรวจสอบแหล่งข่าวก่อนแชร์, 2) User ถ่ายรูปคนอื่นลง TikTok ขำๆ vs Citizen ขอ Consent ก่อนโพสต์, 3) User เมนต์ด่าตามอารมณ์ vs Citizen แสดงความคิดเห็นแบบ Constructive Feedback
+                                    </div>
+                                </div>
+
+                                <!-- Question 2 -->
+                                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-emeraldNeon/20 text-emeraldNeon px-2.5 py-0.5 rounded text-[11px] font-bold font-tech">ข้อ 2: การประยุกต์ใช้ (Practical Application)</span>
+                                        <button onclick="revealAnswer('written_ans_2')" class="text-[11px] text-slate-400 hover:text-emeraldNeon underline flex items-center gap-1">
+                                            <i class="fa-solid fa-lightbulb text-amberNeon"></i> แนวทางการตอบ
+                                        </button>
+                                    </div>
+                                    <p class="text-slate-200 font-medium leading-relaxed">
+                                        คุณได้รับข้อความบน Social Media ว่า <em>“ด่วน! รัฐบาลประกาศให้หยุดใช้ Mobile Banking ทุกธนาคารเนื่องจากระบบถูก Hack ให้แชร์ต่อเพื่อเตือนคนอื่น”</em> คุณจะมีขั้นตอนตรวจสอบข้อความนี้อย่างไรอย่างน้อย 5 ขั้นตอน?
+                                    </p>
+                                    <div id="written_ans_2" class="hidden p-3 bg-slate-900 rounded-lg border border-emeraldNeon/20 text-[11px] text-emerald-300 leading-relaxed">
+                                        <strong>แนวทางตอบ 5 ขั้นตอน:</strong> 1) <strong>STOP</strong> ยับยั้งอารมณ์ตกใจ ไม่กดส่งต่อทันที, 2) <strong>Check Source</strong> ดูว่าผู้โพสต์เป็นใคร มีอ้างอิงประกาศจากธนาคารแห่งประเทศไทย (ธปท.) หรือไม่, 3) <strong>Cross-Check</strong> ค้นหาข่าวจากสำนักข่าวหลักหรือเว็บทางการของธนาคาร, 4) <strong>Observe Emotional Language</strong> สังเกตคำดักอารมณ์ เช่น "ด่วนที่สุด", "แชร์ต่อทันที", 5) <strong>Verify/Report</strong> สอบถาม Call Center ธนาคาร และแจ้งเตือนผู้ส่งว่าข้อมูลยังไม่ได้รับการยืนยัน
+                                    </div>
+                                </div>
+
+                                <!-- Question 3 -->
+                                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-amberNeon/20 text-amberNeon px-2.5 py-0.5 rounded text-[11px] font-bold font-tech">ข้อ 3: คิดวิเคราะห์ (Critical Analysis)</span>
+                                        <button onclick="revealAnswer('written_ans_3')" class="text-[11px] text-slate-400 hover:text-amberNeon underline flex items-center gap-1">
+                                            <i class="fa-solid fa-lightbulb text-amberNeon"></i> แนวทางการตอบ
+                                        </button>
+                                    </div>
+                                    <p class="text-slate-200 font-medium leading-relaxed">
+                                        นักศึกษาคนหนึ่งโพสต์ภาพเพื่อนขณะนอนหลับในห้องเรียนลงโซเชียลมีเดียโดยไม่ได้รับอนุญาต และอ้างว่า <em>“โพสต์เพื่อความสนุก ไม่ได้ตั้งใจทำร้ายใคร”</em> จงวิเคราะห์ประเด็นทางจริยธรรมและข้อกฎหมายที่ต้องพิจารณา
+                                    </p>
+                                    <div id="written_ans_3" class="hidden p-3 bg-slate-900 rounded-lg border border-amberNeon/20 text-[11px] text-amber-300 leading-relaxed">
+                                        <strong>ประเด็นจริยธรรม:</strong> ละเมิดความเป็นส่วนตัว (Privacy), ไม่เคารพศักดิ์ศรีความเป็นมนุษย์ (Dignity), ขาดความเห็นอกเห็นใจ (Empathy) ทำให้เพื่อนอับอาย <br>
+                                        <strong>ประเด็นกฎหมาย:</strong> 1) <strong>PDPA:</strong> การเผยแพร่ภาพถ่ายบุคคลโดยไม่มีฐานทางกฎหมายหรือ Consent และสร้างผลกระทบต่อเจ้าของข้อมูล, 2) <strong>พ.ร.บ. คอมพิวเตอร์ มาตรา 16:</strong> หากมีการตัดต่อหรือทำให้ผู้อื่นเสียชื่อเสียง ถูกดูหมิ่น หรืออับอาย, 3) <strong>ประมวลกฎหมายอาญา:</strong> ความผิดฐานหมิ่นประมาท
+                                    </div>
+                                </div>
+
+                                <!-- Question 4 -->
+                                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-purpleNeon/20 text-purpleNeon px-2.5 py-0.5 rounded text-[11px] font-bold font-tech">ข้อ 4: Case Analysis (การแก้ปัญหาระบบ)</span>
+                                        <button onclick="revealAnswer('written_ans_4')" class="text-[11px] text-slate-400 hover:text-purpleNeon underline flex items-center gap-1">
+                                            <i class="fa-solid fa-lightbulb text-amberNeon"></i> แนวทางการตอบ
+                                        </button>
+                                    </div>
+                                    <p class="text-slate-200 font-medium leading-relaxed">
+                                        มีข่าวปลอมเกี่ยวกับมหาวิทยาลัยระบุว่า <em>“พรุ่งนี้งดสอบและยกเลิกคลาสทั้งหมดเนื่องจากเหตุฉุกเฉิน”</em> ถูกเผยแพร่และมีนักศึกษาแชร์ต่อหลายร้อยคน หากคุณเป็น IT Student + Digital Citizen จงออกแบบแนวทางแก้ไขปัญหาอย่างเป็นระบบ
+                                    </p>
+                                    <div id="written_ans_4" class="hidden p-3 bg-slate-900 rounded-lg border border-purpleNeon/20 text-[11px] text-purple-300 leading-relaxed">
+                                        <strong>กระบวนการแก้ไข 6 มิติ:</strong> 1) <strong>Fact Verification:</strong> ติดต่อสำนักงาน registrar/คณะเพื่อยืนยันข้อเท็จจริง, 2) <strong>Halt Spreading:</strong> โพสต์แจ้งเตือนในกลุ่มแชทเพื่อยับยั้งการแชร์ต่อ, 3) <strong>Official Communication:</strong> ประสานเพจมหาวิทยาลัยออกประกาศชี้แจงทางการ, 4) <strong>Prevention:</strong> ทำ Infographic สรุปวิธีเช็กข่าวจริงของมหาวิทยาลัย, 5) <strong>Ethical & Legal Consideration:</strong> เตือนผู้สร้างข่าวเรื่องความผิด พ.ร.บ.คอมฯ มาตรา 14, 6) <strong>Public Responsibility:</strong> ช่วยตอบคำถามเพื่อนๆ เพื่อลดความสับสน
+                                    </div>
+                                </div>
+
+                                <!-- Question 5 -->
+                                <div class="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="bg-roseNeon/20 text-roseNeon px-2.5 py-0.5 rounded text-[11px] font-bold font-tech">ข้อ 5: Critical Thinking Essay (การคิดเชิงวิพากษ์)</span>
+                                        <button onclick="revealAnswer('written_ans_5')" class="text-[11px] text-slate-400 hover:text-roseNeon underline flex items-center gap-1">
+                                            <i class="fa-solid fa-lightbulb text-amberNeon"></i> แนวทางการตอบ
+                                        </button>
+                                    </div>
+                                    <p class="text-slate-200 font-medium leading-relaxed">
+                                        วิเคราะห์ประเด็น <strong>“ทุกคนมีสิทธิ์แสดงความคิดเห็นบน Internet แต่ทุกความคิดเห็นควรได้รับการปกป้องหรือไม่?”</strong> โดยเชื่อมโยง Freedom of Expression, Cyberbullying, Hate Speech, กฎหมาย และจริยธรรม
+                                    </p>
+                                    <div id="written_ans_5" class="hidden p-3 bg-slate-900 rounded-lg border border-roseNeon/20 text-[11px] text-rose-300 leading-relaxed">
+                                        <strong>โครงสร้าง Essay:</strong> <br>
+                                        • <strong>หลักการ:</strong> เสรีภาพการแสดงออก (Freedom of Expression) เป็นสิทธิขั้นพื้นฐาน แต่ไม่ได้ไร้ขอบเขต (Freedom of Speech ≠ Freedom from Responsibility)<br>
+                                        • <strong>เส้นแบ่ง:</strong> ความคิดเห็นที่ควรรักษาสิทธิ์คือการวิจารณ์เชิงสร้างสรรค์ (Constructive Criticism) ส่วนความคิดเห็นที่ไม่ควรได้รับ protection คือ Hate Speech, Cyberbullying, การสร้างความเกลียดชัง และข่าวลวงที่สร้าง Harm ต่อสังคม<br>
+                                        • <strong>สรุป:</strong> กฎหมายและจริยธรรมต้องทำงานคู่กัน การใช้เสรีภาพต้องไม่ไปละเมิดสิทธิ์ ศักดิ์ศรี หรือสร้างความเสียหายต่อผู้อื่น
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Footer References -->
+                        <div class="p-2.5 bg-slate-900/50 rounded-xl border border-slate-800 text-[11px] text-slate-400 text-center">
+                            แหล่งอ้างอิงหลัก: ETDA Digital Citizen Framework | UNESCO MIL Framework | UNICEF Thailand Online Safety Manual | GPPC (PDPA Thailand)
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        function renderSidebar() {
+            const listContainer = document.getElementById("sidebar-list");
+            listContainer.innerHTML = "";
+            slides.forEach((slide, index) => {
+                const btn = document.createElement("button");
+                btn.className = `text-left text-xs sm:text-sm p-3 rounded-xl border transition-all flex justify-between items-center w-full ${
+                    index === currentSlideIndex 
+                        ? "bg-tealNeon/10 border-tealNeon text-tealNeon font-bold" 
+                        : "bg-slate-900 border-borderSlate hover:border-slate-500 text-slate-400"
+                }`;
+                btn.onclick = () => {
+                    goToSlide(index);
+                    if (window.innerWidth < 640) {
+                        toggleSidebar();
+                    }
+                };
+                
+                const titleText = slide.title.length > 28 ? slide.title.substring(0, 28) + "..." : slide.title;
+                btn.innerHTML = `
+                    <span>${titleText}</span>
+                    <span class="font-tech text-[10px] sm:text-xs bg-slate-800 px-2 py-0.5 rounded text-slate-500">${slide.chapter}</span>
+                `;
+                listContainer.appendChild(btn);
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("translate-x-full");
+        }
+
+        function renderSlide() {
+            const currentSlide = slides[currentSlideIndex];
+            const slideContainer = document.getElementById("slide-content");
+            
+            const numText = (currentSlideIndex + 1).toString().padStart(2, '0');
+            const totalText = slides.length.toString().padStart(2, '0');
+            document.getElementById("slide-number-display").innerText = `SLIDE ${numText} / ${totalText}`;
+            
+            slideContainer.innerHTML = currentSlide.html;
+            
+            if (currentSlideIndex === 1) {
+                updateMentiUI();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slides.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+                renderSidebar();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+                renderSidebar();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderSlide();
+            renderSidebar();
+        }
+
+        function revealAnswer(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.classList.toggle("hidden");
+            }
+        }
+
+        function voteMenti(key) {
+            mentiVotes[key]++;
+            updateMentiUI();
+        }
+
+        function updateMentiUI() {
+            for (let key in mentiVotes) {
+                const el = document.getElementById(`menti-${key}`);
+                if (el) el.innerText = mentiVotes[key];
+            }
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "ArrowRight" || event.key === "Space") {
+                nextSlide();
+            } else if (event.key === "ArrowLeft") {
+                prevSlide();
+            }
+        });
+
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        function handleGesture() {
+            if (touchendX < touchstartX - 60) {
+                nextSlide();
+            }
+            if (touchendX > touchstartX + 60) {
+                prevSlide();
+            }
+        }
+        
+        document.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, false);
+        
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, false);
+
+        window.onload = () => {
+            renderSlide();
+            renderSidebar();
+        };
+    </script>
+</body>
+</html>
